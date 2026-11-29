@@ -6,6 +6,7 @@
 - 課題の完了・見送りISSが蓄積する場合は、課題管理規約§2.3の任意Archiveを検討してください。通常はActiveを優先し、ID照合・再発・採番ではArchiveも参照します。移動時の正本一意性と検証根拠を保護してください。
 - 長期・複雑な未完了作業や複数セッションの再開では、既存HANDOFF.mdがあれば補助情報として読み、現在のbranch/worktree・課題表・実装・検証と照合してください。新規作成や許可済みの移設では、HANDOFF.mdを正本の課題表と同じディレクトリに配置します。既存の同等ファイルを複製せず、移設権限を確認してください。HANDOFFは任意の文脈であり証拠・課題状態・権限の正本ではなく、存在しないことだけで開発を停止しません。
 - 既存設計に沿う複数の開発単位で反復・検証・レビューし、続行/停止判断まで委任された場合は、利用可能性を確認して`devconcord develop iterate`を候補にしてください。単一課題や限定Batchには一律に適用せず、自動呼び出しやcommit/pushの許可とみなしません。
+- 設定を設計するときは[Configuration by Design](docs/application-design/configuration-by-design.md)を適用します。好みや環境で変わる数値は安全範囲内で調整可能にし、コードの既定値と永続上書きを分け、設定が見つけにくいGUIには検索・変更・リセットの経路を設計します。
 - 資格情報を扱う場合は、長期秘密をアプリが管理する必要を減らせるか、主体IDと権限、ブートストラップ信頼、失効・障害時の条件を変更リスクに応じて確認してください。Secretlessは基盤を含め秘密が存在しない保証ではありません。詳細は[Secrets by Design](docs/application-design/secrets-by-design.md)を参照してください。
 - 要求・設計では、必要に応じて利用者の目的/タスク、受け入れ条件、性能ワークロード、異常時の契約・状態整合性・回復方法、交換価値のある技術依存境界、資産・脅威・信頼境界・セキュリティ不変条件・検証を接続してください。脅威と変更影響に応じて分析範囲を選び、交換性のために全依存を抽象化せず、費用対効果を考慮します。
 - 重要な設計判断や未解決リスクには、利用可能性を確認して公開Skill `devconcord` のルーターから関連module（`quality security/performance/robustness/ux/documentation/observability`、`verify test-design`、`develop plan/issue`等）の利用を検討してください。旧 `devconcord-*` 名は内部module IDで、独立Skillではありません。これらの原則と必要に応じたSkillsの案内は、変更リスクが低い場合やSkillの利用可否が未確認の場合もAGENTS.mdに簡潔に記載しますが、全原則の詳細分析やSkill実行を一律に要求しません。Project Scope / User Scopeを確認し、未導入・未確認のSkillを利用可能と断定しないでください。`review repository`と`review gap`は専門設計moduleと異なる評価用workflowです。他の提供元の有用なSkillsも排除せず、自動インストールや実行を前提にしません。

@@ -55,6 +55,22 @@ Normal completion reports should lead with the outcome, relevant verification an
 
 Apply DDD, SDD, TDD, DbC, self-documenting code, UX-driven functional design, performance/robustness/replaceability/security by design, and documentation by design where relevant. Use doc comments for API intent and annotation comments for non-obvious constraints. Work-management issue tables remain the work-tracking source of truth; do not create duplicate risk or quality ledgers.
 
+### Configuration by Design
+
+Keep typed defaults in application code and load explicit overrides from a
+configuration file or database. Normally expose tunables that vary by user
+preference or operating context; preserve invariants, safety limits and
+authority separately. Define scope, precedence, validation, effective value
+and source, application timing, persistence, migration and reset. Reset
+removes the scoped override. For hard-to-navigate GUI settings, design and
+verify settings search through to change and reset; no GUI is required for
+headless projects. See `docs/application-design/configuration-by-design.md`.
+
+For client/server products, separate server or tenant policy, per-account
+preferences, and device-local settings by ownership, authority and sync scope.
+Enforce policy and account/tenant isolation on the server, not in the UI alone.
+A personal reset must not change shared or other users' settings.
+
 ## References
 
 Use installed-revision reference when version-pinned shared guidance is required and available. Verify source identity, commit, manifest, package integrity, path, and symlink safety through the CLI. On failure, do not silently substitute another revision or online content. State unavailable evidence and decide whether the workflow can safely continue.

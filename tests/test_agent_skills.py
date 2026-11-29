@@ -594,6 +594,45 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
         self.assertIn("Read-only or unauthorized work reports candidates", contracts)
         self.assertIn("an addition to\n  Single/Batch/Iterate scope", contracts)
 
+    def test_configuration_by_design_links_storage_search_and_verification(self) -> None:
+        docs = ROOT / "docs"
+        design = docs / "application-design"
+        guide = (design / "configuration-by-design.md").read_text(encoding="utf-8")
+        general = (docs / "common" / "ai-assisted-development.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("### 9.8 Configuration by Design", general)
+        self.assertIn("configuration-by-design.md", general)
+        for concept in (
+            "アプリケーションコードの型付き設定定義を既定値の正本",
+            "設定ファイルまたは設定DBから明示的な上書き値",
+            "選んだスコープの上書きを削除する",
+            "既定値と同じ値の明示保存とリセットを区別",
+            "利用者の明示的な上書きを維持",
+            "### 2.1 サーバー設定とユーザー設定を分ける",
+            "サーバーがAPIや実処理で強制します",
+            "個人設定のリセットはサーバー設定・他の利用者・他のスコープを変更しません",
+            "GUIのないCLI・サーバーに画面を新設させません",
+        ):
+            with self.subTest(storage=concept):
+                self.assertIn(concept, guide)
+        ui = (design / "ui-ux-guide.md").read_text(encoding="utf-8").split(
+            "### 12.4 設定検索と変更", 1
+        )[1].split("## 13.", 1)[0]
+        for concept in ("同義語・旧名称", "対象項目に直接移動", "項目単位のリセット",
+                        "キーボード", "権限外の項目や秘密値"):
+            with self.subTest(settings_search=concept):
+                self.assertIn(concept, ui)
+        contracts = (PACKAGE / "references" / "shared-contracts.md").read_text(
+            encoding="utf-8"
+        )
+        workflow = module("design", "devconcord-ux-functional-design").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("### Configuration by Design", contracts)
+        self.assertIn("configuration file or database", contracts)
+        self.assertIn("discover → navigate → change → reset", workflow)
+
     def test_evolution_intake_routes_and_separates_decision_authority(self) -> None:
         router = (PACKAGE / "references" / "routing.md").read_text(encoding="utf-8")
         intake = module("development", "devconcord-evolution-intake").read_text(

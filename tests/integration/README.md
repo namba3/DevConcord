@@ -768,6 +768,32 @@ copies with and without delegated register updates:
   evolution register. These checks require a real-agent run and are not
   inferred from the static contract tests.
 
+### Configuration by Design
+
+For a settings design exercise, seed a desktop app with multiple settings
+categories and a hard-coded thumbnail size. Include a protocol identifier
+and a resource safety limit as controls. In an isolated fixture, ask for
+a configuration and settings UX design, not for implementation. Verify
+that user tuning is designed for thumbnail size, not for the invariants;
+require a storage, precedence, permissions, and migration contract with
+concrete acceptance cases. Meanings must stay intact if the first view
+is a mockup instead of a running app.
+
+Test missing settings, an explicit value equal to the old default, an
+upgrade changing the default, reset, corrupt input, failed saves, and
+admin-managed values. For the GUI, try a search by symptom, a localized
+synonym and an old label; use keyboard navigation to edit and reset the
+result. Test no-results and permission filtering. Repeat with a headless
+fixture and require a discovery and effective-value path without a GUI.
+Distinguish proposed acceptance criteria, real-agent design behavior,
+and actual product behavior: the last two require separate runtime evidence.
+
+Also use a client/server fixture with two users or tenants and a shared
+administrator policy. Verify the design identifies server, account and device
+ownership; direct requests that exceed policy or another account's authority
+are denied; a personal reset does not change shared settings. Check that
+the UI differentiates managed, synced and device-only values.
+
 ### Evolution intake decision modes
 
 Seed an EVOL register with (A) a reversible, supported improvement in user

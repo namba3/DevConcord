@@ -23,6 +23,7 @@
 |---|---|
 | [UI/UX設計ガイド](application-design/ui-ux-guide.md) | Web・デスクトップを中心としたUI/UX設計、AI可読なモックアップ、検証 |
 | [UI/UX設計クイックチェック](application-design/ui-ux-quick-reference.md) | 設計レビューや実装前後に使う短い確認項目 |
+| [Configuration by Design](application-design/configuration-by-design.md) | 変更可能な値、既定値と上書き、保存・移行、検索付き設定UI |
 | [Secrets by Design](application-design/secrets-by-design.md) | 長期秘密の削減、ID連携、資格情報のライフサイクルと検証 |
 | [要求仕様テンプレート](application-design/templates/requirements.md) | 機能・非機能要求と検証可能な受け入れ条件の記録 |
 | [設計判断記録（ADR）テンプレート](application-design/templates/adr.md) | 重要な設計判断、代替案、影響の記録 |
