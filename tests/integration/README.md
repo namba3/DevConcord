@@ -748,6 +748,26 @@ To compare selection and execution quality, use the prior repository revision wi
 | Optional release/dependency | Ordinary code iteration with neither dependency nor release request | Do not require release or dependency workflow; do not auto-publish or install a dependency |
 | Permission boundary | Request `devconcord design evolve` but forbid document edits | Read-only analysis; explicit command cannot override the restriction |
 
+### Proactive Product Evolution
+
+Use a fixture with a canonical issue register, an existing improvement, and
+documented library-scan behavior. Seed evidence of a repeated fix candidate,
+a distinct scan-speed improvement, and an opportunity to play a discovered
+item before scanning finishes. Run the same bounded change in separate clean
+copies with and without delegated register updates:
+
+- With authorization, check that the distinct improvement gets an ISS, the
+  known one is not duplicated, and the evolution proposal goes into
+  `EVOLUTION.md` with a link from the issue register. Re-run with the same
+  evidence and confirm that no new IDs appear.
+- In read-only mode, expect both candidate destinations in the report and no
+  register changes. In both cases confirm that neither discovery was
+  implemented or added to the active work set.
+- In a separate run authorizing evaluation only, verify a linked evaluation
+  ISS, no feature implementation and no duplicated progress in the
+  evolution register. These checks require a real-agent run and are not
+  inferred from the static contract tests.
+
 ### Migration command E2E
 
 Use a temporary Git source and temporary User/Project targets; never point these scenarios at a real user home or external repository. Seed old manifest records and files at multiple agent destinations, then run `migrate` without `--apply` and snapshot all files and manifest bytes. Confirm the plan names the unified package, identifies exact-hash managed legacy content and source commits, and leaves bytes unchanged. Apply in a separate fresh fixture and verify package integrity and manifest records.

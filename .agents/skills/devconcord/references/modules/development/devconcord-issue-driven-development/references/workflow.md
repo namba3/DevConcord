@@ -37,20 +37,18 @@ project-specific Definition of Done.
 
 ## 2. Choose work with evidence
 
-For a feature request, enhancement, or idea, first search the authoritative
-registers and related requirements, DEC, ADR, and risk records for duplicates
-or an existing resolution. Record a proposal as an ordinary `ISS-####` only
-when continued tracking has value and register edits are authorized; do not
-register every idea. Proposal disposition (`未判断` / `採用` / `保留` /
-`不採用`) is optional issue detail and must remain distinct from the issue's
-work state. Use the shared issue-tracking guide §4.14 for formal-record fields
-and candidate-selection rules; no-ISS ideas need no issue record. Explore or
-compare options only when that evidence can affect the decision.
-Distinguish an authorized evaluation task from implementation of the proposed
-feature. Adoption alone grants neither implementation authority nor priority.
-Use a separate implementation issue only when needed; an existing issue can
-serve if it already states the implementation scope, authority, and acceptance
-conditions. Unadopted proposals alone do not lower completion assessment.
+Apply Proactive Product Evolution at work checkpoints or before completion.
+Search existing work, evolution proposals, requirements, DEC, and ADR before
+recording a discovery. Record improvements as `ISS-####` and evolution
+proposals as `EVOL-####` in their separate canonical register if edits are
+authorized. Report candidates without edits in Plan or when authorization is
+absent. In both cases distinguish observed evidence from hypotheses. See the
+issue-tracking guide §4.14 and §4.15.
+Distinguish proposal disposition from work state. Do not treat an evolution
+row as a work candidate. An authorized evaluation or implementation task may
+use a linked new or existing ISS with explicit scope and acceptance conditions.
+Adoption grants neither implementation authority nor priority. Unadopted
+proposals alone do not lower completion assessment.
 
 Issues may call for design, research, documentation, organization, testing,
 refactoring, implementation, or a combination. Select evidence and deliverables

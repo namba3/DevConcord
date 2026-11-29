@@ -10,7 +10,10 @@ use the indexed canonical issue records and treat optional tags as discovery
 filters, not readiness or priority decisions.
 Apply `docs/work-management/issue-tracking.md` §4.14 when a candidate is a
 proposal: distinguish evaluation work from feature implementation, and do not
-select implementation from disposition or tags alone.
+select implementation from disposition or tags alone. At an iteration
+checkpoint apply Proactive Product Evolution; capture authorized discoveries
+without adding them to the current iteration or making evolution rows eligible
+for selection. Plan remains read-only.
 
 ## Choose a mode
 

@@ -54,7 +54,7 @@ Route by desired outcome, target, expected artifact, and authority, not by a key
 - “Review this repository” → `review repository`.
 - “How should we proceed with development from here?” → `develop plan` (read-only iteration plan and stop conditions).
 - “How should this feature be divided into implementation steps?” → `develop implementation-plan`.
-- “Assess this feature idea” → `design explore` for read-only, bounded exploration; apply issue-tracking §4.14 if a proposal record is useful. Do not create an ISS or start implementation without the corresponding authority.
+- “Assess this feature idea” → `design explore` for read-only, bounded exploration; report the candidate and its record destination per issue-tracking §§4.14–4.15. Do not create a record or start implementation without the corresponding authority.
 - “Improve this approved/delegated design” → `design evolve`; “implement authorized feature work in ISS-####, linked from accepted proposal ISS-####” → `develop issue` for the implementation ISS. Keep proposal/evaluation and implementation issues distinct when both exist. Adoption alone is not implementation authority.
 - “Implement the next important issues and verify them iteratively” → `develop issue` for issue selection, or `develop iterate` when the user delegates the broader loop.
 - “Resolve what is preventing this work” → inspect the current issue and evidence; use `develop unblock` only for a material verified blocker, otherwise proceed with safe independent work.

@@ -19,6 +19,10 @@ Understand the request, assess material risks, select a primary workflow, add on
 
 The internal Compatibility Migration (`devconcord-compatibility-migration`), Release Engineering (`devconcord-release-engineering`), and Dependency Governance (`devconcord-dependency-governance`) workflows are optional. Consider them only for actual compatibility boundaries, release/distribution work, or dependency decisions/material risks. Their non-use is not a defect. Do not ignore a material risk because the specialist workflow is optional.
 
+At useful design, development, review, and verification checkpoints, apply
+[Proactive Product Evolution](references/shared-contracts.md#proactive-product-evolution).
+Do not broaden the task or turn routine work into a separate audit.
+
 ## Authority and completion
 
 A workflow recommendation or explicit command does not itself authorize edits, external operations, publication, approval, or Git history changes. Follow the user's scope and repository instructions. Reviews, plans, and diagnosis are read-only unless the request separately authorizes changes. Preserve unrelated work. Do not commit, push, release, or rewrite history unless requested. Report verification evidence and unverified boundaries accurately; stop at approval gates, unresolved material decisions, unsafe state, or exhausted user-defined/finite work budgets.
