@@ -47,7 +47,12 @@ alternatives. On native platforms without SVG support, derive raster variants
 from the same source at build time. Keep ordinary text and user content outside
 this rule. Give icon-only controls accessible names, hide redundant decorative
 artwork, and check meaning and legibility across supported themes and display
-scales.
+scales. Separate geometry from theme color in the component contract:
+inherit the existing foreground by default, add semantic color roles only
+when their meaning differs, and verify theme switching and legibility on
+actual backgrounds in relevant states. Document meaningful fixed-color
+exceptions such as logos. Native and raster implementations must preserve the
+same theme behavior, not fall back to fixed colors for functional icons.
 
 ## Quality check
 
