@@ -40,6 +40,15 @@ of requiring a GUI or a large search stack.
 - For each important transition, record the trigger, precondition, application/domain result, available next actions, user feedback (including assistive technology where applicable), and persistent side effects. Verify success, failure, cancellation, partial success and retry only where those outcomes exist. A hidden progress indicator does not prove work stopped or data is consistent; connect UI tests to integration/state verification when the contract crosses into processing or persistence.
 - Keep evidence categories distinct: requirements/source review, rendered mockup, mock interaction, automated UI/accessibility checks, keyboard or assistive-technology operation, native OS execution, application state/data verification, and user task evaluation. Report which were actually performed and what remained unverified.
 
+For application-defined GUI icons, use SVG geometry as the source of truth, not
+emoji, glyphs, or icon fonts. Prefer a shared component that renders inline SVG
+for Web or HTML-based GUI; bundled SVG sprites or image assets are valid
+alternatives. On native platforms without SVG support, derive raster variants
+from the same source at build time. Keep ordinary text and user content outside
+this rule. Give icon-only controls accessible names, hide redundant decorative
+artwork, and check meaning and legibility across supported themes and display
+scales.
+
 ## Quality check
 
 The output must explain why a user need implies a function or behavior, how success/failure is observable, and how the acceptance condition can be verified. For GUI work, choose design artifacts and mockup fidelity in proportion to ambiguity, risk and project scale; consider design-asset impact when implementation changes; and distinguish source review, rendered visual review, interaction checks, accessibility/assistive-technology evidence and implementation evidence. Naming usability theories without a resulting design decision is insufficient.
