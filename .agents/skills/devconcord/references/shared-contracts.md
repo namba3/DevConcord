@@ -20,6 +20,28 @@ Connect requirements and contracts to observable outcomes and verification. Keep
 
 Select local checks from the changed surfaces and their actual risks, using existing test runners and CI contracts. Do not ask the user to choose routine verification commands when the repository provides enough evidence to choose them. Keep broad CI regression coverage intact, and report checks that were not run or could not run.
 
+## Proactive Product Evolution
+
+- Look beyond defects in the work already being examined. An improvement
+  advances an existing purpose without changing its contract; an evolution
+  proposal enables a new capability or a different way to achieve a user goal.
+- At a useful checkpoint or before completion, record every concrete improvement
+  in the canonical work register (`ISS-####`) and every concrete evolution
+  proposal in its distinct register (`EVOL-####`) if those records may be
+  edited. Check duplicates and update the existing record when there is new
+  evidence. Distinguish observation, value hypothesis, and unverified points.
+  Do not seek a quota. Read-only or unauthorized work reports candidates and
+  intended destinations without editing or creating records.
+- Reuse the project's equivalent evolution record. Default to `EVOLUTION.md`
+  next to the single or main issue register, linked from its top. A small
+  project may use a distinct section of its single issue file, never the ISS
+  or DEC table. Create the record on the first authorized use if needed.
+- Capture is not adoption, approval, priority, a blocker, or an addition to
+  Single/Batch/Iterate scope. Keep proposal disposition in the evolution
+  register; when evaluation or implementation is authorized, link that
+  scoped ISS bidirectionally without duplicating its work state. See
+  `docs/work-management/issue-tracking.md` §§4.14–4.15.
+
 ## Canonical updates and reporting
 
 After authorized work, update only canonical records whose owned information changed and whose update is authorized. The issue register owns work/status/acceptance/evidence; DEC owns an open judgment and authority; ADR owns durable design rationale; the risk record owns future uncertainty; HANDOFF is an optional resume checkpoint. Validate IDs, links, and state against current implementation and evidence. Do not copy the same state into another record. If one required canonical update cannot be made safely, report it as incomplete and preserve the conflicting edits; do not claim the records are synchronized.

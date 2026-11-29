@@ -32,6 +32,7 @@
 | 資料 | 用途 |
 |---|---|
 | [課題管理・完成度評価規約](work-management/issue-tracking.md) | 課題表の記録、更新、評価と運用チェック |
+| [進化候補表テンプレート](work-management/templates/EVOLUTION.md) | 新しい利用価値の提案・根拠・採否。作業状態は課題表を参照 |
 | [単一課題表テンプレート](work-management/templates/issue-register.md) | 小規模プロジェクト向けの従来型単一Markdown課題表 |
 | [メイン課題表テンプレート](work-management/templates/issue-register-main.md) | 連合課題表の完成度評価・共通採番・サブ課題表索引 |
 | [サブ課題表テンプレート](work-management/templates/issue-register-subregister.md) | 連合構成で個別課題の正本を保持する表 |

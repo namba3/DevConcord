@@ -511,7 +511,7 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
         )[0]
         for phrase in (
             "既存ISSの必須カラム・ID・状態・履歴・完了条件・根拠",
-            "`proposals.md` のような提案用サブ課題表も任意",
+            "優先度変更、Batchへの追加、採用、実装を許可しない",
             "提案の採否 `未判断 / 採用 / 保留 / 不採用` はISSの作業状態",
             "採否状態・タグ・優先度だけでは着手可否や実装候補を自動決定しない",
             "ユーザーが提案の評価だけを依頼した場合",
@@ -549,6 +549,47 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
         self.assertIn("linked from accepted proposal iss-####", routing.lower())
         self.assertIn("Proposalの記録例（任意）", single)
         self.assertIn("Proposalの記録例（任意）", subregister)
+
+    def test_proactive_product_evolution_routes_to_distinct_canonical_records(self):
+        work = ROOT / "docs" / "work-management"
+        guide = (work / "issue-tracking.md").read_text(encoding="utf-8")
+        capture, evolution = guide.split("### 4.15 プロダクト進化候補表", 1)
+        for phrase in (
+            "| 改善 |",
+            "| 進化 |",
+            "作業用課題表の `ISS-####`",
+            "進化候補表の `EVOL-####`",
+            "必ず該当する正本に記録する",
+            "新規採番せず",
+            "読み取り専用・更新権限なし",
+        ):
+            with self.subTest(capture=phrase):
+                self.assertIn(phrase, capture)
+        for phrase in ("独立ファイル `EVOLUTION.md`", "ISS行やDEC節に混ぜない",
+                       "通常の着手候補に入れない", "相互リンク"):
+            with self.subTest(evolution=phrase):
+                self.assertIn(phrase, evolution.split("## 5.", 1)[0])
+        templates = work / "templates"
+        for name in ("issue-register.md", "issue-register-main.md"):
+            self.assertIn(
+                "[進化候補表](EVOLUTION.md)",
+                (templates / name).read_text(encoding="utf-8").split(
+                    "## プロジェクト完成度評価", 1
+                )[0],
+            )
+        template = (templates / "EVOLUTION.md").read_text(encoding="utf-8")
+        self.assertIn("| ID | 提案 | 対象者・期待価値 |", template)
+        self.assertIn("| 採否 | 関連ISS |", template)
+        self.assertNotIn("| 進捗 |", template)
+
+        package = ROOT / ".agents" / "skills" / "devconcord"
+        skill = (package / "SKILL.md").read_text(encoding="utf-8")
+        contracts = (package / "references" / "shared-contracts.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("shared-contracts.md#proactive-product-evolution", skill)
+        self.assertIn("Read-only or unauthorized work reports candidates", contracts)
+        self.assertIn("an addition to\n  Single/Batch/Iterate scope", contracts)
 
     def test_agent_evaluation_separates_routing_and_specialist_use_effects(self) -> None:
         evaluation = (ROOT / "tests/integration/README.md").read_text(encoding="utf-8")
