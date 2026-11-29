@@ -604,7 +604,7 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
         self.assertIn("### 9.8 Configuration by Design", general)
         self.assertIn("configuration-by-design.md", general)
         for concept in (
-            "アプリケーションコードの型付き設定定義を既定値の正本",
+            "アプリケーションコードの型付き設定定義をアプリ既定値の正本",
             "設定ファイルまたは設定DBから明示的な上書き値",
             "選んだスコープの上書きを削除する",
             "既定値と同じ値の明示保存とリセットを区別",
@@ -632,6 +632,26 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
         self.assertIn("### Configuration by Design", contracts)
         self.assertIn("configuration file or database", contracts)
         self.assertIn("discover → navigate → change → reset", workflow)
+
+    def test_managed_preferences_separate_resolution_permissions_and_storage(self) -> None:
+        guide = (ROOT / "docs" / "application-design" / "configuration-by-design.md")
+        policy = guide.read_text(encoding="utf-8").split(
+            "### 2.2 ユーザー設定へのサーバー管理ポリシー", 1
+        )[1].split("## 3.", 1)[0]
+        for clause in (
+            "強制値 → 有効な個人設定 → 組織の既定値 → アプリ既定値",
+            "編集可否はこの順序とは別に判定",
+            "編集不可にしただけでは、保存済みの値も実効値も置き換えない",
+            "解除後は現在の制約で再検証し、有効なら復元する",
+            "範囲外になった個人値を無断で切り詰めたり消したりしない",
+            "直前の有効なポリシーを保つ",
+        ):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, policy)
+        contracts = (PACKAGE / "references" / "shared-contracts.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("Apply permission independently", contracts)
 
     def test_evolution_intake_routes_and_separates_decision_authority(self) -> None:
         router = (PACKAGE / "references" / "routing.md").read_text(encoding="utf-8")
