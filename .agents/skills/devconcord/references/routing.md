@@ -21,6 +21,11 @@ These are logical instructions interpreted by the agent using this Skill. They a
 | `decide compare` | `development/devconcord-decision-resolution` | Evidence-based alternative comparison and counterarguments |
 | `decide recommend` | `development/devconcord-decision-resolution` | Decision Packet or concise recommendation; not approval |
 | `decide resolve` | `development/devconcord-decision-resolution` | Authorized canonical decision update; does not authorize implementation |
+| `evolution scan` | `development/devconcord-evolution-intake` | Read-only proposal and link audit |
+| `evolution evaluate` | `development/devconcord-evolution-intake` | Read-only evidence, options, and bounded evaluation |
+| `evolution recommend` | `development/devconcord-evolution-intake` | Read-only intake, hold, or rejection recommendation |
+| `evolution resolve` | `development/devconcord-evolution-intake` | Authorized human-directed intake, hold, or rejection; no implementation |
+| `evolution auto-intake` | `development/devconcord-evolution-intake` | Explicit bounded delegated intake or hold; never rejects or implements |
 | `review repository` | `verification/devconcord-repository-review` | Evidence-based read-only findings |
 | `review impact` | `verification/devconcord-repository-review` | Proposed-change impact assessment |
 | `review gap` | `verification/devconcord-gap-analysis` | Read-only cross-cutting assessment and priorities |
@@ -55,6 +60,9 @@ Route by desired outcome, target, expected artifact, and authority, not by a key
 - “How should we proceed with development from here?” → `develop plan` (read-only iteration plan and stop conditions).
 - “How should this feature be divided into implementation steps?” → `develop implementation-plan`.
 - “Assess this feature idea” → `design explore` for read-only, bounded exploration; report the candidate and its record destination per issue-tracking §§4.14–4.15. Do not create a record or start implementation without the corresponding authority.
+- “Which recorded evolution proposals should we take into the backlog?” → `evolution recommend`; keep records unchanged.
+- “Apply my intake/hold/rejection decision for EVOL-####” → `evolution resolve`; do not start the work.
+- “Automatically take eligible EVOL proposals into the issue register; hold the rest” → `evolution auto-intake` only with explicit bounded delegation; never reject automatically.
 - “Improve this approved/delegated design” → `design evolve`; “implement authorized feature work in ISS-####, linked from accepted proposal ISS-####” → `develop issue` for the implementation ISS. Keep proposal/evaluation and implementation issues distinct when both exist. Adoption alone is not implementation authority.
 - “Implement the next important issues and verify them iteratively” → `develop issue` for issue selection, or `develop iterate` when the user delegates the broader loop.
 - “Resolve what is preventing this work” → inspect the current issue and evidence; use `develop unblock` only for a material verified blocker, otherwise proceed with safe independent work.

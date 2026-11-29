@@ -41,6 +41,9 @@ Select local checks from the changed surfaces and their actual risks, using exis
   register; when evaluation or implementation is authorized, link that
   scoped ISS bidirectionally without duplicating its work state. See
   `docs/work-management/issue-tracking.md` §§4.14–4.15.
+- Use the optional [Evolution Intake workflow](modules/development/devconcord-evolution-intake/module.md)
+  only when asked to evaluate or disposition recorded proposals. It never
+  follows automatically from capture or from continuing ordinary work.
 
 ## Canonical updates and reporting
 
