@@ -54,6 +54,15 @@ actual backgrounds in relevant states. Document meaningful fixed-color
 exceptions such as logos. Native and raster implementations must preserve the
 same theme behavior, not fall back to fixed colors for functional icons.
 
+For human-facing quantities, use shared locale-aware formatting. Show a
+readable capacity unit and the exact byte count in details; compact lists may
+lead to a keyboard- and touch-accessible exact-value view and copy action.
+Keep decimal and binary units distinct. Show exact values alongside a decision
+threshold if rounding could mislead. Do not format numeric-looking identifiers
+as quantities or use rounded display text for sorting, calculations,
+validation, or machine interfaces. Verify unit boundaries and exact-value
+access for the affected user flows.
+
 ## Quality check
 
 The output must explain why a user need implies a function or behavior, how success/failure is observable, and how the acceptance condition can be verified. For GUI work, choose design artifacts and mockup fidelity in proportion to ambiguity, risk and project scale; consider design-asset impact when implementation changes; and distinguish source review, rendered visual review, interaction checks, accessibility/assistive-technology evidence and implementation evidence. Naming usability theories without a resulting design decision is insufficient.
