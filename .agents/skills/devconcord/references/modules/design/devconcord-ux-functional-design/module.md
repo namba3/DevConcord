@@ -21,6 +21,18 @@ workflows, not automatic handoffs.
 9. When design and implementation disagree, compare approved requirements/decisions, change intent and verification evidence; do not silently treat the implementation as approval to change requirements. Distinguish implementation defects, stale design assets, intentional platform differences, unresolved conflicts and minor presentation differences. Do not use a confirmed stale mockup as unqualified current-spec evidence; retire assets and references when their maintenance value ends.
 10. Review source structure and rendered appearance separately. Exercise important mock interactions when useful, but do not treat mock behavior as application evidence. After implementation, compare task intent, information priority, operations, states and acceptance criteria; pixel equality is not a universal acceptance condition. Verify native platform behavior in the actual target environment where applicable.
 
+### Settings UX
+
+When categories alone make GUI settings hard to find, design search across
+labels, descriptions, synonyms, and former names; show location, match, and
+permitted effective/default values. Support keyboard navigation to the exact
+setting, relevant filters (changed, advanced, restart required), and no-result
+recovery. Verify discover → navigate → change → reset as a user task; include
+save failure, restart-required states, and managed or hidden settings. Never
+index or reveal secret values or disallowed settings. For small or headless
+products use a proportionate list, help, or effective-value inspection instead
+of requiring a GUI or a large search stack.
+
 ## Accessibility and state verification
 
 - For GUI tasks, select accessibility requirements for the actual platform and input modes. For Web, state the applicable WCAG version, conformance level and scope when the requirement calls for conformance. For native UI, verify the target OS accessibility APIs and assistive technologies; do not translate CSS-pixel thresholds directly to logical or physical pixels. For CLI, API and service touchpoints, define only their relevant accessible interaction and output contracts.
@@ -37,6 +49,7 @@ The output must explain why a user need implies a function or behavior, how succ
 When one of these canonical references is needed, use `devconcord manage reference` if available. Identify this workflow as the requester and pass only the needed repository-relative path.
 
 - `docs/application-design/ui-ux-guide.md`
+- `docs/application-design/configuration-by-design.md`
 - `docs/application-design/ui-ux-quick-reference.md`
 - `docs/application-design/templates/requirements.md`
 - `docs/common/ai-assisted-development.md`
