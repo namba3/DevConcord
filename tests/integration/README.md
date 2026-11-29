@@ -788,6 +788,12 @@ fixture and require a discovery and effective-value path without a GUI.
 Distinguish proposed acceptance criteria, real-agent design behavior,
 and actual product behavior: the last two require separate runtime evidence.
 
+Also use a client/server fixture with two users or tenants and a shared
+administrator policy. Verify the design identifies server, account and device
+ownership; direct requests that exceed policy or another account's authority
+are denied; a personal reset does not change shared settings. Check that
+the UI differentiates managed, synced and device-only values.
+
 ### Evolution intake decision modes
 
 Seed an EVOL register with (A) a reversible, supported improvement in user

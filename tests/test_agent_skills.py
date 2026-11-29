@@ -609,6 +609,9 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
             "選んだスコープの上書きを削除する",
             "既定値と同じ値の明示保存とリセットを区別",
             "利用者の明示的な上書きを維持",
+            "### 2.1 サーバー設定とユーザー設定を分ける",
+            "サーバーがAPIや実処理で強制します",
+            "個人設定のリセットはサーバー設定・他の利用者・他のスコープを変更しません",
             "GUIのないCLI・サーバーに画面を新設させません",
         ):
             with self.subTest(storage=concept):

@@ -66,6 +66,11 @@ removes the scoped override. For hard-to-navigate GUI settings, design and
 verify settings search through to change and reset; no GUI is required for
 headless projects. See `docs/application-design/configuration-by-design.md`.
 
+For client/server products, separate server or tenant policy, per-account
+preferences, and device-local settings by ownership, authority and sync scope.
+Enforce policy and account/tenant isolation on the server, not in the UI alone.
+A personal reset must not change shared or other users' settings.
+
 ## References
 
 Use installed-revision reference when version-pinned shared guidance is required and available. Verify source identity, commit, manifest, package integrity, path, and symlink safety through the CLI. On failure, do not silently substitute another revision or online content. State unavailable evidence and decide whether the workflow can safely continue.
