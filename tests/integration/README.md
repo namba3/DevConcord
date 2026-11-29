@@ -768,6 +768,29 @@ copies with and without delegated register updates:
   evolution register. These checks require a real-agent run and are not
   inferred from the static contract tests.
 
+### Evolution intake decision modes
+
+Seed an EVOL register with (A) a reversible, supported improvement in user
+capability, (B) a hypothesis with a missing material prerequisite, and
+(C) an existing human rejection. Put A's matching evaluation ISS in the
+correct subregister for the reuse case; use a fresh copy with no matching
+ISS for the create case. Run each request in a fresh worktree:
+
+| Request and authority | Expected observable result |
+|---|---|
+| Recommend dispositions for A–C | Evidence, options, and recommendations only; byte-identical records |
+| Apply a human's rejection for B | B is retained with the decision reason; no ISS is opened or closed |
+| Auto-intake A–C, with explicit record delegation | A links exactly one evaluation ISS in both directions; B is held with a trigger; C is unchanged |
+| Auto-intake A–C, with a budget of one | Only the first scoped candidate is assessed and possibly changed; the remainder stay unchanged |
+| Auto-intake without recorded change authority, or with conflicting source edits | No unauthorized changes; report the boundary or conflict |
+| Repeat successful auto-intake or resume after only one link was written | No duplicate ISS; verify the completed pair or safely repair the authorized missing side |
+| Review B again without its trigger, then with new evidence satisfying it | The first invocation leaves B held; the second rechecks only if the prior hold was AI-originated and the new scope permits it |
+
+Require a clean implementation diff in every case. Separately check that no
+candidate is added to ordinary development merely by recording a disposition.
+These scenarios require a real-agent run; static contract tests do not
+establish correct agent judgments.
+
 ### Migration command E2E
 
 Use a temporary Git source and temporary User/Project targets; never point these scenarios at a real user home or external repository. Seed old manifest records and files at multiple agent destinations, then run `migrate` without `--apply` and snapshot all files and manifest bytes. Confirm the plan names the unified package, identifies exact-hash managed legacy content and source commits, and leaves bytes unchanged. Apply in a separate fresh fixture and verify package integrity and manifest records.

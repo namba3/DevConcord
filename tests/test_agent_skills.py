@@ -34,6 +34,7 @@ EXPECTED_MODULES = {
         "devconcord-issue-driven-development",
         "devconcord-implementation-planning",
         "devconcord-decision-resolution",
+        "devconcord-evolution-intake",
     },
     "verification": {
         "devconcord-test-design",
@@ -248,7 +249,7 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
                     self.assertTrue(text.strip())
                     self.assertFalse(text.startswith("---\n"))
                     self.assertFalse((path.parent / "SKILL.md").exists())
-        self.assertEqual(sum(map(len, discovered.values())), 26)
+        self.assertEqual(sum(map(len, discovered.values())), 27)
 
     def test_router_covers_explicit_commands_and_risk_proportional_selection(self) -> None:
         router = (PACKAGE / "references" / "routing.md").read_text(encoding="utf-8")
@@ -258,6 +259,8 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
             "develop plan", "develop issue", "develop batch", "develop iterate", "develop stabilize",
             "decide scan", "decide investigate", "decide compare", "decide recommend",
             "decide resolve", "develop unblock",
+            "evolution scan", "evolution evaluate", "evolution recommend",
+            "evolution resolve", "evolution auto-intake",
             "review repository", "review impact", "review gap", "verify test-design",
             "diagnose root-cause", "quality performance", "quality robustness",
             "quality security", "quality replaceability", "quality observability",
@@ -590,6 +593,41 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
         self.assertIn("shared-contracts.md#proactive-product-evolution", skill)
         self.assertIn("Read-only or unauthorized work reports candidates", contracts)
         self.assertIn("an addition to\n  Single/Batch/Iterate scope", contracts)
+
+    def test_evolution_intake_routes_and_separates_decision_authority(self) -> None:
+        router = (PACKAGE / "references" / "routing.md").read_text(encoding="utf-8")
+        intake = module("development", "devconcord-evolution-intake").read_text(
+            encoding="utf-8"
+        )
+        for operation in ("scan", "evaluate", "recommend", "resolve", "auto-intake"):
+            with self.subTest(operation=operation):
+                command = f"| `evolution {operation}` |"
+                self.assertIn(
+                    f"{command} `development/devconcord-evolution-intake` |",
+                    router,
+                )
+                row = next(line for line in intake.splitlines() if line.startswith(command))
+                if operation in {"scan", "evaluate", "recommend"}:
+                    self.assertIn("Read-only", row)
+                elif operation == "resolve":
+                    self.assertIn("specific user's authorized", row)
+                else:
+                    self.assertIn("never rejects", row)
+                    self.assertIn("Explicit auto-intake delegation", row)
+
+        normalized = " ".join(intake.split())
+        for contract in (
+            "hold, never reject",
+            "Do not overwrite a human hold, human rejection, existing adoption",
+            "out-of-scope, unevaluated, or over-budget",
+            "A default automatic intake creates or links an evaluation ISS",
+            "A hold or rejection creates no new ISS",
+            "The ISS links back to the EVOL ID",
+            "If interrupted, inspect both sides before retrying",
+            "or authorizes execution",
+        ):
+            with self.subTest(contract=contract):
+                self.assertIn(contract, normalized)
 
     def test_agent_evaluation_separates_routing_and_specialist_use_effects(self) -> None:
         evaluation = (ROOT / "tests/integration/README.md").read_text(encoding="utf-8")

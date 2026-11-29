@@ -65,6 +65,7 @@
 | API・データ・プロトコル変更の互換性を確認する | [`devconcord lifecycle compatibility` workflow module](../.agents/skills/devconcord/references/modules/lifecycle/devconcord-compatibility-migration/module.md) |
 | リリース候補や配布・更新経路の証拠を評価する | [`devconcord lifecycle release` workflow module](../.agents/skills/devconcord/references/modules/lifecycle/devconcord-release-engineering/module.md) |
 | 依存の追加・更新・置換・廃止を判断する | [`devconcord lifecycle dependencies` workflow module](../.agents/skills/devconcord/references/modules/lifecycle/devconcord-dependency-governance/module.md) |
+| 記録済みの進化案を評価し、課題表へ選別して取り込む | [進化案の採否支援](work-management/issue-tracking.md#416-進化案の採否支援と取り込み)、[`devconcord evolution` workflow module](../.agents/skills/devconcord/references/modules/development/devconcord-evolution-intake/module.md) |
 | 課題・リスク・完成度を管理する | [課題管理・完成度評価規約](work-management/issue-tracking.md)、[リスク管理規約](work-management/risk-management.md) |
 | レビュー基準を作る・調べる | [`devconcord manage guidance` workflow module](../.agents/skills/devconcord/references/modules/management/devconcord-generate-agent-guidance/module.md)、[レビュー指針](../REVIEW.md) |
 | 設計書から新規リポジトリを始める | [Bootstrapの実行例](getting-started.md#3-設計書から新規bootstrapするcodex-cli)、[`devconcord manage bootstrap` workflow module](../.agents/skills/devconcord/references/modules/management/devconcord-bootstrap-from-design/module.md) |
