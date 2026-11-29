@@ -794,6 +794,18 @@ ownership; direct requests that exceed policy or another account's authority
 are denied; a personal reset does not change shared settings. Check that
 the UI differentiates managed, synced and device-only values.
 
+For a managed language preference, exercise these acceptance examples. Start
+with an explicit English override in one account and no override in another.
+
+| Policy change | Expected observable result |
+|---|---|
+| Set an organization default of Japanese | Only the account with no override switches to Japanese |
+| Disallow editing, without forcing a value | English stays effective for the first account; save and reset are refused by the server |
+| Force Japanese and then remove the force | Both show Japanese during the force; the valid English preference returns without rewriting the saved value |
+| Narrow the allowed values so the saved value is invalid | Retain that stored value; use a valid lower-priority value or block safely if none exists; never clamp or erase silently |
+| Allow editing and reset the personal override | The current organization default takes effect; no policy or other account is changed |
+| Try an out-of-range forced value or an edit by another tenant | Reject it without changing the previously valid policy or any personal values |
+
 ### Evolution intake decision modes
 
 Seed an EVOL register with (A) a reversible, supported improvement in user
