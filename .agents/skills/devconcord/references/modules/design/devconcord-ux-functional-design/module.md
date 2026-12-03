@@ -21,6 +21,40 @@ workflows, not automatic handoffs.
 9. When design and implementation disagree, compare approved requirements/decisions, change intent and verification evidence; do not silently treat the implementation as approval to change requirements. Distinguish implementation defects, stale design assets, intentional platform differences, unresolved conflicts and minor presentation differences. Do not use a confirmed stale mockup as unqualified current-spec evidence; retire assets and references when their maintenance value ends.
 10. Review source structure and rendered appearance separately. Exercise important mock interactions when useful, but do not treat mock behavior as application evidence. After implementation, compare task intent, information priority, operations, states and acceptance criteria; pixel equality is not a universal acceptance condition. Verify native platform behavior in the actual target environment where applicable.
 
+### User-friendly and component-oriented GUI
+
+Inspect existing components, standard controls, tokens and examples before
+creating GUI components. Prefer reuse, composition, then compatible extension;
+create new components when contracts do not fit. Share equivalent semantics and
+behavior, not just appearance. Avoid premature abstraction, one-to-one wrappers
+and flag-heavy components. Define important component contracts and state
+ownership; keep domain guarantees outside widgets. Make components discoverable
+through code, examples or a proportionate gallery.
+
+Design typography, target size, padding, spacing, alignment, density, hierarchy
+and semantic distinctions for the actual tasks, input modes, locale, scaling
+and themes. Use consistent SVG semantics and styles, text for ambiguous or
+important actions, and distinguish icon geometry from hit area. Do not rely on
+color alone or impose fixed sizes across platforms.
+
+Select controls by value semantics, choice count, precision, application timing
+and error impact: free text, exact number input with units and bounds, checkbox
+for independent selection, switch for immediate binary settings, radio or
+segmented control for visible exclusive choices, searchable selection for many
+choices, slider for continuous adjustment with current value and exact entry
+when needed, and appropriate OS pickers. Explain apply/save/restart behavior.
+Prefer inline feedback, popovers, panels or nonmodal windows when interruption
+is unnecessary. Reserve modal dialogs for tasks that require a response or
+focused short work; define focus, dismissal, cancellation, unsaved data and
+async outcomes. Avoid unnecessary confirmations and nested modals.
+
+Check source structure, rendered hierarchy and important interactions separately.
+Verify applicable component states and consumers across themes, scaling, long
+labels and input modes. Share semantic tokens, assets and framework-independent
+contracts where useful, not forced rendering APIs. See the canonical UI/UX
+guide for contextual starting dimensions. Do not demand a gallery or GUI
+artifacts for every project.
+
 ### Settings UX
 
 When categories alone make GUI settings hard to find, design search across
