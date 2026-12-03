@@ -10,6 +10,13 @@
 5. Avoid interface-for-everything, unused alternative implementations, one-to-one library wrappers, least-common-denominator APIs and costly conversions/dispatch without evidence. A single concrete implementation can be correct.
 6. Verify the claim with dependency-direction checks, adapter contract tests, integration/migration tests, or a small replacement experiment as appropriate. State exactly what can be preserved and what must change.
 
+For multiple GUI technologies, evaluate shared semantic tokens, SVG assets,
+localization, formatters, component contracts and UI-independent presentation
+models where useful. Reuse actual widgets within the same framework when their
+contracts fit. Keep rendering, event delivery and platform accessibility
+specific where appropriate; avoid forcing a common widget API or identical
+appearance. Verify affected consumers when changing shared contracts.
+
 For consequential architecture constraints, consider a narrowly scoped
 fitness function (static dependency rule, contract test, or migration check)
 only if it detects drift that matters and has a reliable oracle. Keep the
