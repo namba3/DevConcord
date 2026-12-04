@@ -74,6 +74,28 @@ in visual intent, concrete inconsistencies and product/user impact; aesthetic
 improvements can be valuable without being functional defects. Use existing
 UI/UX quality and issue records, not a new scoring axis.
 
+### Runtime visual verification
+
+After a meaningful GUI implementation change, launch the actual changed app
+using its documented build/run path in an authorized, isolated test environment
+and inspect the rendered screen or an actual app capture with visual capability.
+Check affected representative screens, states, interaction paths, themes, sizes,
+scaling, locales and GUI backends/OS as relevant to risk; inspect visual craft,
+readability, layout, geometry, icons and clipping. Fix findings within scope and
+reinspect the corrected rendering, including important shared-component consumers.
+
+A build, passing unit tests, generated screenshot not actually viewed, DOM or
+mockup alone is not actual-app visual evidence. Headless or virtual-display
+rendering may cover faithfully rendered appearance, not untested native OS,
+input or assistive-technology behavior. Distinguish visual inspection, actual
+interaction and data/state verification. Record revision, run method, environment,
+screens/states, observations and limitations in existing evidence records.
+Avoid production side effects, private data in captures and unnecessary artifacts.
+If launch or visual inspection is unavailable, report the specific reason,
+unverified scope and required checks; do not claim visual completion. Use the
+existing completion/review process for material pending verification. Do not
+require app execution for non-GUI or design-only work without a runnable UI.
+
 ### Continuous user experience
 
 Evaluate first-use discovery, learning, repeated-task efficiency and cognitive

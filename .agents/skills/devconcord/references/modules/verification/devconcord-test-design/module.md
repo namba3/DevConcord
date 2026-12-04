@@ -25,6 +25,12 @@ for that work.
    recovery, concurrency, regression, benchmark, or security-negative tests.
    Use only methods that answer a relevant question; do not maximize technique
    count or require every change to use every test level.
+   For meaningful GUI changes, plan actual-app launch and rendered visual
+   inspection of affected screens and states, representative environments,
+   interaction and state/data checks as relevant. Specify how visual observations
+   are obtained and recorded, distinguish mockups and unviewed captures from
+   actual inspection, and identify unavailable target-environment checks. A
+   proposed test is not evidence of execution.
 6. Specify test data, fixtures, dependencies, isolation, cleanup, determinism,
    environment, tolerances, and CI placement where relevant. Avoid hidden
    shared state, brittle timing assumptions, and tests whose expected value is
