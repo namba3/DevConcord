@@ -74,6 +74,43 @@ in visual intent, concrete inconsistencies and product/user impact; aesthetic
 improvements can be valuable without being functional defects. Use existing
 UI/UX quality and issue records, not a new scoring axis.
 
+### Continuous user experience
+
+Evaluate first-use discovery, learning, repeated-task efficiency and cognitive
+ergonomics. Use clear primary paths, contextual help, meaningful defaults,
+progressive disclosure and appropriate expert paths (shortcuts, search, batch
+operations or presets) without hiding essential actions or warnings. Keep
+multiple action paths semantically consistent and share use cases when useful.
+Consider decision count, attention, input-mode switches, fatigue and interruption
+cost, not only click count. Do not mandate every accelerator or onboarding flow.
+
+For GUI, design predictable input feedback, stable control locations, focus,
+selection and scroll anchors across updates; distinguish acceptance, progress
+and committed results. Prefer proportionate notifications and meaningful motion.
+Measure important response, first useful display and completion latency against
+representative workloads; consider incremental rendering, virtualization, caching,
+prefetching and background work only when warranted and safe. Do not fake progress.
+
+Design prevention, detection, explanation, recovery and continuation together.
+Preserve valid inputs and context where safe; make partial results, retry,
+undo/redo and resume semantics truthful. Consider graceful degradation.
+For valuable state restoration, define owner/scope, lifetime, persistence,
+validation, reset, privacy, version and environment changes; do not restore
+stale selections, secrets or other users' state indiscriminately or replay
+destructive operations. Reconcile actual processing state before resuming.
+
+Fit personalization, density, theme, input and platform conventions to real
+needs. Use concrete localized microcopy, distinguish empty/error/loading states,
+and provide honest feedback that supports trust, autonomy and satisfaction.
+Avoid manipulative or intrusive engagement patterns.
+
+Choose task-based evaluation proportionate to impact: first-use, repeat use,
+long sessions, interruption/recovery, latency and satisfaction where relevant.
+Distinguish source review, mockup, real interaction, measurement and actual user
+study; do not require telemetry, fixed thresholds or new scoring axes for all
+projects. Apply only relevant user touchpoints to non-GUI products. See the
+canonical UI/UX guide for detailed criteria.
+
 ### Settings UX
 
 When categories alone make GUI settings hard to find, design search across
