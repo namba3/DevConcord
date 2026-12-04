@@ -73,6 +73,15 @@ issue register as the work source of truth, existing completion axes and
 weights, issue IDs and history, and separate risk records. Add no parallel
 progress ledger or quality score.
 
+For meaningful GUI implementation changes, include actual-app launch and visual
+inspection in the work unit's relevant verification, using the final changed
+implementation and a safe authorized test environment. Reinspect after visual
+fixes. A build, mockup or unviewed capture is not actual visual verification.
+If unable to launch or inspect, retain the reason, affected scope and required
+checks as pending verification under existing completion criteria; do not
+declare visual quality verified. Apply the UI/UX guide and UX workflow as
+relevant; this is not an additional universal quality gate or scoring axis.
+
 When a work unit affects code, builds, or static analysis, include relevant compiler, linter, and static-analysis warnings in verification
 and final review. Try to resolve warnings introduced by the current work within
 that work unit; address related existing warnings when the fix is safe and
