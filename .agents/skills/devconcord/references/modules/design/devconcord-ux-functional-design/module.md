@@ -55,6 +55,25 @@ contracts where useful, not forced rendering APIs. See the canonical UI/UX
 guide for contextual starting dimensions. Do not demand a gallery or GUI
 artifacts for every project.
 
+### Visual craft and aesthetic quality
+
+For GUI work, explicitly design for a polished, harmonious appearance as well
+as usability. Fit the product's visual direction and platform; examine overall
+composition, focal point, balance, alignment and proportions, spacing rhythm,
+typography, palette and surface hierarchy, consistent geometry and icons, and
+details across relevant states. Use shared tokens and components rather than
+ad hoc decoration. Avoid enforcing a fashionable style or ornamental effects.
+Do not trade away readability, interaction, accessibility, security or
+performance for appearance.
+
+For important visual changes, inspect rendered screens or rendered editable
+mockups, including representative themes, scaling, long labels and states.
+Compare before/after where useful; distinguish mockup evidence from real GUI
+execution and report unrendered work as visually unverified. Ground findings
+in visual intent, concrete inconsistencies and product/user impact; aesthetic
+improvements can be valuable without being functional defects. Use existing
+UI/UX quality and issue records, not a new scoring axis.
+
 ### Settings UX
 
 When categories alone make GUI settings hard to find, design search across
