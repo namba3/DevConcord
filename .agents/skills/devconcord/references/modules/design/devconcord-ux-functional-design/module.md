@@ -82,7 +82,10 @@ and critical warnings visible where needed. Put conditional actions in context
 and rare controls behind clearly labelled disclosure; show a summary when a
 hidden setting or filter is active. Consolidate competing duplicate controls
 without removing accessible or efficient expert paths. Preserve useful density
-for comparison work; do not default to sparse layouts or overflow menus.
+for comparison work; do not default to sparse layouts or overflow menus. Try
+grouping, clearer labels, and visual hierarchy before hiding controls. Show
+rare but critical recovery actions when the failure occurs. Preserve position,
+selection, and focus where possible when panels open or close or the view resizes.
 
 For material changes, compare rendered views and representative novice and
 repeat-use tasks, including the route to advanced options and back. Record
