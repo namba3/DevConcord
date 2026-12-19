@@ -28,6 +28,12 @@ Model cancellation as an operation outcome, not as a UI event or stop request al
 
 For critical work, derive a state machine from the contract. Record valid and forbidden transitions, transition preconditions, postconditions/invariants, retry/recovery paths, and any concurrent transitions that race. Include unreachable or non-terminating states only when material. A table or diagram is optional; do not require one for a simple operation.
 
+## Graceful shutdown and crash recovery
+
+Use the graceful shutdown principle from the DevConcord AI-assisted development guide for applications that own important work or persistent state. Unlike cancellation of one operation, stopping the application needs an admission cutoff, an owner and outcome for each in-flight operation, an ordered shutdown of dependent tasks and resources, and an overall deadline within the host's limit. Route applicable OS and application stop events to this contract without blocking the signal handler on cleanup. Repeated requests must not duplicate shutdown work or extend the deadline; choose and document any escalation behavior.
+
+After an uncatchable termination or crash, assume cleanup did not run. Identify what is durable, how unfinished work is recognized at restart, and how replay or reconciliation avoids duplicate effects. On supported targets, verify the applicable stop entry point on a real process, a stuck worker at the deadline, and restart after a kill during a critical transition. Keep those results separate from internal cancellation tests and from power-loss guarantees.
+
 ## Concurrency verification
 
 Choose verification that can exercise or systematically reason about the harmful interleaving: deterministic scheduler/model checks, state-machine or property tests, barriers/channels, fault injection, stress tests, or formal methods as appropriate. Repeated runs alone do not prove that a particular interleaving occurred or that races are absent. For Rust, tools such as loom, Shuttle, Miri, Kani, or Verus are optional candidates; verify tool availability and the behavior it can cover before relying on it. State fixture determinism, execution cost, covered schedules/failures, and remaining unknowns.
