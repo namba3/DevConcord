@@ -74,6 +74,25 @@ in visual intent, concrete inconsistencies and product/user impact; aesthetic
 improvements can be valuable without being functional defects. Use existing
 UI/UX quality and issue records, not a new scoring axis.
 
+### Interface refinement: reduce competition, not capability
+
+For representative GUI views, identify the current object and state, the
+primary next action, and information needed to make that decision. Keep these
+and critical warnings visible where needed. Put conditional actions in context
+and rare controls behind clearly labelled disclosure; show a summary when a
+hidden setting or filter is active. Consolidate competing duplicate controls
+without removing accessible or efficient expert paths. Preserve useful density
+for comparison work; do not default to sparse layouts or overflow menus. Try
+grouping, clearer labels, and visual hierarchy before hiding controls. Show
+rare but critical recovery actions when the failure occurs. Preserve position,
+selection, and focus where possible when panels open or close or the view resizes.
+
+For material changes, compare rendered views and representative novice and
+repeat-use tasks, including the route to advanced options and back. Record
+concrete friction, such as mistaken actions, repeated expansion, or extra
+navigation, when relevant. Distinguish designer walkthroughs from actual user
+evidence. Do not claim an improvement based on appearance alone.
+
 ### Runtime visual verification
 
 After a meaningful GUI implementation change, launch the actual changed app
