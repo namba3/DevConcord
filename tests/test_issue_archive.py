@@ -64,6 +64,37 @@ class IssueArchiveTest(unittest.TestCase):
         self.assertNotIn(DONE.strip(), closed.read_text(encoding="utf-8"))
         self.assertEqual(validate_docs.validate_single_issue_register(self.active, self.archive), [])
 
+    def test_supported_id_header_aliases_archive_and_restore(self):
+        # Same concept, different localized/legacy header: preserve the original schema.
+        original = self.active.read_text(encoding="utf-8")
+        for header in ("Issue ID", "課題ID", "課題番号", "課題ID番号"):
+            with self.subTest(header=header), tempfile.TemporaryDirectory() as directory:
+                self.active = Path(directory) / "issues.md"
+                self.archive = Path(directory) / "archive"
+                self.active.write_text(original.replace("| ID |", f"| {header} |"), encoding="utf-8")
+                self.assertEqual(validate_docs.validate_single_issue_register(self.active), [])
+                code, _, err = self.cli("archive", "--ids", "ISS-0001", "--apply")
+                self.assertEqual(code, 0, err)
+                archived = next(self.archive.glob("closed-*.md"))
+                self.assertIn(f"| {header} |", archived.read_text(encoding="utf-8"))
+                code, _, err = self.cli("restore", "--ids", "ISS-0001", "--reason", "reopen", "--apply")
+                self.assertEqual(code, 0, err)
+                self.assertIn(f"| {header} |", self.active.read_text(encoding="utf-8"))
+                self.assertEqual(validate_docs.validate_single_issue_register(self.active, self.archive), [])
+
+    def test_terminal_vocabulary_is_not_decision_or_requirement_state(self):
+        self.assertEqual(archive.TERMINAL, validate_docs.ARCHIVE_TERMINAL)
+        self.assertEqual(archive.STATUS_HEADERS, validate_docs.STATUS_HEADERS)
+        original = self.active.read_text(encoding="utf-8")
+        for status in ("解決済み", "検証済み", "採用"):
+            with self.subTest(status=status):
+                self.active.write_text(original.replace("| 完了 |", f"| {status} |"), encoding="utf-8")
+                before = self.active.read_bytes()
+                code, _, _ = self.cli("archive", "--ids", "ISS-0001", "--apply")
+                self.assertEqual(code, 1)
+                self.assertEqual(self.active.read_bytes(), before)
+                self.assertFalse(self.archive.exists())
+
     def test_restore_requires_a_reason(self):
         self.assertEqual(self.cli("archive", "--ids", "ISS-0001", "--apply")[0], 0)
         self.assertEqual(self.cli("restore", "--ids", "ISS-0001", "--apply")[0], 1)

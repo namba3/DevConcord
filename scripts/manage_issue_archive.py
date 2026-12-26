@@ -21,8 +21,9 @@ except ImportError:
     import validate_docs
 
 
-TERMINAL = {"完了", "見送り", "done", "closed", "won't fix", "wont fix"}
-STATUS_HEADERS = {"状態", "status"}
+# Keep accepted vocabulary aligned with the validator, including legacy aliases.
+TERMINAL = validate_docs.ARCHIVE_TERMINAL
+STATUS_HEADERS = validate_docs.STATUS_HEADERS
 DATE_HEADERS = {"完了日", "closedat", "terminaldate"}
 ARCHIVE_HEADING = "## 完了課題アーカイブ"
 
@@ -58,7 +59,8 @@ def _row(text: str, path: Path, issue_id: str):
         if not all(re.fullmatch(r":?-+:?", x.replace(" ", "")) for x in separator):
             continue
         keys = [validate_docs._header_key(x) for x in heads]
-        if "id" in keys or "issueid" in keys:
+        id_columns = [i for i, key in enumerate(keys) if key in validate_docs.ID_HEADERS]
+        if len(id_columns) == 1 and cells[id_columns[0]].strip(" `") == issue_id:
             return index, lines[header], lines[header + 1], lines[index], keys, cells
     raise ArchiveError(f"{issue_id}: no table header found")
 

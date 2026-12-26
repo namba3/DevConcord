@@ -12,7 +12,9 @@
 
 | 資料 | 用途 |
 |---|---|
-| [AI支援開発ガイド](common/ai-assisted-development.md) | DDD・自己説明性・Performance / Robustness / Replaceability / Security / Observability by Design、Risk-Proportional Skill Application / Verification、契約・検証、Doc Comments・Annotation Comments、プライバシー・環境衛生 |
+| [AI支援開発ガイド](common/ai-assisted-development.md) | DDD・自己説明性・Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Design、Risk-Proportional Skill Application / Verification、契約・検証、Doc Comments・Annotation Comments、プライバシー・環境衛生 |
+| [Terminology by Design](common/terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・テストの意味の整合 |
+| [DevConcordの用語・表記規約](terminology.md) | DevConcord自身の正式名称・識別子・意味の区別 |
 | [ドキュメント設計ガイド](common/documentation-design.md) | Docs as Product、読者タスクと受け入れ条件、情報設計、正本・版・更新責務、Docs as Code |
 | [Agent Skills運用ガイド](agent-skills.md) | 統合DevConcord Skillの導入、同期、参照、移行、復旧 |
 | [`devconcord` Unified Skill](../.agents/skills/devconcord/SKILL.md) | コマンド/意図ルーティングから専門モジュールを選ぶ単一の公開入口 |
@@ -52,7 +54,8 @@
 | 複数の設計領域をまたいで設計を進める・改善する | [`devconcord design evolve` workflow module](../.agents/skills/devconcord/references/modules/design/devconcord-design-orchestration/module.md) |
 | 利用者タスクから機能・状態・UIモックアップを設計する | [UI/UX設計ガイド](application-design/ui-ux-guide.md)、[UI/UXクイックチェック](application-design/ui-ux-quick-reference.md)、[`devconcord quality ux` workflow module](../.agents/skills/devconcord/references/modules/design/devconcord-ux-functional-design/module.md) |
 | 性能・堅牢性・依存境界・セキュリティを検討する | [設計原則](common/ai-assisted-development.md)、[Secrets by Design](application-design/secrets-by-design.md)、必要に応じた `devconcord quality performance/robustness/replaceability/security` |
-| 可観測性・診断可能性を設計する | [AI支援開発ガイド §9.5](common/ai-assisted-development.md#95-robustness-by-design)、[`devconcord quality observability` workflow module](../.agents/skills/devconcord/references/modules/quality/devconcord-observability-design/module.md) |
+| 可観測性・診断可能性を設計する | [堅牢性との接点（AI支援開発ガイド §9.5）](common/ai-assisted-development.md#95-robustness-by-design)、[`devconcord quality observability` workflow module](../.agents/skills/devconcord/references/modules/quality/devconcord-observability-design/module.md) |
+| 用語の意味・表記・契約を揃える | [Terminology by Design](common/terminology-design.md)、[DevConcordの用語・表記規約](terminology.md) |
 | READMEや文書体系を改善する | [ドキュメント設計ガイド](common/documentation-design.md)、[`devconcord quality documentation` workflow module](../.agents/skills/devconcord/references/modules/quality/devconcord-documentation-architecture/module.md) |
 | DevConcord原則との品質ギャップを全体/差分診断する | [`devconcord review gap` workflow module](../.agents/skills/devconcord/references/modules/verification/devconcord-gap-analysis/module.md) |
 | 提案された変更の実装前影響を評価する | [`devconcord review repository` workflow module](../.agents/skills/devconcord/references/modules/verification/devconcord-repository-review/module.md)のChange Impact Assessment |

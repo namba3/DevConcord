@@ -19,11 +19,12 @@ DevConcordは、設計・開発・レビューの共通資料、テンプレー�
 | Skill非対応環境で手動利用する | [Skill本体と参照資料を渡す方法](docs/agent-skills.md#skills非対応環境で手動利用) |
 | User / Project Scopeへ導入・同期・移行する | [Skills運用ガイド](docs/agent-skills.md)、[Getting Started](docs/getting-started.md) |
 | 利用者が調整できる設定と検索付き設定UIを設計する | [Configuration by Design](docs/application-design/configuration-by-design.md) |
+| 用語と意味の一貫性を設計する | [Terminology by Design](docs/common/terminology-design.md)、[DevConcordの用語・表記規約](docs/terminology.md) |
 | ドキュメントを製品として設計・改善する（Docs as Product） | [ドキュメント設計ガイド](docs/common/documentation-design.md) |
 
 ## 収録内容
 
-- DDD、Self-documenting Code、SDD、DbC、TDD、Performance / Robustness / Replaceability / Security / Observability by Design等の開発・設計ガイド
+- DDD、Self-documenting Code、Terminology by Design、SDD、DbC、TDD、Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Design等の開発・設計ガイド
 - 要求仕様、ADR、課題管理、リスク管理、完成度評価の規約とテンプレート
 - READMEを含む文書設計、導入、更新、検証のための共通指針
 - `AGENTS.md`・`REVIEW.md`生成、Bootstrap、Adoption、設計・開発オーケストレーション、影響評価、テスト設計、実装計画、課題駆動開発、Observability設計、原因分析、エージェント評価、互換性移行、リリース、依存ガバナンス、Synchronization、品質ギャップ分析用Agent Skills

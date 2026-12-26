@@ -21,7 +21,7 @@ This distributable reference contains the detailed procedure for its selected ou
 
 - `AGENTS.md` は日常の変更作業に常時適用する、短く実行可能なルールを記載します。
 - **必須記載事項:** `agents` / `both`モードで生成・更新するすべての`AGENTS.md`には、DevConcordの基本原則の簡潔な説明と、利用可能性を確認した単一公開Skill `devconcord` の必要に応じた利用推奨を含めます。対象リスクが低い場合やSkillの利用可否が未確認の場合も、この2点への言及自体は省略しません。言及を必須とすることは、全原則の詳細分析やSkillの実行を必須にする意味ではありません。
-- 原則の説明には、DDD、SDD、TDD、DbC、Self-documenting Code、UX-Driven Functional Design、Performance / Robustness / Replaceability、Security by Design、Observability & Diagnosability by Design、Docs by Designを短く含めます。詳細な説明は導入済みの共通ガイド等へ委ね、対象に関係しない分析を強制しません。
+- 原則の説明には、DDD、SDD、TDD、DbC、Self-documenting Code、Terminology by Design、UX-Driven Functional Design、Performance / Robustness / Replaceability、Security by Design、Observability & Diagnosability by Design、Docs by Designを短く含めます。詳細な説明は導入済みの共通ガイド等へ委ね、対象に関係しない分析を強制しません。
 - AGENTS.mdの案内は単一公開Skill `devconcord` を示し、作業目的に対応する論理コマンド（例: `devconcord quality security`、`devconcord verify test-design`、`devconcord review repository`）を必要な場合だけ例示します。コマンドはエージェントが解釈する論理的指示であり、シェルコマンドや全ホスト共通のslash commandとして説明しません。内部module IDを独立Skillや導入対象として案内しません。
 - `devconcord` の可用性は対象のProject Scopeと確認可能なUser Scopeの配置先・登録状態に基づいて説明し、Skillファイルの存在からホストによる発見や選択を断定しません。原則適用、ワークフローの推奨、実際の選択・実行を区別し、他の提供元の有用なSkillsも排除しません。
 - サブエージェントの利用方針は対象プロジェクトまたはチームの判断として扱います。新規生成・更新の前に既存`AGENTS.md`と今回の明示指示、および作業に適用されるプロジェクト規約にある関連記述を意味から確認し、利用禁止、条件付き利用、対象範囲、並列数、実行環境、承認条件、判断理由を維持してください。キーワードが見つからないことだけで方針なしと判断しません。既存方針がある場合は今回のデフォルトを追加せず、無条件化・範囲拡大・理由の削除・重複追加をしません。意味が曖昧なら既存文を保護し、解釈できない点を報告してください。
@@ -42,6 +42,7 @@ This distributable reference contains the detailed procedure for its selected ou
 - プロジェクト概要やコード構成の説明を大量に複製せず、必要な資料への相対リンクを使います。
 - 変更前に読むべき資料、編集上の制約、検証コマンド、生成物の扱い、報告事項を、根拠がある範囲で記載します。
 - 変更規模・リスクに応じた影響確認と、共通DoDの適用を短く実行可能なルールにします。全作業に重い手順を課さず、既存の課題表・要求仕様・ADR・リスク記録を管理元として参照し、同じ情報の別台帳を追加しません。
+- Terminology by Designを短い日常ルールとして反映します。要求・設計・コード識別子・公開契約・UI/翻訳・文書・テストの重要な概念の意味を照合し、既存用語正本を再利用します。異名同義・同名異義、文脈・互換別名の対応を区別し、安定識別子・既存契約を機械的に改名しません。導入済みの用語ガイドがあれば参照し、専用台帳を一律生成しません。
 - 意味・責務・契約・振る舞いを名前、型、API、構造、テストで表現し、必要な理由・制約は資料で補う自己説明性の原則を反映します。ドメイン複雑性に応じて適用し、特定のDDD構成や言語機能を強制しません。
 - Docs as Productとして、読者の目的達成を文書品質の目標とする短いルールを含めます。文書または文書に影響する実装の変更時は、対象読者・目的・正本・関連リンクと公開上の互換性を確認し、必要な資料だけ同じ変更単位で更新します。重要な手順・例・表示は代表読者タスクに沿って検証し、未検証範囲を明示します。導入先に共通ドキュメント設計ガイドを採用済みならリンクし、DevConcord固有の配置を強制したりガイド本文を複製したりしません。
 - 公開・重要APIには、対象言語の標準方式で利用者に必要なDoc Commentsを付け、契約・エラー・副作用・制約を実装と同期する方針を反映します。未解決事項や重要な注意には必要に応じて標準Annotationを使い、重要な作業だけ既存課題IDへ結び付けます。詳細規約を重複して複製せず参照してください。
