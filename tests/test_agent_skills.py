@@ -64,6 +64,31 @@ def module(category: str, name: str) -> Path:
 
 
 class UnifiedSkillArchitectureTests(unittest.TestCase):
+    def test_terminology_design_is_integrated_and_official_names_match(self) -> None:
+        # Contract presence and selected formal names only, not semantic correctness.
+        paths = [ROOT / "AGENTS.md", ROOT / "REVIEW.md", ROOT / "README.md",
+                 ROOT / "docs/common/ai-assisted-development.md",
+                 ROOT / "docs/common/ai-development-quick-reference.md",
+                 ROOT / "docs/common/terminology-design.md", ROOT / "docs/terminology.md",
+                 PACKAGE / "references/shared-contracts.md",
+                 module("verification", "devconcord-repository-review"),
+                 module("verification", "devconcord-gap-analysis"),
+                 module("quality", "devconcord-documentation-architecture"),
+                 module("management", "devconcord-generate-agent-guidance").parent / "references/agents-md.md",
+                 module("management", "devconcord-generate-agent-guidance").parent / "references/reviews-md.md"]
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertIn("Terminology by Design", path.read_text(encoding="utf-8"))
+        # Scope the check to current guidance, not user projects or migration fixtures.
+        normative = [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "REVIEW.md",
+                     *(ROOT / "docs").rglob("*.md"), *PACKAGE.rglob("*.md")]
+        for path in normative:
+            with self.subTest(formal_names=path):
+                text = path.read_text(encoding="utf-8")
+                for former in ("UI/UX-driven Functional Design", "Observability by Design",
+                               "Documentation by Design", "Document as a Product"):
+                    self.assertNotIn(former.casefold(), text.casefold())
+
     def test_warning_hygiene_is_risk_proportional_across_existing_guidance(self) -> None:
         common = (ROOT / "docs/common/ai-assisted-development.md").read_text(encoding="utf-8")
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")

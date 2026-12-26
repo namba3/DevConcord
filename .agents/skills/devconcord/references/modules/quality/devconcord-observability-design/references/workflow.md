@@ -199,7 +199,7 @@ failure condition or safe harness.
 
 Place requirements, design decisions, tests, operation guidance, and known
 work in their existing sources of truth. Link signal requirements to relevant
-REQ/NFR/ADR/ISSUE IDs where useful. Do not create a new quality axis,
+REQ/NFR/ADR/ISS IDs where useful. Do not create a new quality axis,
 observability score, issue list, or risk ledger. Reflect observability effects
 in existing reliability, maintainability, security, performance, and release
 readiness axes only when distinct evidence supports those effects; do not

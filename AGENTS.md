@@ -1,7 +1,7 @@
 # DevConcord リポジトリ作業指示
 
 - リポジトリの目的と入口は `README.md`、資料体系は `docs/README.md` と `docs/agent-skills.md` を確認してください。
-- DDD、SDD、TDD、DbC、Self-documenting Code、UX-Driven Functional Design、Performance / Robustness / Replaceability / Security by Design / Observability & Diagnosability by Design、Docs by Designの基本原則を維持してください。各原則は変更に関係する範囲で適用し、UI/UXは利用者の目的・タスクから機能を導く人間中心設計の入力として扱います。Doc Comments・Annotation Commentsと、課題表を作業管理の正本とする運用も維持してください。
+- DDD、SDD、TDD、DbC、Self-documenting Code、Terminology by Design、UX-Driven Functional Design、Performance / Robustness / Replaceability / Security by Design / Observability & Diagnosability by Design、Docs by Designの基本原則を維持してください。各原則は変更に関係する範囲で適用し、UI/UXは利用者の目的・タスクから機能を導く人間中心設計の入力として扱います。Doc Comments・Annotation Commentsと、課題表を作業管理の正本とする運用も維持してください。
 - 作業中の不具合だけでなく、改善・進化の機会を能動的に探します。記録更新が委任されている場合、改善は既存の作業用課題表、進化は別の進化候補表へ必ず記録し、重複しないようにします。起票は採用・実装の許可ではありません。詳細は[課題管理規約 §4.14–4.15](docs/work-management/issue-tracking.md#414-要望提案アイデア)を参照してください。
 - 課題の完了・見送りISSが蓄積する場合は、課題管理規約§2.3の任意Archiveを検討してください。通常はActiveを優先し、ID照合・再発・採番ではArchiveも参照します。移動時の正本一意性と検証根拠を保護してください。
 - 長期・複雑な未完了作業や複数セッションの再開では、既存HANDOFF.mdがあれば補助情報として読み、現在のbranch/worktree・課題表・実装・検証と照合してください。新規作成や許可済みの移設では、HANDOFF.mdを正本の課題表と同じディレクトリに配置します。既存の同等ファイルを複製せず、移設権限を確認してください。HANDOFFは任意の文脈であり証拠・課題状態・権限の正本ではなく、存在しないことだけで開発を停止しません。
@@ -17,7 +17,7 @@
 - 品質評価では既存の完成度10軸・重みを維持し、UI/UX・性能・堅牢性を関連する既存軸へ、交換可能性は主に設計・アーキテクチャとコード品質・保守性へ反映してください。新しい軸や課題・リスクの二重台帳は追加しません。
 - コンパイラ、linter、静的解析等のWarningを確認・解消します。新規警告は原則同じ変更単位で修正し、既存警告は関連性・重要度・修正リスクに応じて段階的に削減します。安易な抑制や検証の弱体化を避け、正当な例外には理由を示します。詳細は[AI支援開発ガイド §10.5](docs/common/ai-assisted-development.md#105-warning-hygiene-progressive-remediation)に従います。
 - AIの完了報告や一時メモを依頼なしにリポジトリ文書へ追加せず、永続化する情報は目的に合う既存の正本へ必要な範囲だけ記録してください。詳細は[ドキュメント設計ガイド](docs/common/documentation-design.md)を参照してください。
-- 資料を変更するときは、関連するガイド、テンプレート、Skills、READMEの用語とリンクを確認し、必要な範囲だけを更新してください。
+- [Terminology by Design](docs/common/terminology-design.md)を適用し、要求・設計、型・関数・列挙値、API・CLI・設定、UI・文書・テストにおける概念の意味と名称を関連範囲で照合してください。DevConcord自身の正式名称と意味の区別は[用語・表記規約](docs/terminology.md)を参照します。互換別名、外部契約、旧形式、ID、リンク・アンカーを機械的に改名せず、必要な更新だけを同じ変更単位で行います。
 - [Docs as Product](docs/common/documentation-design.md#docs-as-productドキュメントを製品として設計する)として、ドキュメントを利用者に価値を届ける製品の一部として扱います。コード・仕様・設定の変更では関連文書への影響を確認し、対象読者・正本・既存導線を保って必要な資料を同じ変更単位で更新してください。重要な文書変更では入口から代表的な読者タスクを確認し、実行・実表示・静的検査の証拠と未検証範囲を区別します。文書設計の詳細は[共通ガイド](docs/common/documentation-design.md)を参照し、大きな文書体系のレビュー・改善には利用可能なら `quality documentation` workflowを使います。
 - [人が読む数値](docs/application-design/ui-ux-guide.md#sec13-human-readable-numbers)はロケールに合う桁区切りと単位で示し、容量の正確なバイト数を確認・コピーできるようにします。表示用の丸めを計算・保存に持ち込みません。
 - GUI設計・実装では[UI/UX設計ガイド](docs/application-design/ui-ux-guide.md#sec09-component-reuse)に従い既存部品の調査・再利用・合成、共通トークンと契約を優先し、重複や過剰抽象化を避けます。文字・操作領域・間隔・余白・階層、機能識別性、入力値に適した部品、モーダル/非中断型UIの選択をタスクと環境から設計し、実際の描画・操作を必要な範囲で確認します。固定サイズや独立カタログを一律に強制しません。

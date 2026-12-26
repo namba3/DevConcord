@@ -102,7 +102,7 @@ risk scoring or a parallel ledger.
 For the requested scope, state the target requirements or behavior, current
 evidence inspected, key decisions and assumptions, affected contracts and
 areas, ordered increments and real dependencies, acceptance and verification
-conditions per increment, related REQ / NFR / ADR / ISSUE IDs, deferred work,
+conditions per increment, related REQ / NFR / ADR / ISS IDs, deferred work,
 and open risks. Use the target's existing planning format when one is
 established; otherwise provide a concise plan without creating a new project
 document by default.

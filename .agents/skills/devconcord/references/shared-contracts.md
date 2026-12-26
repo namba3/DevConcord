@@ -26,7 +26,7 @@ Select local checks from the changed surfaces and their actual risks, using exis
   advances an existing purpose without changing its contract; an evolution
   proposal enables a new capability or a different way to achieve a user goal.
 - At a useful checkpoint or before completion, record every concrete improvement
-  in the canonical work register (`ISS-####`) and every concrete evolution
+  in the canonical issue register (`ISS-####`) and every concrete evolution
   proposal in its distinct register (`EVOL-####`) if those records may be
   edited. Check duplicates and update the existing record when there is new
   evidence. Distinguish observation, value hypothesis, and unverified points.
@@ -53,7 +53,11 @@ Normal completion reports should lead with the outcome, relevant verification an
 
 ## Shared design and development principles
 
-Apply DDD, SDD, TDD, DbC, self-documenting code, UX-driven functional design, performance/robustness/replaceability/security by design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. Work-management issue tables remain the work-tracking source of truth; do not create duplicate risk or quality ledgers.
+Apply DDD, SDD, TDD, DbC, Self-documenting Code, Terminology by Design, UX-Driven Functional Design, Performance / Robustness / Replaceability / Security by Design, Observability & Diagnosability by Design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. The canonical issue register remains the work-tracking source of truth; do not create duplicate risk or quality ledgers.
+
+### Terminology by Design
+
+For material concepts, trace meaning from requirements and domain models to code identifiers, types, states, API/CLI/configuration, UI and localized labels, documentation, tests and operational evidence. Reuse the existing vocabulary source, distinguish homonyms, synonyms and context boundaries, and map intentional aliases rather than requiring identical spellings. Keep compatibility of public and persisted identifiers; verify affected contracts and accepted aliases. Prefer a shared definition for the same controlled vocabulary where useful; do not create a mandatory terminology ledger or separate score. Apply the canonical reference in `docs/common/terminology-design.md` when needed using the installed-revision reference flow.
 
 ### Configuration by Design
 

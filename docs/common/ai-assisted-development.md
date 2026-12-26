@@ -1,6 +1,6 @@
 # AIコーディング時代のソフトウェア設計・開発手法ガイド
 
-> DDD・TDD・SDDを中心に、UI/UXを起点とする機能設計、Performance / Robustness / Replaceability / Security / Observability by Design、契約・検証、レビュー、課題表による管理を統合した実践資料
+> DDD・TDD・SDDを中心に、UI/UXを起点とする機能設計、Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Design、契約・検証、レビュー、課題表による管理を統合した実践資料
 
 - **版**: 1.4
 - **作成日**: 2026-10-11
@@ -29,12 +29,13 @@ AIコーディングにおける中心課題は、単にコードを高速に生
 | 検証 | 要求・設計・安全性を満たしているか | CI、契約・性質・状態遷移・回帰テスト、レビュー |
 | 維持・進化 | 変更を重ねても設計が壊れないか | Evolutionary Architecture、Fitness Functions、課題表 |
 
-開発では、次の7つを横断的な基本設計原則として扱う。これらは設計品質のすべてを説明するものではなく、正確性、アクセシビリティ、プライバシー等の要求を置き換えない。
+開発では、次の8つを横断的な基本設計原則として扱う。これらは設計品質のすべてを説明するものではなく、正確性、アクセシビリティ、プライバシー等の要求を置き換えない。
 
 | 基本設計原則 | 重視する設計品質 |
 |---|---|
 | DDD | ドメイン概念と責務の正しさ |
 | Self-documenting Code | 設計の理解可能性 |
+| [Terminology by Design](terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・検証を横断した意味の一貫性 |
 | Performance by Design | 処理構造の効率性 |
 | Robustness by Design | 異常条件への耐性、状態・データ整合性、回復可能性 |
 | Replaceability by Design | 主要な技術依存の適切な局所化と、必要な境界での変更容易性 |
@@ -53,7 +54,7 @@ UI/UXは上記原則と同じ分類に置く技術的品質軸ではなく、人
 6. **設計判断を残す**。結論だけでなく、理由・代替案・制約を記録する。
 7. **ドキュメントを製品として扱い、価値ある情報を持続的に届ける**（[Docs as Product](documentation-design.md)）。読者が発見・理解し目的を達成できる品質を設計し、重要な文書は実際の読者タスクと対象版で検証する。必要な文書更新を実装と同じ変更単位で扱い、情報の重複や不要な作業記録は避ける。AIの完了報告や一時メモを依頼なしにリポジトリ文書へ複製せず、後続作業に必要な判断・状態・再現性・受け入れ根拠だけを目的に合う既存の正本へ記録する。一時メモは用途と整理・削除の契機を持たせ、役目を終えた内容を残さない。文書や抽象化を増やすこと自体を目的にしない。
 8. **変更を小さく統合する**。レビュー、CI、ロールバック可能性を重視する。
-9. **コードで表せる意味・責務・契約・振る舞いは、コードの構造に表現する**。コードだけでは伝わらない要求、設計理由、制約、トレードオフ、運用知識、検証根拠は、それぞれ適切な資料で補う。
+9. **コードで表せる意味・責務・契約・振る舞いは、コードの構造に表現する**。Terminology by Designに従い、重要な概念・状態・操作を要求から型・API・UI・テストまで追跡し、文脈ごとの正規語と安定識別子の意味を保つ。コードだけでは伝わらない要求、設計理由、制約、トレードオフ、運用知識、検証根拠は、それぞれ適切な資料で補う。
 10. **品質を設計時から作り込む**。必要に応じて、ユーザーのタスク・性能上重要な経路・異常時の状態と保証を要求・機能・アーキテクチャへ反映する。
 
 Self-documenting Code（自己説明的なコード）は、命名やコメント量だけの規則でも、独立した開発方法論でもない。ドメインの意味、責務、構造、契約、振る舞いを、開発者が実装から理解しやすくする横断的な品質原則である。コードは現在の実装を示すが、要求への適合を保証しない。要求仕様、受け入れ条件、実装から独立した検証を引き続き維持する。自己説明性を評価するときは、[Self-documenting Score（SDS）](../work-management/issue-tracking.md#35-self-documenting-scoresds)を独立した補助指標として参照する。
@@ -90,7 +91,7 @@ Self-documenting Code（自己説明的なコード）は、命名やコメン�
 
 **S = 特に重視 / A = 積極採用 / B = 選択的採用**。優先度は「常に全部入れる」という意味ではない。
 
-手法は役割を区別して組み合わせる。UI/UXガイドは人間中心の要求・機能設計、SDDは要求から検証への追跡、DbCは契約、DDDはドメイン表現、Self-documenting Codeは理解可能性、Performance / Robustness / Replaceability / Security / Observability by Designは横断的な設計品質、TDD・テストは振る舞いの検証を担う。ツールや成果物の導入自体を目的にせず、リスクと規模に応じて必要な部分を使う。優先度は「常に全部入れる」という意味ではない。
+手法は役割を区別して組み合わせる。UI/UXガイドは人間中心の要求・機能設計、SDDは要求から検証への追跡、DbCは契約、DDDはドメイン表現、Self-documenting Codeは理解可能性、Terminology by Designは概念と契約の一貫性、Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Designは横断的な設計品質、TDD・テストは振る舞いの検証を担う。ツールや成果物の導入自体を目的にせず、リスクと規模に応じて必要な部分を使う。優先度は「常に全部入れる」という意味ではない。
 
 ### 2.1 Self-documenting Codeへの貢献
 
@@ -187,7 +188,7 @@ pub unsafe fn read_byte(ptr: *const u8) -> u8 {
 
 Annotation Commentsは、ソース上で未解決事項や重要な注意を示す短い目印とする。標準分類は `TODO`（今後の作業）、`FIXME`（既知の問題）、`HACK`（意図的な暫定対応）、`NOTE`（非自明な制約・補足）、`PERF`（性能上の懸念）、`SECURITY`（セキュリティ上の注意・未解決事項）、`DEPRECATED`（非推奨・移行案内）とする。記述例は `TODO(ISS-0042): 部分読み込み時の再試行処理を追加する。` のように、具体的な内容を簡潔に記す。API自体を非推奨にするときは、コメントだけでなくRustの `#[deprecated(since = "...", note = "...")]` や他言語の標準属性・アノテーション等を併用し、利用者への警告や生成ドキュメントに反映する。移行作業が残る場合は標準属性だけに課題追跡を任せず、必要なAnnotationと課題IDで管理する。
 
-重要な未解決事項は既存の課題ID（通常 `ISS-NNNN`）へ結び付け、優先度・状態・完了条件・検証根拠は課題表を唯一の管理元とする。課題IDを推測せず、軽微な局所メモや恒久的な `NOTE` を無条件に課題化しない。課題の解決時には関連注釈を削除するか、現在も有効な制約を示す説明に更新する。Annotationだけで課題を管理したり、正式なAPI契約を代替したりしない。利用者に影響する既知の制約はDoc Commentsにも記し、対応作業は注釈と課題表で追跡する。
+重要な未解決事項は既存の課題ID（通常 `ISS-####`）へ結び付け、優先度・状態・完了条件・検証根拠は課題表を唯一の管理元とする。課題IDを推測せず、軽微な局所メモや恒久的な `NOTE` を無条件に課題化しない。課題の解決時には関連注釈を削除するか、現在も有効な制約を示す説明に更新する。Annotationだけで課題を管理したり、正式なAPI契約を代替したりしない。利用者に影響する既知の制約はDoc Commentsにも記し、対応作業は注釈と課題表で追跡する。
 
 Doc Commentsの生成・リンク・使用例や公開API不足の検証は、対象言語の標準ツールと公開範囲に応じて導入する。Annotationの課題ID、解決済み参照、秘密情報などを機械検査する場合は、可能な限り言語対応の構文解析や既存ツールを使い、コード・文字列リテラル・文書例を区別する。単純な文字列検索を意味解析として扱わず、過剰な独自パーサーを作らない。`scripts/validate_docs.py` はMarkdown資料の検証を目的とし、ソースコメントの検証を混在させない。自動検査がない場合も、変更に応じたレビューとテストで整合性を確かめる。
 
@@ -732,7 +733,7 @@ DB/ストレージ、ネットワーク/HTTP、シリアライズ、ロギング
 - 交換対象、変更が必要な層、データ移行・互換性、残るプラットフォーム差を説明できる。
 - 性能・セキュリティ・運用・UX上の差異を把握し、必要ならベンチマーク/統合テスト/交換実験で比較する。
 
-DDDはドメイン概念を技術選択から独立させ、Self-documenting Codeは境界と契約の意図を読みやすくする。Performance by Designは間接化・変換コストを、Robustness by Designは交換後にも不変条件・失敗時保証を保つことを評価する。UI/UX-driven Functional Designは利用者の必要な振る舞いをUI技術と分離して定義する。変更容易性と性能・堅牢性・UXの競合は実際の価値と根拠で判断し、重要な選択はADRへ記録する。
+DDDはドメイン概念を技術選択から独立させ、Self-documenting Codeは境界と契約の意図を読みやすくする。Performance by Designは間接化・変換コストを、Robustness by Designは交換後にも不変条件・失敗時保証を保つことを評価する。UX-Driven Functional Designは利用者の必要な振る舞いをUI技術と分離して定義する。変更容易性と性能・堅牢性・UXの競合は実際の価値と根拠で判断し、重要な選択はADRへ記録する。
 
 ### 9.7 Security by Design
 
@@ -1008,6 +1009,7 @@ Requirement (REQ-... / NFR-...)
 - [ ] CIおよび必要なOS別検証を実施した。実行できない場合は理由と残るリスクを記録し、成功扱いにしない。
 - [ ] セキュリティ・互換性・パフォーマンス・堅牢性の影響を評価した。重要な操作は関連する異常条件、整合性、復旧の検証を行った。
 - [ ] 設計変更があればADR・仕様・関連文書を更新した。
+- [ ] 重要な概念・状態・操作の変更では、正本、コード、API/設定、UI、関連文書・テスト間の意味と互換性を確認した。
 - [ ] 利用・運用・保守に影響する変更では、正本の手順・対応版・例・制約を更新し、重要な読者タスクを実際の入口から検証した。未検証・保留の影響と誤用防止策を示した。
 - [ ] 必要なレビューを完了し、指摘を解決または別課題として記録した。
 - [ ] 検証証跡、未解決リスク、関連課題の状態を更新した。
@@ -1063,7 +1065,7 @@ repository/
 - Consider workload, algorithm/data-structure cost, CPU/GPU, memory, and I/O when relevant; measure before local optimization.
 - For important operations, define relevant failure conditions, invariants, consistency, and recovery guarantees; test the selected failure modes.
 - Report verification actually performed, limitations, and remaining risks.
-- Update the existing issue table and related design docs when needed.
+- Update the existing issue register and related design docs when needed.
 ```
 
 パスはプロジェクトの実際の構成に合わせて変更する。

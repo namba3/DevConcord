@@ -130,6 +130,7 @@ mandatory checklist:
 - **Requirements, domain, and architecture:** DDD, SDD, DbC, user goals,
   acceptance conditions, domain/code alignment, responsibilities, traceability,
   ADRs, justified technology choices, and unnecessary complexity.
+- **Terminology by Design:** trace material concepts, states, units and actions across requirements, domain/code identifiers, API/CLI/configuration, UI/localization, documentation, tests and operations. Compare meanings, context boundaries, authoritative definitions and compatibility aliases; do not equate matching strings with matching behavior or create a new score.
 - **Performance:** workload and environment, latency/throughput/resources,
   algorithm and data structures, streaming/lazy work/caching, concurrency,
   limits, bottlenecks, benchmark conditions, and regression evidence.
