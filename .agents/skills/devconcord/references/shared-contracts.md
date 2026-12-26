@@ -53,7 +53,7 @@ Normal completion reports should lead with the outcome, relevant verification an
 
 ## Shared design and development principles
 
-Apply DDD, SDD, TDD, DbC, self-documenting code, UX-driven functional design, performance/robustness/replaceability/security by design, and documentation by design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. Work-management issue tables remain the work-tracking source of truth; do not create duplicate risk or quality ledgers.
+Apply DDD, SDD, TDD, DbC, self-documenting code, UX-driven functional design, performance/robustness/replaceability/security by design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. Work-management issue tables remain the work-tracking source of truth; do not create duplicate risk or quality ledgers.
 
 ### Configuration by Design
 
