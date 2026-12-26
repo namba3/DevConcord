@@ -3,7 +3,7 @@
 
 ## Purpose
 
-Treat documentation as a product: design for reader outcomes, task completion, and sustained quality while preserving the project's existing structure, conventions, content, links, and publishing behavior.
+Docs as Product: design for reader outcomes, task completion, and sustained quality while preserving the project's existing structure, conventions, content, links, and publishing behavior.
 
 ## When to use / not use
 

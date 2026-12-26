@@ -149,7 +149,7 @@ mandatory checklist:
   states, reversibility, cancellation/progress, feedback, accessibility,
   platform conventions, and validation evidence. Apply GUI criteria only when
   the product has a GUI.
-- **Documentation:** Document as a Product, reader outcomes and task-level acceptance, entry points and reader tasks, progressive disclosure,
+- **Documentation:** Docs as Product, reader outcomes and task-level acceptance, entry points and reader tasks, progressive disclosure,
   source of truth, duplication/conflicts, terminology, links, implementation
   alignment, API/CLI/configuration instructions, change follow-through,
   and documentation validation. Document count and length are not quality
