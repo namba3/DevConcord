@@ -13,7 +13,7 @@
 | 資料 | 用途 |
 |---|---|
 | [AI支援開発ガイド](common/ai-assisted-development.md) | DDD・自己説明性・Performance / Robustness / Replaceability / Security / Observability by Design、Risk-Proportional Skill Application / Verification、契約・検証、Doc Comments・Annotation Comments、プライバシー・環境衛生 |
-| [ドキュメント設計ガイド](common/documentation-design.md) | 読者中心の情報設計、README・文書の役割、ナビゲーション、Single Source of Truth、変更影響、Docs as Code |
+| [ドキュメント設計ガイド](common/documentation-design.md) | Document as a Product、読者タスクと受け入れ条件、情報設計、正本・版・更新責務、Docs as Code |
 | [Agent Skills運用ガイド](agent-skills.md) | 統合DevConcord Skillの導入、同期、参照、移行、復旧 |
 | [`devconcord` Unified Skill](../.agents/skills/devconcord/SKILL.md) | コマンド/意図ルーティングから専門モジュールを選ぶ単一の公開入口 |
 

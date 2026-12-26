@@ -18,7 +18,7 @@
 - コンパイラ、linter、静的解析等のWarningを確認・解消します。新規警告は原則同じ変更単位で修正し、既存警告は関連性・重要度・修正リスクに応じて段階的に削減します。安易な抑制や検証の弱体化を避け、正当な例外には理由を示します。詳細は[AI支援開発ガイド §10.5](docs/common/ai-assisted-development.md#105-warning-hygiene-progressive-remediation)に従います。
 - AIの完了報告や一時メモを依頼なしにリポジトリ文書へ追加せず、永続化する情報は目的に合う既存の正本へ必要な範囲だけ記録してください。詳細は[ドキュメント設計ガイド](docs/common/documentation-design.md)を参照してください。
 - 資料を変更するときは、関連するガイド、テンプレート、Skills、READMEの用語とリンクを確認し、必要な範囲だけを更新してください。
-- コード・仕様・設定の変更では関連文書への影響を確認し、対象読者・正本・既存導線を保って必要な資料だけ更新してください。文書設計の詳細は[共通ガイド](docs/common/documentation-design.md)を参照し、大きな文書体系のレビュー・改善には利用可能なら `quality documentation` workflowを使います。
+- [Document as a Product](docs/common/documentation-design.md#document-as-a-productドキュメントを製品として設計する)として、ドキュメントを利用者に価値を届ける製品の一部として扱います。コード・仕様・設定の変更では関連文書への影響を確認し、対象読者・正本・既存導線を保って必要な資料を同じ変更単位で更新してください。重要な文書変更では入口から代表的な読者タスクを確認し、実行・実表示・静的検査の証拠と未検証範囲を区別します。文書設計の詳細は[共通ガイド](docs/common/documentation-design.md)を参照し、大きな文書体系のレビュー・改善には利用可能なら `quality documentation` workflowを使います。
 - [人が読む数値](docs/application-design/ui-ux-guide.md#sec13-human-readable-numbers)はロケールに合う桁区切りと単位で示し、容量の正確なバイト数を確認・コピーできるようにします。表示用の丸めを計算・保存に持ち込みません。
 - GUI設計・実装では[UI/UX設計ガイド](docs/application-design/ui-ux-guide.md#sec09-component-reuse)に従い既存部品の調査・再利用・合成、共通トークンと契約を優先し、重複や過剰抽象化を避けます。文字・操作領域・間隔・余白・階層、機能識別性、入力値に適した部品、モーダル/非中断型UIの選択をタスクと環境から設計し、実際の描画・操作を必要な範囲で確認します。固定サイズや独立カタログを一律に強制しません。
 - GUIの[洗練](docs/application-design/ui-ux-guide.md#sec04-ui-refinement)では、機能を一律に減らさず、主操作・判断に必要な状態・重大な警告を優先し、詳細は発見可能な経路へ整理します。重要画面では描画と代表操作を比較し、初回の発見性と反復操作の効率を両方確認します。

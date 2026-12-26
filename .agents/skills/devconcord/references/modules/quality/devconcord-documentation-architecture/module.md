@@ -3,7 +3,7 @@
 
 ## Purpose
 
-Improve documentation around real reader tasks while preserving the project's existing structure, conventions, content, links, and publishing behavior.
+Treat documentation as a product: design for reader outcomes, task completion, and sustained quality while preserving the project's existing structure, conventions, content, links, and publishing behavior.
 
 ## When to use / not use
 
@@ -14,13 +14,14 @@ Improve documentation around real reader tasks while preserving the project's ex
 ## Workflow
 
 1. Inspect the target's `AGENTS.md`, `REVIEW.md`, README, docs tree, source/configuration, existing publishing system, documentation conventions, tests and CI. Establish current worktree state and protect local changes.
-2. Identify actual readers, their tasks, current entry points, canonical sources, and high-impact paths such as published URLs, anchors, generated references, sidebars and examples. Separate observed facts from assumptions and unverified claims.
+2. Identify actual readers, their tasks, acceptance criteria, current entry points, canonical sources, and high-impact paths such as published URLs, anchors, generated references, sidebars and examples. Separate observed facts from assumptions and unverified claims.
 3. Review whether the information is findable and accurate: purpose and audience, grouping and naming, headings, progressive detail, concise but complete explanations, consistent terminology, links, examples, duplication and conflicts with code or configuration.
 4. Trace only relevant change impact: features to user guidance/specifications; public APIs to API references, examples and migration notes; CLI changes to command guidance; configuration to references/deployment; architecture to design records/ADRs; CI or development-environment changes to setup; release changes to release/runbook material. Do not rewrite unaffected documents. When implementation, requirements and docs disagree, compare verifiable evidence and intended change; surface unresolved ownership instead of guessing.
 5. Propose the smallest useful change. Keep the current architecture when it works; do not impose a DevConcord directory layout, README template, documentation site, language or file count. Separate pages only where audience, task, ownership, update cadence or review value justify it.
 6. Preserve a clear source of truth. Replace repeated rules with summaries and links; keep generated outputs tied to an identified editable source. Preserve requirements, ADRs, issue IDs, links and existing tracking practices; do not create a parallel quality or task ledger.
-7. Validate changed links, anchors, examples and the target's existing documentation build/lint/test commands. Prefer existing tooling. Report static checks separately from semantic review and real-reader/agent testing.
-8. Report changed paths, preserved links/content, checks run, remaining conflicts and unverified claims. Never describe an unrun command or unimplemented feature as verified.
+7. Validate changed links, anchors, examples and the target's existing documentation build/lint/test commands. Prefer existing tooling. For material changes, follow the actual reader entry point through representative tasks, verify runnable examples against the applicable version, and inspect the rendered output where relevant. Distinguish static checks, semantic review, task walkthroughs and real-reader/agent testing. Record unverified scope, impact and mitigation; coordinate necessary documentation updates with the corresponding change or release.
+8. Identify ownership, update triggers, existing feedback paths and retirement/migration needs where material. Use the existing issue or review process for gaps; do not require new analytics, tracking systems or a documentation portal.
+9. Report changed paths, preserved links/content, checks run, remaining conflicts and unverified claims. Never describe an unrun command or unimplemented feature as verified.
 
 ## Review checks
 
