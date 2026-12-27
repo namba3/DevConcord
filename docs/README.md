@@ -98,6 +98,7 @@ Pull Request と `main` への push で、Markdownlint、DevConcord内のMarkdow
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
+python3 -m pip install -r requirements-bootstrap.txt
 python3 -m pip install -r requirements-dev.txt
 python3 scripts/validate_docs.py
 python3 -B -m unittest discover -s tests -v

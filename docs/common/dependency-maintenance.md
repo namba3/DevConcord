@@ -59,6 +59,6 @@
 
 ### DevConcord自身の設定
 
-DevConcordリポジトリでは [Dependabot設定](../../.github/dependabot.yml) でpip、npm、GitHub Actionsの週次通常更新PRを設定し、[依存監査workflow](../../.github/workflows/dependency-audit.yml) ではPythonの開発・監査用requirementsとNodeの固定lockfileの脆弱性照会を日次・関連PR/pushで実施する。失敗を許容する設定や自動マージは置かない。これはPython/Node依存の監査であり、Actions自身、OS/ランタイム全体の脆弱性検出を保証しない。CI Actionは確認済みのタグに対応する完全なcommit SHAで固定し通常更新PRの対象とする。GitHub側のalerts/security updates有効化や実際の定期run/通知権限は設定と実測を別確認する。外部導入先には対象言語・既存CIに適合させ、無断でWorkflowやGitHub設定を変更しない。
+DevConcordリポジトリでは [Dependabot設定](../../.github/dependabot.yml) でpip、npm、GitHub Actionsの週次通常更新PRを設定し、[依存監査workflow](../../.github/workflows/dependency-audit.yml) ではPythonの開発・監査用requirementsとNodeの固定lockfileの脆弱性照会を日次・関連PR/pushで実施する。失敗を許容する設定や自動マージは置かない。これはPython/Node依存の監査であり、Actions自身、OS/ランタイム全体の脆弱性検出を保証しない。CI Actionは確認済みのタグに対応する完全なcommit SHAで固定し通常更新PRの対象とする。Pythonのインストーラも requirements-bootstrap.txt で固定する。初回のCI監査ではrunner付属pip 25.0.1の脆弱性を検出したため、[pip 26.3.1](https://pypi.org/project/pip/26.3.1/)に置き換え、監査除外をせず再検証する。GitHub側のalerts/security updates有効化や実際の定期run/通知権限は設定と実測を別確認する。外部導入先には対象言語・既存CIに適合させ、無断でWorkflowやGitHub設定を変更しない。
 
 今回の導入に伴い、Markdownlint toolingをpackage.json/package-lock.jsonに移し、旧0.23.3の解決で発見したmarkdown-itとsmol-tomlの既知脆弱性を0.25.0への対象限定更新で解消する。KaTeXについては依存元micromark-extension-mathの指定範囲内では修正版が解決できないため、当該親依存だけに修正版0.18.2のoverrideを置く（[GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7)）。この非互換範囲への上書きは暫定措置であり、通常のMarkdownlint・数学表現の回帰テストで確認し、上流の対応版が出た次の週次確認で解除/再評価する。無差別なoverrideや強制修正ではない。

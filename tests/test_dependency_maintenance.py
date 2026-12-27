@@ -54,6 +54,12 @@ class DependencyMaintenanceTests(unittest.TestCase):
         commands = "\n".join(commands)
         self.assertIn("python -m venv", commands)
         self.assertIn("requirements-audit.txt", commands)
+        self.assertIn("requirements-bootstrap.txt", commands)
+        bootstrap = (ROOT / "requirements-bootstrap.txt").read_text(encoding="utf-8")
+        self.assertRegex(bootstrap, r"(?m)^pip==\d+\.\d+\.\d+$")
+        docs_jobs = read_yaml(".github/workflows/docs.yml")["jobs"]
+        docs_commands = "\n".join(step.get("run", "") for step in docs_jobs["python-validation"]["steps"])
+        self.assertIn("requirements-bootstrap.txt", docs_commands)
         self.assertIn("pip_audit --strict --requirement requirements-dev.txt", commands)
         self.assertIn("pip_audit --strict\n", commands)
         self.assertIn("npm audit --audit-level=low", commands)

@@ -43,6 +43,7 @@ jobs:
       - name: Install pinned audit tool
         run: |
           python -m venv "$RUNNER_TEMP/devconcord-audit"
+          "$RUNNER_TEMP/devconcord-audit/bin/python" -m pip install --requirement requirements-bootstrap.txt
           "$RUNNER_TEMP/devconcord-audit/bin/python" -m pip install --requirement requirements-audit.txt
 
       - name: Audit documentation dependencies and transitive resolution
