@@ -28,7 +28,7 @@ class DocumentationBoundaryTests(unittest.TestCase):
         self.assertIn("Security Update Fast Path", guide)
 
     def test_maintainer_guide_is_discoverable_and_not_shared_guidance(self) -> None:
-        maintainer = read("MAINTAINING.md")
+        maintainer = read("maintenance/README.md")
         self.assertIn("導入先プロジェクトへ配布・同期する共通規約ではありません", maintainer)
         for path in (
             ".github/dependabot.yml",
@@ -37,10 +37,10 @@ class DocumentationBoundaryTests(unittest.TestCase):
             "package-lock.json",
         ):
             self.assertTrue((ROOT / path).is_file())
-            self.assertIn(f"]({path})", maintainer)
-        self.assertIn("MAINTAINING.md", read("README.md"))
-        self.assertIn("../MAINTAINING.md", read("docs/README.md"))
-        self.assertIn("../MAINTAINING.md", read("docs/getting-started.md"))
+            self.assertIn(f"](../{path})", maintainer)
+        self.assertIn("maintenance/README.md", read("README.md"))
+        self.assertIn("../maintenance/README.md", read("docs/README.md"))
+        self.assertIn("../maintenance/README.md", read("docs/getting-started.md"))
 
     def test_report_exception_and_shared_boundary_reach_agent_contracts(self) -> None:
         guide = read("docs/common/documentation-design.md")

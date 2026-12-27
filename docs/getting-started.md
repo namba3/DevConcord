@@ -258,4 +258,4 @@ python3 ~/projects/devconcord/scripts/manage_skills.py reference \
 
 ## DevConcord自身の検証
 
-DevConcordリポジトリを開発・保守する場合は[保守ガイド](../MAINTAINING.md)を参照してください。導入先の検証にDevConcord内部の検証器をそのまま適用する必要はありません。
+DevConcordリポジトリを開発・保守する場合は[保守ガイド](../maintenance/README.md)を参照してください。導入先の検証にDevConcord内部の検証器をそのまま適用する必要はありません。

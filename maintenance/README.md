@@ -1,18 +1,18 @@
 # DevConcordの保守ガイド
 
-対象読者はDevConcord自体を開発・保守する人とエージェントです。導入先プロジェクトへ配布・同期する共通規約ではありません。共通原則は[資料一覧](docs/README.md)、作業・レビュー規則は[AGENTS.md](AGENTS.md)と[REVIEW.md](REVIEW.md)を参照してください。
+対象読者はDevConcord自体を開発・保守する人とエージェントです。導入先プロジェクトへ配布・同期する共通規約ではありません。共通原則は[資料一覧](../docs/README.md)、作業・レビュー規則は[AGENTS.md](../AGENTS.md)と[REVIEW.md](../REVIEW.md)を参照してください。
 
 ## 依存関係の保守
 
-共通の判断手順は[Dependency Maintenance](docs/common/dependency-maintenance.md)に従います。実際の設定と解決版は次を正本とします。
+共通の判断手順は[Dependency Maintenance](../docs/common/dependency-maintenance.md)に従います。実際の設定と解決版は次を正本とします。
 
 | 対象 | 正本・確認先 |
 |---|---|
-| 通常更新PRの対象・頻度 | [Dependabot設定](.github/dependabot.yml) |
-| 独立監査の対象・頻度・権限 | [依存監査workflow](.github/workflows/dependency-audit.yml) |
-| Pythonの固定依存・監査ツール・インストーラ | [requirements-dev.txt](requirements-dev.txt)、[requirements-audit.txt](requirements-audit.txt)、[requirements-bootstrap.txt](requirements-bootstrap.txt) |
-| Nodeの開発ツール・解決版・override | [package.json](package.json)、[package-lock.json](package-lock.json) |
-| CI実行環境・Action固定SHA・検証内容 | [文書検証workflow](.github/workflows/docs.yml)、依存監査workflow |
+| 通常更新PRの対象・頻度 | [Dependabot設定](../.github/dependabot.yml) |
+| 独立監査の対象・頻度・権限 | [依存監査workflow](../.github/workflows/dependency-audit.yml) |
+| Pythonの固定依存・監査ツール・インストーラ | [requirements-dev.txt](../requirements-dev.txt)、[requirements-audit.txt](../requirements-audit.txt)、[requirements-bootstrap.txt](../requirements-bootstrap.txt) |
+| Nodeの開発ツール・解決版・override | [package.json](../package.json)、[package-lock.json](../package-lock.json) |
+| CI実行環境・Action固定SHA・検証内容 | [文書検証workflow](../.github/workflows/docs.yml)、依存監査workflow |
 
 Dependabotの通常更新PR設定だけではGitHub側のalerts/security updates有効化を証明しません。実際の定期run・通知・失敗を確認してください。独立監査はPython/Nodeの依存が対象であり、Actions・OS・ランタイム全体の脆弱性検出を保証しません。
 
@@ -36,4 +36,4 @@ npm run lint:markdown
 
 資料中のコード片には説明用・疑似コードも含むため、すべてのコードフェンスを実行可能なサンプルとは扱いません。実行可能なサンプルを追加する場合は、対象を特定した検証を別途設けます。
 
-これらの静的検査・ユニットテストだけでは、Codex、Claude Code、Copilot等がSkillsを発見・選択・実行する品質を実証できません。実エージェントの対象環境・版・探索パス・権限の確認は[Agent Skills運用ガイド](docs/agent-skills.md)と[統合シナリオ](tests/integration/README.md)に従います。
+これらの静的検査・ユニットテストだけでは、Codex、Claude Code、Copilot等がSkillsを発見・選択・実行する品質を実証できません。実エージェントの対象環境・版・探索パス・権限の確認は[Agent Skills運用ガイド](../docs/agent-skills.md)と[統合シナリオ](../tests/integration/README.md)に従います。
