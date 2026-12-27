@@ -22,6 +22,8 @@
 
 | 正規語・識別子 | 意味と境界 |
 |---|---|
+| Dependency Maintenance / Dependency Governance | [依存の継続保守](common/dependency-maintenance.md) / `lifecycle dependencies` の設計・更新判断workflow。保守責務は専門workflowの選択可否と別 |
+| Dependency Maintenance Loop / Security Update Fast Path | 通常更新を含む継続監視・判断・検証の契機 / 重大な脆弱性の優先的な調査と対応。更新PR作成と実際の修正・配布/展開を区別する |
 | Issue Loop / Product Review Loop | [二重の開発ループ](common/holistic-product-design.md)：課題単位の実装・検証 / 主要経路を横断する全体レビュー。Product Reviewは後者の確認活動 |
 | 課題（Issue）・`ISS-####` | 具体的な作業・影響・完了条件。[課題表（issue register）](work-management/issue-tracking.md)が正本。Markdown上の行・列を指す issue table とは範囲が異なる |
 | 未決事項（Decision）・`DEC-####` | 判断すべき問い。DECの解決はISSの完了を意味しない |

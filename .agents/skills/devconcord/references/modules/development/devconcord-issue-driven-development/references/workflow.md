@@ -35,6 +35,13 @@ If the required issue register or its rules cannot be found, stop before
 changing issue state. Do not manufacture IDs, statuses, requirements, or a
 project-specific Definition of Done.
 
+For Dependency Maintenance, check any existing relevant alerts, dependency
+records and monitoring freshness; a serious advisory triggers the Security
+Update Fast Path, recording authorized work or requesting a decision. A bounded issue does not
+authorize unrelated upgrades. For a changed dependency graph or material
+advisory, use the Dependency Governance contract and verify the final
+resolved versions, relevant regression checks, and renewed audit evidence.
+
 ## 2. Choose work with evidence
 
 Apply Proactive Product Evolution at work checkpoints or before completion.

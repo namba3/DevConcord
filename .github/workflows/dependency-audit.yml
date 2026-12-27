@@ -1,0 +1,73 @@
+name: Dependency audit
+
+on:
+  pull_request:
+    paths:
+      - 'requirements-*.txt'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/docs.yml'
+      - '.github/workflows/dependency-audit.yml'
+      - '.github/dependabot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'requirements-*.txt'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/docs.yml'
+      - '.github/workflows/dependency-audit.yml'
+      - '.github/dependabot.yml'
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned audit tool
+        run: |
+          python -m venv "$RUNNER_TEMP/devconcord-audit"
+          "$RUNNER_TEMP/devconcord-audit/bin/python" -m pip install --requirement requirements-bootstrap.txt
+          "$RUNNER_TEMP/devconcord-audit/bin/python" -m pip install --requirement requirements-audit.txt
+
+      - name: Audit documentation dependencies and transitive resolution
+        run: |
+          "$RUNNER_TEMP/devconcord-audit/bin/python" -m pip_audit --strict --requirement requirements-dev.txt
+
+      - name: Audit the scanner environment and its dependencies
+        if: always() && !cancelled()
+        run: |
+          "$RUNNER_TEMP/devconcord-audit/bin/python" -m pip_audit --strict
+
+  node-dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Audit locked dependencies including development tooling
+        run: npm audit --audit-level=low

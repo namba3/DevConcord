@@ -15,6 +15,10 @@ is the canonical checklist; do not copy it into another ledger.
    platform coverage, install/update/rollback, release notes, and post-release
    observations. Apply SBOM, signature, checksum, and provenance controls
    where policy or risk requires them.
+   Include fresh applicable dependency/advisory evidence for the candidate
+   artifact, not merely the manifest or merged patch. Unresolved material
+   vulnerabilities require a decision and mitigation under Dependency
+   Maintenance; installed/deployed old versions remain separate.
 3. Distinguish CI success, build success, artifact generation, integrity
    verification, installation, update, runtime behavior, requirement
    fulfillment, and release approval. Evidence at one stage does not imply a

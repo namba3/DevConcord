@@ -265,7 +265,8 @@ cd ~/projects/devconcord
 python3 scripts/manage_skills.py validate
 python3 scripts/validate_docs.py
 python3 -B -m unittest discover -s tests -v
-npx --yes markdownlint-cli2@0.23.3 "**/*.md"
+npm ci --ignore-scripts --no-audit --no-fund
+npm run lint:markdown
 ```
 
 これらの静的検証・ユニットテストは、Codex、Claude Code、Copilot等がSkillsを発見・選択・実行する品質の証拠ではありません。実際のエージェントと版で確認した結果は分けて記録してください。対象環境・探索パス・権限・公式仕様の詳細は[Agent Skills運用ガイド](agent-skills.md)を参照してください。
