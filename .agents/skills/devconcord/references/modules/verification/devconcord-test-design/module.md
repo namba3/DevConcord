@@ -31,6 +31,10 @@ for that work.
    are obtained and recorded, distinguish mockups and unviewed captures from
    actual inspection, and identify unavailable target-environment checks. A
    proposed test is not evidence of execution.
+   Include Non-Intrusive Testing in the GUI test plan: actual display/input
+   destination, `shared` default or owner-designated `dedicated`, safe
+   isolation, and any limited permission needed for shared foreground input.
+   Keep OS-specific focus, IME and GPU evidence separate from headless tests.
 6. Specify test data, fixtures, dependencies, isolation, cleanup, determinism,
    environment, tolerances, and CI placement where relevant. Avoid hidden
    shared state, brittle timing assumptions, and tests whose expected value is
@@ -103,6 +107,7 @@ Use `devconcord manage reference` when available. Identify this workflow as the 
 and read only relevant paths, such as:
 
 - `docs/common/ai-assisted-development.md` (BDD / ATDD / TDD and verification)
+- `docs/common/non-intrusive-testing.md` (when GUI verification is relevant)
 - `docs/application-design/templates/requirements.md`
 - `docs/work-management/issue-tracking.md`
 

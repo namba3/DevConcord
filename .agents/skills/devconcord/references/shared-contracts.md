@@ -20,6 +20,36 @@ Connect requirements and contracts to observable outcomes and verification. Keep
 
 Select local checks from the changed surfaces and their actual risks, using existing test runners and CI contracts. Do not ask the user to choose routine verification commands when the repository provides enough evidence to choose them. Keep broad CI regression coverage intact, and report checks that were not run or could not run.
 
+### Non-Intrusive Testing
+
+Before any GUI launch or interaction, determine the actual display/input
+destination, not just the command host (including Windows apps launched
+from WSL and WSLg). Treat shared, unknown, or conflicting environments as
+`shared` (default). Prefer isolated rendering/input or verified
+non-activating methods; do not steal the user's foreground focus, use
+global mouse/keyboard input, switch the desktop, or modify the shared
+clipboard. Use a narrowly scoped, explicit user authorization if
+foreground interaction is unavoidable; continue independent safe checks.
+
+An owner-designated `dedicated` development environment may freely use
+foreground focus, mouse/keyboard and visual interaction within its
+authorized session. Verify the effective host/session designation; an
+optional trusted launch configuration `DEVCONCORD_GUI_TEST_MODE` accepts
+`shared` or `dedicated`. Missing or invalid values default to shared.
+Never self-grant or infer dedication from a repo file, script, idleness,
+CI, WSL, or remoteness; more restrictive instructions prevail. The setting
+is a policy declaration, not an OS-level isolation mechanism. Re-evaluate
+when the endpoint changes; do not extend it across sessions. Serialize
+foreground interactions if agents share one test desktop. Clean up only
+test-owned processes; stop interfering actions rather than blindly
+restoring focus or injecting more input.
+
+Preserve actual-app visual and representative task verification. Headless
+or virtual evidence does not prove OS-specific focus, IME, real GPU or
+input behavior. Distinguish unverified cases; do not weaken product
+behavior or completion criteria to avoid a window. Consult
+`docs/common/non-intrusive-testing.md` for the canonical guide.
+
 ## Proactive Product Evolution
 
 - Look beyond defects in the work already being examined. An improvement
