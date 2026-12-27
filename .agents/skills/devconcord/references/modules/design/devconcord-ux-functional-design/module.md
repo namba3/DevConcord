@@ -43,6 +43,16 @@ for independent selection, switch for immediate binary settings, radio or
 segmented control for visible exclusive choices, searchable selection for many
 choices, slider for continuous adjustment with current value and exact entry
 when needed, and appropriate OS pickers. Explain apply/save/restart behavior.
+Apply Holistic Product Design when reconsidering information structure across
+tasks. Compare same-screen inline controls, split panes, tabs, separate screens,
+modal dialogs, popovers and independent windows based on simultaneous
+comparison, repeated operations, information density, context continuity and
+platform. Preserve or explicitly handle selection, scroll, focus, unsaved edits
+and navigation when switching tabs or windows; verify state synchronization
+and lifecycle for multiple windows. Do not hide simultaneous information in
+tabs or force long/repeated workflows into modal interactions. Use
+`review product` to inspect connected journeys independently of issue scope.
+
 Prefer inline feedback, popovers, panels or nonmodal windows when interruption
 is unnecessary. Reserve modal dialogs for tasks that require a response or
 focused short work; define focus, dismissal, cancellation, unsaved data and
