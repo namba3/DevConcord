@@ -302,5 +302,4 @@ Report mode and boundary; selected work units and rationale; changes;
 commands and results; review findings and repairs; authorized record updates;
 remaining issues, blockers, assumptions and risks; and why the loop continued
 or stopped. State which environments, real agents, or checks were not run.
-Do not create a durable progress report when existing issues/CI records or a
-concise final response are sufficient.
+Deliver routine progress/completion reports in the conversation or PR. Do not create or append Markdown work diaries; update only canonical durable knowledge and necessary records. A formal report deliverable requested or defined by the project is an exception, not a second issue ledger.

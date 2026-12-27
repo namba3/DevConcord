@@ -1,6 +1,6 @@
 # 資料・テンプレート一覧
 
-このディレクトリには、複数のソフトウェア開発プロジェクトで再利用する運用ガイドと文書テンプレートを置きます。プロジェクト固有の仕様・設計・運用記録は、それぞれの対象リポジトリへ配置してください。
+このディレクトリには、複数のソフトウェア開発プロジェクトで再利用する運用ガイドと文書テンプレートを置きます。プロジェクト固有の仕様・設計・運用記録は、それぞれの対象リポジトリへ配置してください。DevConcord固有の開発・保守情報は[保守ガイド](../MAINTAINING.md)に分離し、共通資料として導入・同期する対象には含めません。
 
 初回利用では[実行例付きの導入ガイド](getting-started.md)からUser ScopeのSkillsセットアップ、Bootstrap、Adoptionの該当シナリオを選んでください。Agent Skillsはユーザー単位が標準で、Project Scopeはチーム共有・CI等に使う任意の方式です。ワークフロー作業は導入先を作業コンテキストとし、DevConcordを参照元として使います。Skillsの出典管理・復旧などの詳細は[Agent Skills運用ガイド](agent-skills.md)が正本です。
 
@@ -91,19 +91,4 @@
 
 ## 自動検証
 
-依存保守は[Dependency Maintenance](common/dependency-maintenance.md)に従います。DevConcord自身の通常更新PRと独立監査の設定・対象範囲は同ガイド末尾を参照してください。アドバイザリ監視の稼働・失敗・通知は実測し、CI成功をすべての依存の安全性とみなしません。
-
-Pull Request と `main` への push で、Markdownlint、DevConcord内のMarkdown/HTMLリンク、Agent Skillsのfrontmatter・配置・相対リンク・探索先間の名前重複、管理規約・テンプレートの既知の必須項目と正規評価軸/重み、課題・ADR・リスク・要求状態の定義間整合、Markdown中の個人情報・個人環境情報・秘密らしき値のヒューリスティック検査を行います。Python検証はUbuntu/Python 3.12、Ubuntu/Python 3.14、Windows/Python 3.14で実行し、MarkdownlintはNode.js 22で別ジョブとして1回実行します。任意形式の課題表の全ID・状態・優先度、実際の要求仕様/ADR、DevConcord資料を導入した外部リポジトリ、AIエージェントが規約に従ったかは検証しません。Markdown上の規約検査は正規資料・テンプレートの静的な整合確認であり、実プロジェクトの適合や設計判断の品質を保証しません。プライバシー検査はMarkdown中の候補検出に限られ、誤検出・見逃しがあるため、ソース/設定を含む専用シークレットスキャナーの代わりにはなりません。導入・同期ヘルパーの決定的なテストと、実AIエージェントを使う手動評価は[統合シナリオ](../tests/integration/README.md)で分離しています。Workflowはブランチ保護/rulesetを設定しないため、管理者はGitHub上で `main` へのマージに必要なチェックを設定してください。ローカルでは仮想環境にPython依存を一度インストールしてから次を実行できます。
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r requirements-bootstrap.txt
-python3 -m pip install -r requirements-dev.txt
-python3 scripts/validate_docs.py
-python3 -B -m unittest discover -s tests -v
-npm ci --ignore-scripts --no-audit --no-fund
-npm run lint:markdown
-```
-
-資料中のコード片には説明用・疑似コードも含むため、すべてのコードフェンスを実行可能なサンプルとは扱いません。実行可能なサンプルを追加する場合は、対象を特定した検証を別途設けます。
+DevConcord自体を開発・保守する場合の検証と依存保守は[保守ガイド](../MAINTAINING.md)を参照してください。導入先では、そのプロジェクトの設定・手順と共通ガイドに従います。

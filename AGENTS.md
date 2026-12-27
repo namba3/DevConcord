@@ -18,7 +18,7 @@
 - 任意の専門ワークフローとして、原因不明の重要な失敗では`diagnose root-cause`、実在する互換性/移行リスクでは`lifecycle compatibility`、明示的なリリース作業では`lifecycle release`、依存の変更・重大リスクでは`lifecycle dependencies`、エージェントSkillの実効性評価では`evaluate agent`を利用可能性と依頼範囲を確認して候補にできます。これらは通常開発ループの必須工程・Quality Gateではなく、Skill未導入・利用不能だけで無関係な作業を停止せず、使わなかったこと自体を欠陥にしません。Stabilizeからリリース評価を提案しても自動実行・承認しません。実質的な互換性破壊、データ損失、セキュリティリスクの基本確認は省略しません。
 - 品質評価では既存の完成度10軸・重みを維持し、UI/UX・性能・堅牢性を関連する既存軸へ、交換可能性は主に設計・アーキテクチャとコード品質・保守性へ反映してください。新しい軸や課題・リスクの二重台帳は追加しません。
 - コンパイラ、linter、静的解析等のWarningを確認・解消します。新規警告は原則同じ変更単位で修正し、既存警告は関連性・重要度・修正リスクに応じて段階的に削減します。安易な抑制や検証の弱体化を避け、正当な例外には理由を示します。詳細は[AI支援開発ガイド §10.5](docs/common/ai-assisted-development.md#105-warning-hygiene-progressive-remediation)に従います。
-- AIの完了報告や一時メモを依頼なしにリポジトリ文書へ追加せず、永続化する情報は目的に合う既存の正本へ必要な範囲だけ記録してください。詳細は[ドキュメント設計ガイド](docs/common/documentation-design.md)を参照してください。
+- 作業報告・自己レビュー経過・ログは会話・PR・CI等へ返し、ドキュメントを作業日誌にしないでください。正式レポートと必要な管理記録は例外です。永続化する知識は目的に合う既存の正本へ反映し、再利用する共通ガイドとDevConcord固有の運用は分離します。詳細は[情報の永続化と分離](docs/common/documentation-design.md#24-情報の永続化と分離)、当リポジトリの整備は[保守ガイド](MAINTAINING.md)を参照してください。
 - [Terminology by Design](docs/common/terminology-design.md)を適用し、要求・設計、型・関数・列挙値、API・CLI・設定、UI・文書・テストにおける概念の意味と名称を関連範囲で照合してください。DevConcord自身の正式名称と意味の区別は[用語・表記規約](docs/terminology.md)を参照します。互換別名、外部契約、旧形式、ID、リンク・アンカーを機械的に改名せず、必要な更新だけを同じ変更単位で行います。
 - [Docs as Product](docs/common/documentation-design.md#docs-as-productドキュメントを製品として設計する)として、ドキュメントを利用者に価値を届ける製品の一部として扱います。コード・仕様・設定の変更では関連文書への影響を確認し、対象読者・正本・既存導線を保って必要な資料を同じ変更単位で更新してください。重要な文書変更では入口から代表的な読者タスクを確認し、実行・実表示・静的検査の証拠と未検証範囲を区別します。文書設計の詳細は[共通ガイド](docs/common/documentation-design.md)を参照し、大きな文書体系のレビュー・改善には利用可能なら `quality documentation` workflowを使います。
 - [人が読む数値](docs/application-design/ui-ux-guide.md#sec13-human-readable-numbers)はロケールに合う桁区切りと単位で示し、容量の正確なバイト数を確認・コピーできるようにします。表示用の丸めを計算・保存に持ち込みません。
@@ -33,7 +33,7 @@
 - 外部の導入先リポジトリを編集せず、このリポジトリの資料・検証コードだけを対象にしてください。
 - 資料・検証コードを変更した場合は、`python3 scripts/validate_docs.py`、`python3 -B -m unittest discover -s tests -v`、`npm run lint:markdown` を実行し、未実施の検証を成功として報告しないでください。
 - Markdown検査は初回・lockfile変更時に `npm ci --ignore-scripts --no-audit --no-fund` で固定依存を導入します。
-- Python検証器の依存は [`requirements-dev.txt`](requirements-dev.txt) に固定しています。必要な場合は [`docs/README.md`](docs/README.md) の手順で隔離環境へ導入してください。
+- Python検証器の依存は [`requirements-dev.txt`](requirements-dev.txt) に固定しています。必要な場合は [保守ガイド](MAINTAINING.md)の手順で隔離環境へ導入してください。
 - 公開Agent Skillの正本は `.agents/skills/devconcord/` の統合パッケージ一つです。専門workflowは通常Markdown moduleです。外部リポジトリへの配布・同期は [`scripts/manage_skills.py`](scripts/manage_skills.py) をdry-runして差分を確認し、適用時だけ `--apply` を指定してください。通常同期では同じGit履歴の前進と導入先ハッシュを検証し、出典変更は `rebind-source`、異常終了後の回復は `recover` の明示操作として扱います。
 - Skillを変更した場合は公開パッケージの標準metadata、内部moduleにSkill frontmatterがないこと、配布可能なファイル構成と全リンク、agentごとの探索先・重複可能性を検証します。同名Skillは探索範囲を持つagentと内容一致/競合を区別し、Copilotが複数パスから発見し得る構成は実機未検証と報告してください。導入先のローカル編集や未知manifestを上書きせず、同名Skill追加を一律許可・禁止しません。
 - 初回導入・同期の手順変更は [`tests/integration/README.md`](tests/integration/README.md) の受け入れシナリオに照らして確認し、実際のAIエージェント実行と文書ユニットテストの証拠を区別してください。
