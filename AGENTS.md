@@ -1,10 +1,11 @@
 # DevConcord リポジトリ作業指示
 
 - リポジトリの目的と入口は `README.md`、資料体系は `docs/README.md` と `docs/agent-skills.md` を確認してください。
-- DDD、SDD、TDD、DbC、Self-documenting Code、Terminology by Design、UX-Driven Functional Design、Performance / Robustness / Replaceability / Security by Design / Observability & Diagnosability by Design、Docs by Designの基本原則を維持してください。各原則は変更に関係する範囲で適用し、UI/UXは利用者の目的・タスクから機能を導く人間中心設計の入力として扱います。Doc Comments・Annotation Commentsと、課題表を作業管理の正本とする運用も維持してください。
+- DDD、SDD、TDD、DbC、Self-documenting Code、Terminology by Design、Holistic Product Design、UX-Driven Functional Design、Performance / Robustness / Replaceability / Security by Design / Observability & Diagnosability by Design、Docs by Designの基本原則を維持してください。各原則は変更に関係する範囲で適用し、UI/UXは利用者の目的・タスクから機能を導く人間中心設計の入力として扱います。Doc Comments・Annotation Commentsと、課題表を作業管理の正本とする運用も維持してください。
 - 作業中の不具合だけでなく、改善・進化の機会を能動的に探します。記録更新が委任されている場合、改善は既存の作業用課題表、進化は別の進化候補表へ必ず記録し、重複しないようにします。起票は採用・実装の許可ではありません。詳細は[課題管理規約 §4.14–4.15](docs/work-management/issue-tracking.md#414-要望提案アイデア)を参照してください。
 - 課題の完了・見送りISSが蓄積する場合は、課題管理規約§2.3の任意Archiveを検討してください。通常はActiveを優先し、ID照合・再発・採番ではArchiveも参照します。移動時の正本一意性と検証根拠を保護してください。
 - 長期・複雑な未完了作業や複数セッションの再開では、既存HANDOFF.mdがあれば補助情報として読み、現在のbranch/worktree・課題表・実装・検証と照合してください。新規作成や許可済みの移設では、HANDOFF.mdを正本の課題表と同じディレクトリに配置します。既存の同等ファイルを複製せず、移設権限を確認してください。HANDOFFは任意の文脈であり証拠・課題状態・権限の正本ではなく、存在しないことだけで開発を停止しません。
+- [Holistic Product Design](docs/common/holistic-product-design.md)：課題表は作業の正本であり製品の完成像ではありません。複数作業単位では開始時、通常5〜10単位ごと、終了前にProduct Review Loopを実施し、実際の主要経路と機能間の摩擦を確認します。GUIでは同一画面・分割ペイン・タブ・別画面・モーダル・独立ウィンドウの再選択、UI部品の適切さと状態維持を含めます。規模・影響・予算に応じて調整し、発見は既存の課題表や進化候補表へ（更新委任時）、独立レビューは `review product` を候補とします。
 - 既存設計に沿う複数の開発単位で反復・検証・レビューし、続行/停止判断まで委任された場合は、利用可能性を確認して`devconcord develop iterate`を候補にしてください。単一課題や限定Batchには一律に適用せず、自動呼び出しやcommit/pushの許可とみなしません。
 - 設定を設計するときは[Configuration by Design](docs/application-design/configuration-by-design.md)を適用します。好みや環境で変わる数値は安全範囲内で調整可能にし、コードの既定値と永続上書きを分け、設定が見つけにくいGUIには検索・変更・リセットの経路を設計します。
 - 資格情報を扱う場合は、長期秘密をアプリが管理する必要を減らせるか、主体IDと権限、ブートストラップ信頼、失効・障害時の条件を変更リスクに応じて確認してください。Secretlessは基盤を含め秘密が存在しない保証ではありません。詳細は[Secrets by Design](docs/application-design/secrets-by-design.md)を参照してください。

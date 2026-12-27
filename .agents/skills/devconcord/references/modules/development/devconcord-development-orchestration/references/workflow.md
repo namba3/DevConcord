@@ -25,6 +25,20 @@ If no usable issue register exists, do not invent issue IDs or a parallel
 tracker. Use only a work source the user explicitly authorizes; otherwise
 remain in Plan or report the missing prerequisite.
 
+### Product Review Loop checkpoint plan
+
+For multi-unit Iterate/Stabilize, identify representative user/consumer
+journeys independently of issue IDs and establish the current product
+baseline. Plan a Product Review at start, normally every 5–10 work units
+(choose interval by scope, risk and finite budget), after consequential
+changes to shared processing/state or interaction structure, and before the
+final report. Reserve review time; do not extend the authorized work budget.
+Small or low-impact sessions use a focused journey check; current equivalent
+evidence at the same product state can satisfy overlapping checkpoints. Plan
+mode remains read-only. Execute the baseline review before selecting the first
+work unit, not merely scheduling it. If actual operation is unavailable,
+record the limited evidence and safe next action. See the [Product Review workflow](../../../verification/devconcord-product-review/module.md).
+
 ## 2. Select one work unit and plan its evidence
 
 Use the target's single or federated issue register as the work authority.
@@ -205,6 +219,20 @@ do not replace project issue statuses or quality axes):
   absent or explicitly accepted, and another change has low or unsupported
   value.
 
+At each due Product Review checkpoint, follow the representative journey
+from entry to result, next operation and relevant recovery. Inspect actual
+product operation and visual output where safely available, including shared
+flows and UI structure/component choices beyond the current issue. A build
+or mockup cannot establish actual UX; report unavailable evidence explicitly.
+Deduplicate findings into the existing issue/evolution/risk records only when
+updates are authorized. Reprioritize the next eligible issue according to
+journey impact; design changes and further fixes still require appropriate
+authority, acceptance conditions and remaining budget. Recheck affected
+journeys after authorized fixes. Do not wait until the final unit to surface
+material cross-cutting problems. If safety or a stop condition intervenes,
+report pending review rather than expand or simulate success. No new gate
+ledger or score is introduced.
+
 Then decide:
 
 1. **Continue** with another in-scope unit only if it has a credible benefit,
@@ -224,6 +252,12 @@ Do not expand the budget automatically. Discovery can reveal more issues
 without proving quality regressed; record verified findings in the existing
 register only if authorized, then reassess whether they are in scope. Never
 equate closed-issue count with quality.
+
+Before final reporting, perform the planned final Product Review or identify
+current equivalent evidence, unless the delegated boundary or a safe stop
+prevents it. Report affected journey evidence and unverified scope, changes
+in priorities and any remaining material issues; closed issue count alone
+is not product-level completion.
 
 ## 7. Resume and report
 

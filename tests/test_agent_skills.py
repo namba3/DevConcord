@@ -40,6 +40,7 @@ EXPECTED_MODULES = {
         "devconcord-test-design",
         "devconcord-repository-review",
         "devconcord-gap-analysis",
+        "devconcord-product-review",
         "devconcord-root-cause-analysis",
     },
     "lifecycle": {
@@ -64,6 +65,28 @@ def module(category: str, name: str) -> Path:
 
 
 class UnifiedSkillArchitectureTests(unittest.TestCase):
+    def test_product_review_is_connected_and_bounded(self) -> None:
+        review = module("verification", "devconcord-product-review").read_text(encoding="utf-8")
+        orchestration = module("development", "devconcord-development-orchestration")
+        workflow = (orchestration.parent / "references" / "workflow.md").read_text(encoding="utf-8")
+        core = (ROOT / "docs/common/holistic-product-design.md").read_text(encoding="utf-8")
+        for phrase in ("read-only", "5–10", "tabs", "modal", "independent windows",
+                       "actual changed product", "unverified", "implementation authority"):
+            self.assertIn(phrase, review)
+        for phrase in ("5–10", "at start", "before the final report",
+                       "do not extend the authorized work budget", "current equivalent"):
+            self.assertIn(phrase, " ".join(workflow.split()))
+        batch = (module("development", "devconcord-issue-driven-development").parent
+                 / "references" / "workflow.md").read_text(encoding="utf-8")
+        for phrase in ("Product Review Loop", "5–10", "skip product-level", "safe stop"):
+            self.assertIn(phrase, batch)
+        for phrase in ("Issue Loop", "Product Review Loop", "タブ", "モーダル", "独立ウィンドウ",
+                       "選択・スクロール", "既存の完成度10軸"):
+            self.assertIn(phrase, core)
+        for relative in ("AGENTS.md", "REVIEW.md", "docs/terminology.md",
+                         "docs/common/ai-development-quick-reference.md"):
+            self.assertIn("Holistic Product Design", (ROOT / relative).read_text(encoding="utf-8"))
+
     def test_terminology_design_is_integrated_and_official_names_match(self) -> None:
         # Contract presence and selected formal names only, not semantic correctness.
         paths = [ROOT / "AGENTS.md", ROOT / "REVIEW.md", ROOT / "README.md",
@@ -274,7 +297,7 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
                     self.assertTrue(text.strip())
                     self.assertFalse(text.startswith("---\n"))
                     self.assertFalse((path.parent / "SKILL.md").exists())
-        self.assertEqual(sum(map(len, discovered.values())), 27)
+        self.assertEqual(sum(map(len, discovered.values())), 28)
 
     def test_router_covers_explicit_commands_and_risk_proportional_selection(self) -> None:
         router = (PACKAGE / "references" / "routing.md").read_text(encoding="utf-8")
@@ -286,7 +309,7 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
             "decide resolve", "develop unblock",
             "evolution scan", "evolution evaluate", "evolution recommend",
             "evolution resolve", "evolution auto-intake",
-            "review repository", "review impact", "review gap", "verify test-design",
+            "review repository", "review impact", "review gap", "review product", "verify test-design",
             "diagnose root-cause", "quality performance", "quality robustness",
             "quality security", "quality replaceability", "quality observability",
             "quality ux", "quality documentation", "lifecycle compatibility",

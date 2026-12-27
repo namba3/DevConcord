@@ -7,6 +7,7 @@
 | 正式名称 | 参照・区別 |
 |---|---|
 | Terminology by Design | [用語の一貫性](common/terminology-design.md)：文書・コード・利用者接点・検証を横断する意味の整合 |
+| Holistic Product Design | [全体最適設計](common/holistic-product-design.md)：機能・処理・操作・設計のつながりを製品全体で確認する原則 |
 | UX-Driven Functional Design | [利用者の目的・タスクからの機能設計](application-design/ui-ux-guide.md)。GUI画面の設計だけを指さない |
 | Self-documenting Code | [コードの自己説明性](common/ai-assisted-development.md#21-self-documenting-codeへの貢献)。説明文の量ではなく意味・契約の理解可能性 |
 | Performance by Design / Robustness by Design / Replaceability by Design / Security by Design | [基本設計原則](common/ai-assisted-development.md)。品質の対象はそれぞれ異なる |
@@ -21,6 +22,7 @@
 
 | 正規語・識別子 | 意味と境界 |
 |---|---|
+| Issue Loop / Product Review Loop | [二重の開発ループ](common/holistic-product-design.md)：課題単位の実装・検証 / 主要経路を横断する全体レビュー。Product Reviewは後者の確認活動 |
 | 課題（Issue）・`ISS-####` | 具体的な作業・影響・完了条件。[課題表（issue register）](work-management/issue-tracking.md)が正本。Markdown上の行・列を指す issue table とは範囲が異なる |
 | 未決事項（Decision）・`DEC-####` | 判断すべき問い。DECの解決はISSの完了を意味しない |
 | Blocker（開発阻害要因） | 現在進行を阻害する条件。Blocker解消と課題・判断の状態は別 |

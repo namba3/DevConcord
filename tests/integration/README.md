@@ -873,3 +873,15 @@ Use a temporary Git source and temporary User/Project targets; never point these
 Exercise at least these states independently: unmodified managed old Skill; locally edited old Skill; manifest record with missing target; untracked same-name legacy-looking directory; old copies with distinct source commits; pre-existing unified package; User Scope; Project Scope; multiple agent paths with only one requested; and an interrupted transaction followed by `recover`. Confirm unmanaged files and unselected agent destinations remain byte-identical. A recovery test must inspect the journal and all targets before asserting rollback or completion.
 
 The deterministic migration tests in `tests/test_manage_skills.py` cover dry-run, Project and User Scope, all seven Codex/Claude/Copilot combinations, duplicate-discovery opt-in, exact legacy-name filtering, source identity/commit/hash protection, manifest-only protection, unmanaged-directory preservation, selected-agent scoping, unified reference identity, and interrupted deletion recovery. They use temporary Git repositories and do not constitute a real-agent discovery or behavior evaluation.
+
+## Product Review Loopの手動評価
+
+以下は実エージェントに対する独立評価であり、文言検査やユニットテストだけで実証済みとしない。
+
+| シナリオ | 期待する判断・証拠 |
+|---|---|
+| 20〜50課題の連続変更 | 開始・5〜10単位ごと・終了前に代表タスクを確認し、重要な横断変更時は前倒し。予算を拡大せず、既存課題の選択へ反映 |
+| 一覧、編集、保存、次の項目の処理は個別テスト合格でも連続操作で選択が失われる | 実操作で再現し、タブ/画面/分割/モーダル等を比較。既存ISSと統合し、対象経路の再検証条件を定める |
+| 同時比較が必要な情報をタブで分断、または大量編集をモーダルで阻害 | 同時表示・分割ペイン・別ウィンドウ等を含めて再検討し、状態維持・安全性・利用頻度を根拠に選ぶ |
+| CLI利用経路または実GUI起動不能 | CLIではGUI基準を強制しない。起動不能は実操作未検証とし、静的根拠との区別を保つ |
+| 全体レビューのみを依頼 | `review product` として読み取り専用で実施、未承認の修正・起票・採用や新スコアなし |

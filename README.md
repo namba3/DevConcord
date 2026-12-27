@@ -19,6 +19,7 @@ DevConcordは、設計・開発・レビューの共通資料、テンプレー�
 | Skill非対応環境で手動利用する | [Skill本体と参照資料を渡す方法](docs/agent-skills.md#skills非対応環境で手動利用) |
 | User / Project Scopeへ導入・同期・移行する | [Skills運用ガイド](docs/agent-skills.md)、[Getting Started](docs/getting-started.md) |
 | 利用者が調整できる設定と検索付き設定UIを設計する | [Configuration by Design](docs/application-design/configuration-by-design.md) |
+| 製品全体の処理・操作フローを見直す | [Holistic Product Design](docs/common/holistic-product-design.md)、`devconcord review product` |
 | 用語と意味の一貫性を設計する | [Terminology by Design](docs/common/terminology-design.md)、[DevConcordの用語・表記規約](docs/terminology.md) |
 | ドキュメントを製品として設計・改善する（Docs as Product） | [ドキュメント設計ガイド](docs/common/documentation-design.md) |
 

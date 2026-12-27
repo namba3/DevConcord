@@ -60,6 +60,8 @@
 
 ## 指摘の基準
 
+[Holistic Product Design](docs/common/holistic-product-design.md)として、個別課題の完了に加えて主要な利用目的と処理・操作経路を横断し、機能間の摩擦、画面構造・分割・タブ・モーダル・別ウィンドウと部品選択を実際の利用に照らして確認します。製品全体の利用体験を確認する独立レビューには `devconcord review product` を候補とし、実行環境・観察・未検証範囲を区別します。
+
 公式公開Skillは `devconcord` の一つです。過去の `devconcord-*` 公開名は、現行の配布対象ではなく、内部モジュールIDまたは履歴上の名称です。利用案内では `devconcord review repository`、`devconcord review gap`、`devconcord verify test-design`、`devconcord develop implementation-plan`、`devconcord quality security` などの論理コマンドを使い、必要な内部モジュールは統合Skillのroutingに従って選びます。未決判断や実質的な阻害要因がある場合に限り `devconcord decide scan`、`devconcord decide investigate`、`devconcord decide compare`、`devconcord decide recommend`、`devconcord decide resolve`、`devconcord develop unblock` も候補にします。これらを通常ループの必須工程・品質ゲートにせず、推奨を承認と、DEC解決をIssue完了・自動解除と混同しません。論理コマンドもSkillの独立導入や権限付与を意味しません。
 
 実際の不整合、誤用、データ損失、検証漏れにつながる具体的な影響を示します。好みの文体や規約の追加だけを欠陥として指摘せず、変更の規模とリスクに応じて確認範囲を絞ります。

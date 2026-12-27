@@ -53,7 +53,11 @@ Normal completion reports should lead with the outcome, relevant verification an
 
 ## Shared design and development principles
 
-Apply DDD, SDD, TDD, DbC, Self-documenting Code, Terminology by Design, UX-Driven Functional Design, Performance / Robustness / Replaceability / Security by Design, Observability & Diagnosability by Design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. The canonical issue register remains the work-tracking source of truth; do not create duplicate risk or quality ledgers.
+Apply DDD, SDD, TDD, DbC, Self-documenting Code, Terminology by Design, Holistic Product Design, UX-Driven Functional Design, Performance / Robustness / Replaceability / Security by Design, Observability & Diagnosability by Design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. The canonical issue register remains the work-tracking source of truth; do not create duplicate risk or quality ledgers.
+
+### Holistic Product Design
+
+Treat the canonical issue register as the work source, not the product completion model. Follow representative end-to-end user/consumer journeys across feature boundaries. In multi-unit development reserve Product Review Loop checkpoints at start, typically every 5–10 work units, after material cross-cutting changes, and before the final report. Scope the review proportionately and reuse current equivalent evidence; respect safety, finite budgets and authority. A standalone `review product` is read-only; use existing issue/evolution/risk records only when updates are delegated. Do not add a score or parallel tracker.
 
 ### Terminology by Design
 

@@ -28,6 +28,7 @@ These are logical instructions interpreted by the agent using this Skill. They a
 | `evolution auto-intake` | `development/devconcord-evolution-intake` | Explicit bounded delegated intake or hold; never rejects or implements |
 | `review repository` | `verification/devconcord-repository-review` | Evidence-based read-only findings |
 | `review impact` | `verification/devconcord-repository-review` | Proposed-change impact assessment |
+| `review product` | `verification/devconcord-product-review` | Connected product journeys, processing/interaction flow, and screen/component choices; read-only findings |
 | `review gap` | `verification/devconcord-gap-analysis` | Read-only cross-cutting assessment and priorities |
 | `verify test-design` | `verification/devconcord-test-design` | Independent verification strategy and cases |
 | `diagnose root-cause` | `verification/devconcord-root-cause-analysis` | Falsifiable hypotheses, evidence, and safe experiments |
@@ -56,6 +57,7 @@ Route by desired outcome, target, expected artifact, and authority, not by a key
 
 - “Continue with the next important issue in the existing tracker” → `develop issue`; inspect the tracker and select a bounded issue instead of asking the user to name an internal module.
 - “Keep working through the next few issues, verifying each step” → `develop iterate` when the user delegates a finite development loop; use `develop issue` for a single issue or explicitly bounded batch.
+- “Review the whole product by walking through its workflows and screens” → `review product` (read-only; GUI criteria only when applicable).
 - “Review this repository” → `review repository`.
 - “How should we proceed with development from here?” → `develop plan` (read-only iteration plan and stop conditions).
 - “How should this feature be divided into implementation steps?” → `develop implementation-plan`.

@@ -185,6 +185,17 @@ score, or expand the authorized scope.
    dependent or neighboring issues. Update the existing register with the
    result and evidence for each addressed issue; preserve other rows and IDs.
 
+For substantial multi-unit Batch work, apply the same Holistic Product
+Design / Product Review Loop checkpoint contract as [Development Orchestration](../../devconcord-development-orchestration/references/workflow.md#product-review-loop-checkpoint-plan):
+start with representative connected journeys, review normally every 5–10
+work units and at consequential cross-cutting changes, and recheck before
+the final report. Short batches use focused journey checks as relevant.
+Reserve budget and keep the user's selected issue boundary; findings outside
+that boundary are recommendations or authorized record updates, not permission
+to implement additional issues. Do not use Batch to skip product-level
+review where multi-unit work warrants it. Distinguish actual product operation
+from unavailable verification; never extend work past a safe stop.
+
 If a batch step fails, stop before moving to dependent work. Preserve completed
 and partial changes within the authorized scope, identify which issue
 acceptance conditions are met or unmet, rerun checks that may have become
