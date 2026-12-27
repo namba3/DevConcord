@@ -54,3 +54,47 @@ class DocumentationBoundaryTests(unittest.TestCase):
                 body = read(path)
                 self.assertIn("正式レポート", body)
                 self.assertIn("共通ガイド", body)
+
+    def test_non_intrusive_testing_policy_reaches_guidance_and_review(self) -> None:
+        """Guard the shared/dedicated contract and its distribution paths."""
+        guide = read("docs/common/non-intrusive-testing.md")
+        for term in (
+            "`shared`（共有作業環境・既定）",
+            "`dedicated`（専用開発環境）",
+            "未設定・未知値は `shared`",
+            "エージェント自身が都合よく `dedicated` に変更してはならない",
+            "Windows側が共有なら前面操作は許可されない",
+            "実アプリを起動した画面を確認する標準",
+            "OSの入力制御やDevConcordによる強制隔離を実装するコマンドではない",
+        ):
+            with self.subTest(term=term):
+                self.assertIn(term, guide)
+        paths = (
+            "AGENTS.md",
+            "REVIEW.md",
+            "docs/common/ai-development-quick-reference.md",
+            "docs/application-design/ui-ux-guide.md",
+            ".agents/skills/devconcord/references/shared-contracts.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/agents-md.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/reviews-md.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-test-design/module.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-product-review/module.md",
+        )
+        for path in paths:
+            with self.subTest(path=path):
+                body = read(path)
+                for name in ("Non-Intrusive Testing", "`shared`", "`dedicated`"):
+                    self.assertIn(name, body)
+        self.assertIn("common/non-intrusive-testing.md", read("docs/README.md"))
+        for path in (
+            "AGENTS.md",
+            ".agents/skills/devconcord/references/shared-contracts.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/agents-md.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("DEVCONCORD_GUI_TEST_MODE", read(path))

@@ -14,6 +14,7 @@
 |---|---|
 | [AI支援開発ガイド](common/ai-assisted-development.md) | DDD・自己説明性・Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Design、Risk-Proportional Skill Application / Verification、契約・検証、Doc Comments・Annotation Comments、プライバシー・環境衛生 |
 | [Holistic Product Design](common/holistic-product-design.md) | 課題単位と製品全体の二重ループ、処理・操作経路、画面/部品の再選択 |
+| [Non-Intrusive Testing](common/non-intrusive-testing.md) | 共有・専用開発環境のGUI操作方針、分離検証、実画面の証拠 |
 | [Dependency Maintenance](common/dependency-maintenance.md) | 定期更新・アドバイザリ監視・緊急セキュリティ修正・検証・配布確認 |
 | [Terminology by Design](common/terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・テストの意味の整合 |
 | [DevConcordの用語・表記規約](terminology.md) | DevConcord自身の正式名称・識別子・意味の区別 |
@@ -60,6 +61,7 @@
 | 用語の意味・表記・契約を揃える | [Terminology by Design](common/terminology-design.md)、[DevConcordの用語・表記規約](terminology.md) |
 | READMEや文書体系を改善する | [ドキュメント設計ガイド](common/documentation-design.md)、[`devconcord quality documentation` workflow module](../.agents/skills/devconcord/references/modules/quality/devconcord-documentation-architecture/module.md) |
 | 製品全体を代表タスクで使い、処理・操作・画面構造を横断レビューする | [`devconcord review product` workflow module](../.agents/skills/devconcord/references/modules/verification/devconcord-product-review/module.md) |
+| AIのGUI検証で利用者の作業を妨げない | [Non-Intrusive Testing](common/non-intrusive-testing.md)、[実アプリの起動・視覚検証](application-design/ui-ux-guide.md#sec15-runtime-visual-verification) |
 | DevConcord原則との品質ギャップを全体/差分診断する | [`devconcord review gap` workflow module](../.agents/skills/devconcord/references/modules/verification/devconcord-gap-analysis/module.md) |
 | 提案された変更の実装前影響を評価する | [`devconcord review repository` workflow module](../.agents/skills/devconcord/references/modules/verification/devconcord-repository-review/module.md)のChange Impact Assessment |
 | 要求・契約から独立したテストを設計する | [`devconcord verify test-design` workflow module](../.agents/skills/devconcord/references/modules/verification/devconcord-test-design/module.md) |
