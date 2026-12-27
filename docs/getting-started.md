@@ -258,15 +258,4 @@ python3 ~/projects/devconcord/scripts/manage_skills.py reference \
 
 ## DevConcord自身の検証
 
-次の検証はDevConcordリポジトリ内で実行します。`validate_docs.py` は導入先用の汎用検証器ではありません。
-
-```sh
-cd ~/projects/devconcord
-python3 scripts/manage_skills.py validate
-python3 scripts/validate_docs.py
-python3 -B -m unittest discover -s tests -v
-npm ci --ignore-scripts --no-audit --no-fund
-npm run lint:markdown
-```
-
-これらの静的検証・ユニットテストは、Codex、Claude Code、Copilot等がSkillsを発見・選択・実行する品質の証拠ではありません。実際のエージェントと版で確認した結果は分けて記録してください。対象環境・探索パス・権限・公式仕様の詳細は[Agent Skills運用ガイド](agent-skills.md)を参照してください。
+DevConcordリポジトリを開発・保守する場合は[保守ガイド](../maintenance/README.md)を参照してください。導入先の検証にDevConcord内部の検証器をそのまま適用する必要はありません。
