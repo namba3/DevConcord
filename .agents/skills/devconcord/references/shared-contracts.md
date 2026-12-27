@@ -53,7 +53,7 @@ Normal completion reports should lead with the outcome, relevant verification an
 
 ## Shared design and development principles
 
-Apply DDD, SDD, TDD, DbC, Self-documenting Code, Terminology by Design, Holistic Product Design, UX-Driven Functional Design, Performance / Robustness / Replaceability / Security by Design, Observability & Diagnosability by Design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. The canonical issue register remains the work-tracking source of truth; do not create duplicate risk or quality ledgers.
+Apply DDD, SDD, TDD, DbC, Self-documenting Code, Terminology by Design, Holistic Product Design, UX-Driven Functional Design, Performance / Robustness / Replaceability / Security by Design, Observability & Diagnosability by Design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. Apply Dependency Maintenance proportionately: inspect relevant existing security alerts and monitoring freshness, distinguish routine updates from Security Update Fast Path, and verify actual resolved versions and regressions without inventing approval or a new ledger. The canonical issue register remains the work-tracking source of truth; do not create duplicate risk or quality ledgers.
 
 ### Holistic Product Design
 

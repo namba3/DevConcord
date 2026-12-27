@@ -11,6 +11,7 @@
 - 資格情報を扱う場合は、長期秘密をアプリが管理する必要を減らせるか、主体IDと権限、ブートストラップ信頼、失効・障害時の条件を変更リスクに応じて確認してください。Secretlessは基盤を含め秘密が存在しない保証ではありません。詳細は[Secrets by Design](docs/application-design/secrets-by-design.md)を参照してください。
 - 要求・設計では、必要に応じて利用者の目的/タスク、受け入れ条件、性能ワークロード、異常時の契約・状態整合性・回復方法、交換価値のある技術依存境界、資産・脅威・信頼境界・セキュリティ不変条件・検証を接続してください。脅威と変更影響に応じて分析範囲を選び、交換性のために全依存を抽象化せず、費用対効果を考慮します。
 - 長時間処理や重要な状態を持つアプリでは[安全な終了と異常終了後の回復](docs/common/ai-assisted-development.md#graceful-shutdown)を設計してください。Ctrl+C等の停止要求、受付停止、処理・子プロセスの終了順序と期限、後処理なしで終了した場合の再起動時の回復を区別します。
+- [Dependency Maintenance](docs/common/dependency-maintenance.md)：依存の定期保守、日次等のアドバイザリ監視、開発開始時の既存警告・監視鮮度確認、依存変更時/リリース前の再検証を設定します。重大警告は通常更新を待たずSecurity Update Fast Pathで実解決版・影響・修正版/軽減策・期限・再監査を確認し、既存課題へ優先的に反映します（委任範囲内）。自動マージや全依存の一括更新を前提としません。
 - 重要な設計判断や未解決リスクには、利用可能性を確認して公開Skill `devconcord` のルーターから関連module（`quality security/performance/robustness/ux/documentation/observability`、`verify test-design`、`develop plan/issue`等）の利用を検討してください。旧 `devconcord-*` 名は内部module IDで、独立Skillではありません。これらの原則と必要に応じたSkillsの案内は、変更リスクが低い場合やSkillの利用可否が未確認の場合もAGENTS.mdに簡潔に記載しますが、全原則の詳細分析やSkill実行を一律に要求しません。Project Scope / User Scopeを確認し、未導入・未確認のSkillを利用可能と断定しないでください。`review repository`と`review gap`は専門設計moduleと異なる評価用workflowです。他の提供元の有用なSkillsも排除せず、自動インストールや実行を前提にしません。
 - 実際のブロッカーや重要な未決判断が進行を止める場合は、利用可能性と範囲を確認して `decide scan/investigate/compare/recommend/resolve` または `develop unblock` を候補にしてください。課題表は作業の正本、DECは判断記録です。推奨を承認とみなさず、通常の開発へ一律に要求しません。
 - 専門Skillと検証の深さは、作業の影響・不確実性・波及範囲・可逆性・既存証拠に比例させます。全Skillや全手法を一律実行せず、途中で重要なリスクが判明したら再評価します。基本品質義務・委任範囲・承認境界は維持し、詳細は[AI支援開発ガイド §17.5](docs/common/ai-assisted-development.md#175-リスク比例型skill適用と検証)を参照してください。
@@ -30,7 +31,8 @@
 - GUIに影響する実装変更では、ファイル名だけに頼らず差分の意味から既存の要求・設計判断・UI設計書・モックアップへの影響を確認してください。実装差分だけを理由に承認済み要求を変更せず、更新が必要な確定変更は同じ変更単位で設計資産へ反映します。保留時は差異・影響・理由・対応先と古い資産の誤用防止策を明示し、陳腐化した資産を現行仕様の根拠として使いません。UIに影響しない内部変更や設計資産のない対象へ、更新・新規モックアップを強制しません。詳細は[UI/UX設計ガイド](docs/application-design/ui-ux-guide.md)を参照してください。
 - レビュー作業では [`REVIEW.md`](REVIEW.md) を先に読み、リポジトリ固有の確認観点を適用してください。
 - 外部の導入先リポジトリを編集せず、このリポジトリの資料・検証コードだけを対象にしてください。
-- 資料・検証コードを変更した場合は、`python3 scripts/validate_docs.py`、`python3 -B -m unittest discover -s tests -v`、`npx --yes markdownlint-cli2@0.23.3 "**/*.md"` を実行し、未実施の検証を成功として報告しないでください。
+- 資料・検証コードを変更した場合は、`python3 scripts/validate_docs.py`、`python3 -B -m unittest discover -s tests -v`、`npm run lint:markdown` を実行し、未実施の検証を成功として報告しないでください。
+- Markdown検査は初回・lockfile変更時に `npm ci --ignore-scripts --no-audit --no-fund` で固定依存を導入します。
 - Python検証器の依存は [`requirements-dev.txt`](requirements-dev.txt) に固定しています。必要な場合は [`docs/README.md`](docs/README.md) の手順で隔離環境へ導入してください。
 - 公開Agent Skillの正本は `.agents/skills/devconcord/` の統合パッケージ一つです。専門workflowは通常Markdown moduleです。外部リポジトリへの配布・同期は [`scripts/manage_skills.py`](scripts/manage_skills.py) をdry-runして差分を確認し、適用時だけ `--apply` を指定してください。通常同期では同じGit履歴の前進と導入先ハッシュを検証し、出典変更は `rebind-source`、異常終了後の回復は `recover` の明示操作として扱います。
 - Skillを変更した場合は公開パッケージの標準metadata、内部moduleにSkill frontmatterがないこと、配布可能なファイル構成と全リンク、agentごとの探索先・重複可能性を検証します。同名Skillは探索範囲を持つagentと内容一致/競合を区別し、Copilotが複数パスから発見し得る構成は実機未検証と報告してください。導入先のローカル編集や未知manifestを上書きせず、同名Skill追加を一律許可・禁止しません。

@@ -30,7 +30,7 @@ AI: 対象の指示・正本・現状から必要なworkflowと検証を選択
 
 | 変更面 | 検証の入口 |
 |---|---|
-| Markdown・リンク・テンプレート | `python3 scripts/validate_docs.py` と `npx --yes markdownlint-cli2@0.23.3 "**/*.md"` |
+| Markdown・リンク・テンプレート | `python3 scripts/validate_docs.py` と `npm run lint:markdown`（固定依存は `npm ci --ignore-scripts --no-audit --no-fund`） |
 | Skillのfrontmatter・内部ルーティング・参照 | `python3 scripts/manage_skills.py validate` と `python3 -B -m unittest discover -s tests -p 'test_agent_skills.py' -v` |
 | Skill管理CLI・manifest・移行・復旧 | `python3 -B -m unittest discover -s tests -p 'test_manage_skills.py' -v` と操作別の失敗・復旧テスト |
 | Issue・DEC・ADR・Risk・HANDOFF規約 | `python3 -B -m unittest discover -s tests -p 'test_agent_skills.py' -v` と該当する統合fixture |
@@ -50,6 +50,7 @@ AI: 対象の指示・正本・現状から必要なworkflowと検証を選択
 - 振る舞いを変える作業では、観測可能な受け入れ条件と検証方法を定める。
 - 実装前の具体的な影響評価、独立した期待値に基づくテスト設計、複雑な作業の段階化が必要な場合は、それぞれ対応する任意のSkillを選ぶ。軽微な変更へ一律に適用せず、提案・実装・実行・合格を区別する。
 - 作業中に見つけた改善は作業用課題表へ、進化は進化候補表へ必ず記録する（更新権限がある場合）。重複は既存項目へ集約し、採否を作業状態から分ける。読み取り専用なら候補を報告する。起票・採用で実装を始めない（[課題管理規約 §4.14–4.15](../work-management/issue-tracking.md#414-要望提案アイデア)）。
+- [Dependency Maintenance](dependency-maintenance.md)：開発開始時に既存警告・監視鮮度を確認。週次通常更新と日次等のセキュリティ監視を分け、重大警告は通常更新を待たずSecurity Update Fast Pathで対応する。lockfile、依存経路、再監査と回帰検証、実環境への反映を区別する。
 - 原因不明の重要障害、実在する互換性リスク、明示的なリリース作業、依存の変更/重大リスク、エージェントSkillの実効性評価では対応する専門Skillを必要な場合だけ検討する。通常開発の必須工程ではなく、未利用を欠陥としない。詳細は[AI支援開発ガイド §17.3–17.5](ai-assisted-development.md#175-リスク比例型skill適用と検証)を参照する。
 
 ## 設定を追加・変更するとき

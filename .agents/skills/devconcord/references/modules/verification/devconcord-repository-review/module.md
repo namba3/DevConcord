@@ -50,6 +50,12 @@ suppressions and avoid requesting unrelated warning cleanup. See
 
 ## Optional specialist workflows
 
+Dependency Maintenance review checks actual resolved graph/source changes,
+monitoring freshness and observed advisory exposure, bounded security fixes,
+regression/renewed scan evidence, and separation of merged vs deployed fixes.
+High-risk unresolved findings require a prompt decision, not a routine-update
+wait or a blanket suppression. A read-only review must not apply updates.
+
 Compatibility Migration, Release Engineering, and Dependency Governance are
 not default review gates. Consider them only when a changed public/data
 contract, an explicit release task, or a dependency decision/material risk

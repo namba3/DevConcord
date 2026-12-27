@@ -25,6 +25,19 @@ If no usable issue register exists, do not invent issue IDs or a parallel
 tracker. Use only a work source the user explicitly authorizes; otherwise
 remain in Plan or report the missing prerequisite.
 
+### Dependency Maintenance Loop checkpoint
+
+At session start, inspect existing dependency/security alerts, pending issues,
+and the last successful monitoring time for the actual project. Reassess
+if monitoring is overdue, dependency input changed, or a material advisory
+is discovered. A critical or materially exposed issue triggers the Security
+Update Fast Path rather than waiting for the routine update cadence. In Plan,
+report only; in Iterate/Stabilize, prioritize an authorized bounded repair or
+request a needed decision. Do not expand the budget or silently upgrade every
+dependency. Treat a failed or unavailable scan as unknown within its scope.
+Use Dependency Governance for material decisions and review the final
+resolved dependency graph, regressions and residual risk.
+
 ### Product Review Loop checkpoint plan
 
 For multi-unit Iterate/Stabilize, identify representative user/consumer

@@ -145,6 +145,11 @@ mandatory checklist:
   dependencies, secrets and data lifecycle, security invariants, threat
   analysis, verification, and residual risk. Scale analysis to threats; do not
   prescribe encryption or authentication without a relevant need.
+- **Dependency Maintenance:** inspect applicable update/advisory monitoring,
+  resolved direct/transitive and build dependencies, freshness, actual
+  remediation versus accepted risk, regression evidence, and deployed versions.
+  Missing evidence is not clean; prioritize concrete material exposures
+  through existing axes and issue/risk records.
 - **Holistic Product Design:** inspect connected representative user/consumer journeys, shared processing and state, interaction structure and cross-feature friction; distinguish actual operation from missing evidence. Use `review product` for focused whole-product journey assessment, not a new score.
 
 - **User experience and function:** users, context, tasks, functional

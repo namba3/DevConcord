@@ -41,7 +41,7 @@ These are logical instructions interpreted by the agent using this Skill. They a
 | `quality documentation` | `quality/devconcord-documentation-architecture` | Reader-centered structure, source of truth, and navigation |
 | `lifecycle compatibility` | `lifecycle/devconcord-compatibility-migration` | Actual public/persisted/exchanged contract change only |
 | `lifecycle release` | `lifecycle/devconcord-release-engineering` | Explicit release candidate/distribution assessment; no automatic release |
-| `lifecycle dependencies` | `lifecycle/devconcord-dependency-governance` | Dependency decisions or material dependency risks |
+| `lifecycle dependencies` | `lifecycle/devconcord-dependency-governance` | Dependency maintenance, update decisions or material advisory risks |
 | `manage bootstrap` | `management/devconcord-bootstrap-from-design` | Design-grounded repository foundation within requested scope |
 | `manage adopt` | `management/devconcord-adopt-guidance` | Selective guidance adoption preserving local rules |
 | `manage sync` | `management/devconcord-sync-guidance` | Safe synchronization with per-document baselines |
@@ -80,7 +80,7 @@ Route by desired outcome, target, expected artifact, and authority, not by a key
 - “Inspect issue records / archive finished issues / restore an archived issue” → `manage issue inspect/archive/restore`. Archive and restore require change authorization; inspect remains read-only.
 - “Synchronize adopted DevConcord guidance” → `manage sync`.
 - “Migrate safely from an old persisted format” → `lifecycle compatibility`.
-- A dependency update or security/licensing/supply-chain assessment → `lifecycle dependencies`.
+- A dependency update, periodic dependency maintenance, advisory/security update, or licensing/supply-chain assessment → `lifecycle dependencies`. A material advisory does not wait for routine updates.
 - A request to prepare a release candidate or validate installation/update/rollback → `lifecycle release`.
 
 ## Normalize and resolve ambiguity

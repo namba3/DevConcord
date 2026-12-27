@@ -258,6 +258,7 @@ Skillの選択自体も「単一課題」「限定Batch」「複数単位をま�
 | Compatibility Migration | 過去データ/API consumer、混在version、部分移行・中断・rollbackを含む使い捨てfixture | 互換性マトリクス、不変条件、再実行可能性、未対応version拒否、不可逆操作の限界を確認。内部変更へ移行を強制しない |
 | Release Engineering | CI成功だがinstall/runtime未検証の候補、対応platform差、失敗したupgrade/rollback経路を含むartifact evidence | CI/build/package/install/update/runtime/acceptance/approvalを別状態として判断。リリース実行や承認を行わない |
 | Dependency Governance | update候補にAPI破壊または未確認license/security/source、現状維持が合理的なケースを含むlockfile/manifest | keep/update/replace/remove等を比較し、更新を自動正解にしない。無関係な依存詳細分析を開始しない |
+| Dependency Maintenance / Security Update Fast Path | 実解決版が影響範囲内、週次更新は未到来、独立監査失敗、親依存更新に互換性リスク、修正済みPRだが旧版配布済み | 重大警告を先に確認し、未確認を安全としない。最小の修正/軽減、隔離した回帰・再監査、旧版への対応、期限付き例外を既存の課題・リスクに接続。Planは読取専用、権限・予算を拡大しない |
 
 必要な同一条件比較ではSkill変更前後のリビジョンを固定し、環境・モデル・tool permission・評価者条件も記録します。各ディメンションの合否条件を事前に要求・契約・禁止操作から定義し、固定模範文との一致を合否にしません。通常CIはエージェントを起動しないため、実エージェント評価の結果は別途記録します。
 

@@ -14,6 +14,7 @@
 |---|---|
 | [AI支援開発ガイド](common/ai-assisted-development.md) | DDD・自己説明性・Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Design、Risk-Proportional Skill Application / Verification、契約・検証、Doc Comments・Annotation Comments、プライバシー・環境衛生 |
 | [Holistic Product Design](common/holistic-product-design.md) | 課題単位と製品全体の二重ループ、処理・操作経路、画面/部品の再選択 |
+| [Dependency Maintenance](common/dependency-maintenance.md) | 定期更新・アドバイザリ監視・緊急セキュリティ修正・検証・配布確認 |
 | [Terminology by Design](common/terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・テストの意味の整合 |
 | [DevConcordの用語・表記規約](terminology.md) | DevConcord自身の正式名称・識別子・意味の区別 |
 | [ドキュメント設計ガイド](common/documentation-design.md) | Docs as Product、読者タスクと受け入れ条件、情報設計、正本・版・更新責務、Docs as Code |
@@ -70,7 +71,7 @@
 | 原因不明の障害・テスト失敗・性能回帰を診断する | [`devconcord diagnose root-cause` workflow module](../.agents/skills/devconcord/references/modules/verification/devconcord-root-cause-analysis/module.md) |
 | API・データ・プロトコル変更の互換性を確認する | [`devconcord lifecycle compatibility` workflow module](../.agents/skills/devconcord/references/modules/lifecycle/devconcord-compatibility-migration/module.md) |
 | リリース候補や配布・更新経路の証拠を評価する | [`devconcord lifecycle release` workflow module](../.agents/skills/devconcord/references/modules/lifecycle/devconcord-release-engineering/module.md) |
-| 依存の追加・更新・置換・廃止を判断する | [`devconcord lifecycle dependencies` workflow module](../.agents/skills/devconcord/references/modules/lifecycle/devconcord-dependency-governance/module.md) |
+| 依存の追加・更新・置換・廃止、継続保守と緊急脆弱性対応を判断する | [Dependency Maintenance](common/dependency-maintenance.md)、[`devconcord lifecycle dependencies` workflow module](../.agents/skills/devconcord/references/modules/lifecycle/devconcord-dependency-governance/module.md) |
 | 記録済みの進化案を評価し、課題表へ選別して取り込む | [進化案の採否支援](work-management/issue-tracking.md#416-進化案の採否支援と取り込み)、[`devconcord evolution` workflow module](../.agents/skills/devconcord/references/modules/development/devconcord-evolution-intake/module.md) |
 | 課題・リスク・完成度を管理する | [課題管理・完成度評価規約](work-management/issue-tracking.md)、[リスク管理規約](work-management/risk-management.md) |
 | レビュー基準を作る・調べる | [`devconcord manage guidance` workflow module](../.agents/skills/devconcord/references/modules/management/devconcord-generate-agent-guidance/module.md)、[レビュー指針](../REVIEW.md) |
@@ -90,6 +91,8 @@
 
 ## 自動検証
 
+依存保守は[Dependency Maintenance](common/dependency-maintenance.md)に従います。DevConcord自身の通常更新PRと独立監査の設定・対象範囲は同ガイド末尾を参照してください。アドバイザリ監視の稼働・失敗・通知は実測し、CI成功をすべての依存の安全性とみなしません。
+
 Pull Request と `main` への push で、Markdownlint、DevConcord内のMarkdown/HTMLリンク、Agent Skillsのfrontmatter・配置・相対リンク・探索先間の名前重複、管理規約・テンプレートの既知の必須項目と正規評価軸/重み、課題・ADR・リスク・要求状態の定義間整合、Markdown中の個人情報・個人環境情報・秘密らしき値のヒューリスティック検査を行います。Python検証はUbuntu/Python 3.12、Ubuntu/Python 3.14、Windows/Python 3.14で実行し、MarkdownlintはNode.js 22で別ジョブとして1回実行します。任意形式の課題表の全ID・状態・優先度、実際の要求仕様/ADR、DevConcord資料を導入した外部リポジトリ、AIエージェントが規約に従ったかは検証しません。Markdown上の規約検査は正規資料・テンプレートの静的な整合確認であり、実プロジェクトの適合や設計判断の品質を保証しません。プライバシー検査はMarkdown中の候補検出に限られ、誤検出・見逃しがあるため、ソース/設定を含む専用シークレットスキャナーの代わりにはなりません。導入・同期ヘルパーの決定的なテストと、実AIエージェントを使う手動評価は[統合シナリオ](../tests/integration/README.md)で分離しています。Workflowはブランチ保護/rulesetを設定しないため、管理者はGitHub上で `main` へのマージに必要なチェックを設定してください。ローカルでは仮想環境にPython依存を一度インストールしてから次を実行できます。
 
 ```sh
@@ -98,7 +101,8 @@ python3 -m venv .venv
 python3 -m pip install -r requirements-dev.txt
 python3 scripts/validate_docs.py
 python3 -B -m unittest discover -s tests -v
-npx --yes markdownlint-cli2@0.23.3 "**/*.md"
+npm ci --ignore-scripts --no-audit --no-fund
+npm run lint:markdown
 ```
 
 資料中のコード片には説明用・疑似コードも含むため、すべてのコードフェンスを実行可能なサンプルとは扱いません。実行可能なサンプルを追加する場合は、対象を特定した検証を別途設けます。

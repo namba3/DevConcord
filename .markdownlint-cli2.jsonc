@@ -1,4 +1,6 @@
 {
+  // Third-party installed documentation is not a DevConcord source file.
+  "ignores": ["node_modules/**", ".venv/**", "venv/**", "env/**"],
   "config": {
     "default": true,
     // Japanese prose and links in this reference guide exceed conventional line widths.

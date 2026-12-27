@@ -58,6 +58,7 @@ UI/UXは上記原則と同じ分類に置く技術的品質軸ではなく、人
 9. **コードで表せる意味・責務・契約・振る舞いは、コードの構造に表現する**。Terminology by Designに従い、重要な概念・状態・操作を要求から型・API・UI・テストまで追跡し、文脈ごとの正規語と安定識別子の意味を保つ。コードだけでは伝わらない要求、設計理由、制約、トレードオフ、運用知識、検証根拠は、それぞれ適切な資料で補う。
 10. **品質を設計時から作り込む**。必要に応じて、ユーザーのタスク・性能上重要な経路・異常時の状態と保証を要求・機能・アーキテクチャへ反映する。
 11. **課題単位の改善と製品全体の改善を往復する**（[Holistic Product Design](holistic-product-design.md)）。Issue Loopだけでなく、開始時、通常5〜10作業単位ごと、終了前のProduct Review Loopで主要な処理・操作経路と全体の一貫性を確認し、発見を既存の課題・進化候補へ反映する。
+12. **依存の継続保守を設計する**（[Dependency Maintenance](dependency-maintenance.md)）。通常更新・セキュリティ監視・緊急修正を分け、実解決版と影響・検証・配布を確認する。
 
 Self-documenting Code（自己説明的なコード）は、命名やコメント量だけの規則でも、独立した開発方法論でもない。ドメインの意味、責務、構造、契約、振る舞いを、開発者が実装から理解しやすくする横断的な品質原則である。コードは現在の実装を示すが、要求への適合を保証しない。要求仕様、受け入れ条件、実装から独立した検証を引き続き維持する。自己説明性を評価するときは、[Self-documenting Score（SDS）](../work-management/issue-tracking.md#35-self-documenting-scoresds)を独立した補助指標として参照する。
 
@@ -1244,6 +1245,8 @@ BootstrapやAdoptionで既に集めた情報・成果物・確認結果から、
 設計・要求と課題表が整備されたプロジェクトで、実装・検証・レビューをまたぐ有限の開発反復を委任する場合は、[`devconcord develop iterate`](../../.agents/skills/devconcord/references/modules/development/devconcord-development-orchestration/module.md)を候補にできます。これは読み取り専用のPlan、許可範囲内のIterate、新機能を加えないStabilizeを扱い、各単位の品質ゲートを通過した後に次へ進むか判断します。反復予算の既定値は最大3作業単位、各単位につき診断済みの修復1回です。ユーザー指定の上限を優先し、許可なく予算を拡大しません。
 
 単一課題や限定Batchは `devconcord develop issue`、複雑な変更の順序づけは `devconcord develop plan`、具体的な欠陥レビューは `devconcord review repository`、横断的なギャップ評価は `devconcord review gap` が担います。実装中に重大な設計判断が現れた場合は、依存する作業を止めて `devconcord design evolve` へ接続する候補とします。これらのmodule間の自動呼び出しは保証されず、実行可能性とユーザーの範囲を確認します。
+
+定期保守・セキュリティ対応は[Dependency Maintenance](dependency-maintenance.md)の実行契機に従います。専門workflowを利用しない場合も警告・監視鮮度の確認、実在する重大リスクの一次対応、最小更新と回帰検証・再監査は既存の作業管理に組み込みます。
 
 Root Cause Analysis、Compatibility Migration、Release Engineering、Dependency Governance、Agent Behavior Evaluationは独立した任意ワークフローであり、Development Orchestrationの標準ループ、必須依存、Quality Gateには含めません。ユーザーが明示的に指定した場合、または作業中にそれぞれの実質的リスクが確認された場合に利用を検討します。未導入・利用不能だけで無関係な作業を停止せず、未使用を品質欠陥と評価しません。ただし、関連リスクが現実にある場合の基本的な互換性、データ保護、セキュリティ、検証は通常の開発・レビュー契約で扱います。Stabilize ModeからRelease Engineeringを提案できても、自動的なリリースや承認は行いません。Skill利用の提案は自動呼び出し・インストール・権限拡張を許可しません。
 

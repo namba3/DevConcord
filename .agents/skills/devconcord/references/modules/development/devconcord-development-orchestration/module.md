@@ -15,6 +15,10 @@ cross-cutting changes and before the final report, review connected product
 journeys using [Product Review](../../verification/devconcord-product-review/module.md).
 Follow the workflow checkpoint contract; do not treat this as a new
 scoring axis, mandatory specialist invocation, or authority to expand work.
+Apply Dependency Maintenance Loop at the session baseline: review existing
+alerts, pending dependencies and monitoring freshness; respond to material
+security risks without waiting for routine upgrades. Do not make the optional
+Dependency Governance module a universal gate.
 Apply `docs/work-management/issue-tracking.md` §4.14 when a candidate is a
 proposal: distinguish evaluation work from feature implementation, and do not
 select implementation from disposition or tags alone. At an iteration
