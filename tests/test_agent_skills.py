@@ -76,6 +76,10 @@ class UnifiedSkillArchitectureTests(unittest.TestCase):
         for phrase in ("5–10", "at start", "before the final report",
                        "do not extend the authorized work budget", "current equivalent"):
             self.assertIn(phrase, " ".join(workflow.split()))
+        batch = (module("development", "devconcord-issue-driven-development").parent
+                 / "references" / "workflow.md").read_text(encoding="utf-8")
+        for phrase in ("Product Review Loop", "5–10", "skip product-level", "safe stop"):
+            self.assertIn(phrase, batch)
         for phrase in ("Issue Loop", "Product Review Loop", "タブ", "モーダル", "独立ウィンドウ",
                        "選択・スクロール", "既存の完成度10軸"):
             self.assertIn(phrase, core)

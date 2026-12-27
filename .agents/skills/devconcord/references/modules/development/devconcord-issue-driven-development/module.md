@@ -21,6 +21,9 @@ This workflow does not create a parallel task, risk, or quality ledger.
 - **Batch:** The user asks to continue issue-driven development across multiple
   issues. Select a bounded set using dependencies, value, risk, and their
   stated limits. Stop at the requested boundary; do not run indefinitely.
+  Apply Holistic Product Design and the same Product Review Loop checkpoints
+  as multi-unit development orchestration for substantial batches; short,
+  bounded batches use proportionate journey checks.
 - If work intent or scope is unclear, use Plan and explain the
   assumption. Never infer permission to implement, commit, push, reset, or
   rewrite history.
