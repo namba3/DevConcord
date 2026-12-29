@@ -40,8 +40,11 @@ Orchestration. Neither route authorizes new implementation or record changes.
    evaluated. Treat observation, measurement and user-study evidence separately.
    Apply Non-Intrusive Testing from the shared contracts before launch:
    actual display/input endpoint, `shared` default for unknown/shared,
-   `dedicated` only when designated by the owner. Use isolated or verified
-   non-intrusive methods, and obtain limited permission for unavoidable
+   `dedicated` only when designated by the owner. For X11-capable Linux/WSL
+   strongly prefer Xvfb; freely interact within a verified isolated Xvfb even
+   on `shared` hosts. For native Windows prefer a test-owned virtual desktop,
+   without relying on it for input isolation. Use verified non-intrusive
+   methods or isolated sessions, and obtain limited permission for unavoidable
    shared foreground interaction. Do not skip actual-app evidence.
 
 4. Identify prioritized, concrete friction, conflicting contracts, missing

@@ -31,6 +31,20 @@ global mouse/keyboard input, switch the desktop, or modify the shared
 clipboard. Use a narrowly scoped, explicit user authorization if
 foreground interaction is unavoidable; continue independent safe checks.
 
+For X11-capable Linux/WSL GUI applications, strongly prefer a test-owned
+Xvfb as the first choice. Even on a `shared` host, free GUI interaction
+(focus, mouse, keyboard, windows, dialogs) inside the verified isolated
+Xvfb is allowed without individual foreground permission. Verify the actual
+X11 backend, display, input and capture destinations; prevent fallback to
+WSLg or the physical display and another running instance. Use a separate
+headless compositor for Wayland-only applications where appropriate. For
+native Windows, prefer a test-owned Windows virtual desktop when available,
+with verified non-activating launch and window-targeted interaction. A
+Windows virtual desktop is not an isolated input server; never switch the
+user's desktop or inject shared global input without authorization. Use an
+isolated session, VM, or dedicated PC for independent foreground input.
+A Windows executable launched through WSL follows the Windows path.
+
 An owner-designated `dedicated` development environment may freely use
 foreground focus, mouse/keyboard and visual interaction within its
 authorized session. Verify the effective host/session designation; an

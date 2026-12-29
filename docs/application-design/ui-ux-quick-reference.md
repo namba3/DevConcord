@@ -88,7 +88,7 @@
 - [ ] Web/ネイティブの描画環境差を考慮し、画素単位の一致を一律の合格条件にしていない。
 - [ ] ソースの構造レビューと、ブラウザー等で描画した視覚レビューを区別した。
 - [ ] 重要なGUI実装変更では[実アプリを起動して視覚確認](ui-ux-guide.md#sec15-runtime-visual-verification)した。変更後revision・環境・画面・状態・観察結果を記録し、必要な操作、修正後の再描画、影響する基盤・テーマ・DPI等も確認した。ビルド・キャプチャ生成・モックアップだけを実画面確認とせず、不能時は理由・未検証範囲・必要な手順を示した。
-- [ ] [Non-Intrusive Testing](../common/non-intrusive-testing.md)：表示/入力先、共有・不明の `shared` / 明示専用の `dedicated`、操作範囲を確認し、共有環境では利用者への干渉を避けた。必要な前面操作は事前許可、未検証のOS固有挙動は明示した。
+- [ ] [Non-Intrusive Testing](../common/non-intrusive-testing.md)：表示/入力先、共有・不明の `shared` / 明示専用の `dedicated`、操作範囲を確認し、共有環境では利用者への干渉を避けた。Linux/WSLのX11 GUIはXvfbを第一選択とし分離内で自由に操作、Windowsはテスト専用の仮想デスクトップを優先し入力隔離の限界を確認した。必要な前面操作は事前許可、未検証のOS固有挙動は明示した。
 - [ ] モックアップの仮データ・未実装動作を実製品の保証と混同せず、実装との整合は意図・状態・受け入れ条件を基準に確認した。
 - [ ] 現行性の誤認リスクがある資産だけ状態を示し、`Current`は責任者の確認後に付けた。`Stale`・`Draft`は現行仕様として使わず、`Deprecated`は代替案内と参照整理を行った。
 - [ ] [UI Design Drift評価fixture](../../tests/integration/fixtures/ui-design-drift/README.md)を使った場合、fixtureの動作確認とエージェントによる判断評価を別々に記録した。
