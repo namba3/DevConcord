@@ -22,6 +22,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 if __package__:
+    from . import gui_environment
     from .agent_skills import (
         DISCOVERY_PATHS,
         skill_directories,
@@ -32,6 +33,7 @@ if __package__:
         _is_junction,
     )
 else:
+    import gui_environment
     from agent_skills import (
         DISCOVERY_PATHS,
         skill_directories,
@@ -46,7 +48,7 @@ else:
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE = REPOSITORY_ROOT / ".agents" / "skills"
 MANIFEST_PATH = Path(".devconcord") / "skills-manifest.json"
-USER_CONFIG_PATH = Path(".devconcord") / "config.json"
+USER_CONFIG_PATH = gui_environment.CONFIG_PATH
 CURRENT_SCHEMA_VERSION = 2
 SKILL_HASH_VERSION = 2
 LEGACY_DEVCONCORD_SKILLS = frozenset(
@@ -132,13 +134,13 @@ def _user_home() -> Path:
 
 def _user_state_directory(*, create: bool = False) -> Path:
     state = _user_home() / ".devconcord"
-    if state.is_symlink():
-        raise SkillManagementError("user DevConcord state directory must not be a symlink")
+    if state.is_symlink() or _is_junction(state):
+        raise SkillManagementError("user DevConcord state directory must not be a symlink or junction")
     if state.exists() and not state.is_dir():
         raise SkillManagementError("user DevConcord state path is not a directory")
     if create:
         state.mkdir(mode=0o700, exist_ok=True)
-        if state.is_symlink() or not state.is_dir():
+        if state.is_symlink() or _is_junction(state) or not state.is_dir():
             raise SkillManagementError("user DevConcord state directory changed during creation")
     return state
 
@@ -185,30 +187,14 @@ def _read_user_config(
     *, validate_skills: bool = True
 ) -> tuple[dict[str, Any] | None, Path]:
     _user_state_directory()
-    path = _user_home() / USER_CONFIG_PATH
-    if path.is_symlink():
-        raise SkillManagementError("user DevConcord config must not be a symlink")
-    if not path.exists():
-        return None, path
-    if not path.is_file():
-        raise SkillManagementError("user DevConcord config is not a regular file")
+    home = _user_home()
+    path = home / USER_CONFIG_PATH
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        raise SkillManagementError(
-            f"cannot read user DevConcord config ({type(error).__name__})"
-        ) from error
-    if (
-        not isinstance(value, dict)
-        or set(value) != {"schema_version", "source_root"}
-        or type(value.get("schema_version")) is not int
-        or value["schema_version"] != 1
-        or not isinstance(value.get("source_root"), str)
-        or not Path(value["source_root"]).is_absolute()
-    ):
-        raise SkillManagementError(
-            "invalid user DevConcord config; expected schema_version 1 and an absolute source_root"
-        )
+        value = gui_environment.read_config(home)
+    except gui_environment.ConfigError as error:
+        raise SkillManagementError(str(error)) from error
+    if value is None or not value.get("source_root"):
+        return value, path
     source_validation = (
         _validate_source_repository if validate_skills else _resolve_source_repository
     )
@@ -223,7 +209,7 @@ def _read_user_config(
 
 def _configured_source_skills(*, required: bool) -> Path | None:
     config, _path = _read_user_config()
-    if config is None:
+    if not config or not config.get("source_root"):
         if required:
             raise SkillManagementError(
                 "no local DevConcord source is registered; run "
@@ -2719,6 +2705,11 @@ def _read_expected_manifest(target_root: Path) -> bytes | None:
 
 def _config_command(args: argparse.Namespace) -> int:
     try:
+        if args.config_command == "gui-effective":
+            result = gui_environment.effective_policy(_user_home(), args.display_host)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+
         if args.config_command == "show":
             config, path = _read_user_config()
             if config is None:
@@ -2726,49 +2717,76 @@ def _config_command(args: argparse.Namespace) -> int:
                     f"no local DevConcord source is registered in {path}; "
                     "run config set-source --source-root <repository>"
                 )
-            root = Path(config["source_root"])
-            revision, dirty, repository = _user_source_revision(root / ".agents" / "skills")
             print(f"Config: {path}")
-            print(f"Source root: {root}")
-            print(f"Source: {repository} @ {revision}")
-            if dirty:
-                print("WARNING: DevConcord Skills have uncommitted changes.")
+            if config.get("source_root"):
+                root = Path(config["source_root"])
+                revision, dirty, repository = _user_source_revision(root / ".agents" / "skills")
+                print(f"Source root: {root}")
+                print(f"Source: {repository} @ {revision}")
+                if dirty:
+                    print("WARNING: DevConcord Skills have uncommitted changes.")
+            else:
+                print("Source root: not configured")
+            print("GUI testing (local declaration): " + json.dumps(
+                config.get("gui_testing", gui_environment.DEFAULT_GUI_TESTING),
+                ensure_ascii=False, sort_keys=True,
+            ))
             return 0
 
-        if args.config_command != "set-source":
+        if args.config_command not in {"set-source", "set-gui-testing"}:
             raise SkillManagementError(f"unsupported config operation: {args.config_command}")
 
-        repository, _skills_root = _validate_source_repository(args.source_root)
-        _user_state_directory()
-        config_path = _user_home() / USER_CONFIG_PATH
-        if config_path.is_symlink():
-            raise SkillManagementError("user DevConcord config must not be a symlink")
-        if config_path.exists() and not args.replace:
-            raise SkillManagementError(
-                "user DevConcord config already exists; inspect it and pass --replace "
-                "to change or repair source_root"
-            )
+        repository = None
+        if args.config_command == "set-source":
+            repository, _skills_root = _validate_source_repository(args.source_root)
         home = _user_home()
-        lock_path = home / ".devconcord" / "skills.lock"
-        if lock_path.exists() or lock_path.is_symlink() or _transaction_directories(home):
-            raise SkillManagementError(
-                "cannot change source configuration while a Skill operation is active "
-                "or awaiting recovery"
-            )
         _user_state_directory(create=True)
-        content = json.dumps(
-            {"schema_version": 1, "source_root": str(repository)},
-            ensure_ascii=False,
-            indent=2,
-        ) + "\n"
-        _write_atomically(config_path, content)
-        print(f"Registered local DevConcord source: {repository}")
-        print(f"Config: {config_path}")
-        if args.replace:
-            print(
-                "Existing Skill manifest was not changed; source changes still require "
-                "an explicit rebind-source operation."
-            )
+        config_path = home / USER_CONFIG_PATH
+        lock_path = _acquire_lock(home)
+        try:
+            if _transaction_directories(home):
+                raise SkillManagementError(
+                    "cannot change user configuration while a Skill operation is awaiting recovery"
+                )
+            existing = gui_environment.read_config(home)
+            if args.config_command == "set-source":
+                if existing and existing.get("source_root") and not args.replace:
+                    raise SkillManagementError(
+                        "user DevConcord config already has a source; inspect it and pass "
+                        "--replace to change or repair source_root"
+                    )
+                # A source-only config stays v1. Never discard a valid v2 GUI declaration.
+                values = dict(existing or {"schema_version": 1})
+                values["source_root"] = str(repository)
+            else:
+                old_gui = (existing or {}).get("gui_testing", gui_environment.DEFAULT_GUI_TESTING)
+                gui = dict(old_gui)
+                gui["mode"] = args.mode
+                if args.cross_host_priority is not None:
+                    gui["cross_host_priority"] = args.cross_host_priority
+                if args.force_cross_priority is not None:
+                    gui["force_cross_priority"] = args.force_cross_priority
+                values = dict(existing or {})
+                values["schema_version"] = 2
+                values["gui_testing"] = gui
+            content = json.dumps(values, ensure_ascii=False, indent=2) + "\n"
+            # Check the resulting schema without requiring source checkout access.
+            gui_environment.parse_config(content)
+            _write_atomically(config_path, content)
+        finally:
+            _release_lock(lock_path)
+        if args.config_command == "set-source":
+            print(f"Registered local DevConcord source: {repository}")
+            print(f"Config: {config_path}")
+            if args.replace:
+                print(
+                    "Existing Skill manifest was not changed; source changes still require "
+                    "an explicit rebind-source operation."
+                )
+        else:
+            print(f"Config: {config_path}")
+            print("GUI testing (local declaration): " + json.dumps(gui, sort_keys=True))
+            print("Policy declaration only; verify the actual display/input endpoint.")
         return 0
     except (SkillManagementError, OSError, ValueError, UnicodeError) as error:
         print(f"ERROR: user configuration operation stopped safely: {error}", file=sys.stderr)
@@ -2840,7 +2858,7 @@ def _validate_user_installation(
 
 
 def _report_configured_source_validation(config: dict[str, Any] | None) -> None:
-    if config is None:
+    if not config or not config.get("source_root"):
         return
     try:
         _validate_source_repository(Path(config["source_root"]))
@@ -2881,7 +2899,7 @@ def _safe_reference_path(value: str) -> str:
 def _reference_command(args: argparse.Namespace) -> int:
     try:
         config, _config_path = _read_user_config(validate_skills=False)
-        if config is None:
+        if not config or not config.get("source_root"):
             raise SkillManagementError(
                 "no local DevConcord source is registered; run "
                 "config set-source --source-root <repository>"
@@ -3657,7 +3675,7 @@ def _doctor_command_details(args: argparse.Namespace) -> tuple[list[ScopeDiagnos
         ))
         print(f"ERROR: source configuration could not be read: {error}", file=extra)
     else:
-        if config is None:
+        if not config or not config.get("source_root"):
             print(
                 f"Local DevConcord source is not configured ({config_path}); "
                 "run config set-source when local reference access is needed.",
@@ -3673,7 +3691,7 @@ def _doctor_command_details(args: argparse.Namespace) -> tuple[list[ScopeDiagnos
             "user_home_unavailable", f"User Scope cannot be inspected: {error}", 100,
             "Resolve the user-home access issue before relying on User Scope diagnostics.",
         ))
-    source_root = Path(config["source_root"]) if config else None
+    source_root = Path(config["source_root"]) if config and config.get("source_root") else None
     scopes: list[ScopeDiagnosis] = []
     if home is not None:
         scopes.append(_diagnose_scope(
@@ -3897,9 +3915,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="remove a lock only when its recorded process no longer exists",
     )
 
-    config = commands.add_parser("config", help="inspect or set the per-user DevConcord source")
+    config = commands.add_parser("config", help="inspect or set the per-user DevConcord configuration")
     config_commands = config.add_subparsers(dest="config_command", required=True)
-    config_commands.add_parser("show", help="show the validated local DevConcord source")
+    config_commands.add_parser("show", help="show the validated source and local GUI declaration")
     set_source = config_commands.add_parser(
         "set-source", help="register a local DevConcord repository for User Scope"
     )
@@ -3908,6 +3926,23 @@ def build_parser() -> argparse.ArgumentParser:
         "--replace",
         action="store_true",
         help="explicitly replace or repair an existing config without changing the Skill manifest",
+    )
+
+    set_gui = config_commands.add_parser(
+        "set-gui-testing", help="owner-only declaration of GUI testing policy on this host"
+    )
+    set_gui.add_argument("--mode", choices=gui_environment.MODES, required=True)
+    set_gui.add_argument("--cross-host-priority", choices=gui_environment.PRIORITIES)
+    set_gui.add_argument(
+        "--force-cross-priority", action=argparse.BooleanOptionalAction, default=None,
+        help="explicitly cover an identified peer without a GUI declaration",
+    )
+    gui_effective = config_commands.add_parser(
+        "gui-effective", help="read-only GUI policy for the actual display/input host"
+    )
+    gui_effective.add_argument(
+        "--display-host", choices=("agent", "windows", "unknown"), required=True,
+        help="actual display endpoint: agent host, Windows (including WSLg), or unknown",
     )
 
     reference = commands.add_parser(

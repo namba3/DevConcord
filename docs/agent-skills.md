@@ -66,7 +66,9 @@ python3 scripts/manage_skills.py config set-source \
 python3 scripts/manage_skills.py config show
 ```
 
-既存設定は無断で上書きされません。検証して意図的に変更するときだけ `set-source --replace` を使います。Windows、WSL2、コンテナ、リモート実行環境は別々のユーザーホーム・ファイル権限を持つ場合があり、各エージェントから同じローカルcloneを読めるとは限りません。
+既存のsource設定は無断で上書きされません。検証して意図的に変更するときだけ `set-source --replace` を使います。同じ設定ファイルのGUIテスト方針（schema 2 `gui_testing`）は保持し、sourceのみのschema 1も読み取れます。破損・未知のスキーマは自動修復せず内容を確認してください。Windows、WSL2、コンテナ、リモート実行環境は別々のユーザーホーム・ファイル権限を持つ場合があり、各エージェントから同じローカルcloneを読めるとは限りません。
+
+GUIテスト方針の設定は所有者が `config set-gui-testing` で行い、`config gui-effective --display-host <agent|windows|unknown>` で読み取り専用の実効判定を行います。GUI設定だけであればsource登録を先に行う必要はありません。[Non-Intrusive Testing](common/non-intrusive-testing.md#環境ごとの指定)を参照してください。
 
 User ScopeのSkillsと管理情報は次のように分離されています。非DevConcord SkillやDevConcord管理外の名前は管理対象にせず、変更・削除しません。
 
@@ -74,7 +76,7 @@ User ScopeのSkillsと管理情報は次のように分離されています。�
 |---|---|
 | Codex/Copilot Skills | `~/.agents/skills/` |
 | Claude Code Skills | `~/.claude/skills/` |
-| source設定 | `~/.devconcord/config.json` |
+| ユーザー設定（source・GUIテスト方針） | `~/.devconcord/config.json` |
 | manifest・lock・transactions | `~/.devconcord/skills-manifest.json`、`skills.lock`、`skills-transactions/` |
 
 Copilot CLIが公式にサポートする`~/.copilot/skills/`は別の個人探索先です。DevConcordはそこへSkillsを導入・同期・削除しませんが、同名のSkillがある場合はUser Scopeの導入・検証を停止して、既存内容を保護します。CopilotではプロジェクトSkillsが個人Skillsより優先されるため、同名時は`doctor --target <project>`でも診断してください。

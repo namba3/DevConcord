@@ -32,7 +32,7 @@ DevConcordの唯一の公開Skill名は `devconcord` です。従来の `devconc
 
 Bootstrap / Adoption / 資料Synchronizationは、導入先リポジトリを作業コンテキストとして実行します。DevConcordは読み取り専用の参照元です。Agent Skills管理CLIは別操作で、User Scopeではユーザー環境、Project Scopeでは `--target` に指定したリポジトリを変更します。
 
-GUI検証を行う環境では [Non-Intrusive Testing](common/non-intrusive-testing.md) に従います。共有PCや利用形態不明なら非干渉（`shared`）が既定です。AI専用開発PC・専用セッションの場合だけ、利用者が明示する起動設定（例：`DEVCONCORD_GUI_TEST_MODE=dedicated`）で前面操作を許可できます。Linux/WSLのX11 GUIはXvfbを第一選択として強く推奨します。共有PCでも独立したXvfb内では自由にGUI操作できます。WindowsネイティブGUIはテスト専用の仮想デスクトップを優先しますが、独立入力の保証はありません。WSLからWindows上に描画する場合はWindows側の実際の利用形態を確認します。
+GUI検証を行う環境では [Non-Intrusive Testing](common/non-intrusive-testing.md) に従います。共有PCや利用形態不明なら非干渉（`shared`）が既定です。AI専用開発PC・専用セッションの場合だけ、利用者が `~/.devconcord/config.json` の `gui_testing.mode` に `dedicated` を明示して前面操作を許可できます。`config gui-effective --display-host <agent|windows|unknown>` で表示先に対応する実効値を確認します。Linux/WSLのX11 GUIはXvfbを第一選択として強く推奨します。共有PCでも独立したXvfb内では自由にGUI操作できます。WindowsネイティブGUIはテスト専用の仮想デスクトップを優先しますが、独立入力の保証はありません。WSLからWindows上に描画する場合は両側の実態を確認します。優先側はエージェント動作環境が既定。所有者の `force_cross_priority: true` だけで、確認済みの非優先側にGUI設定がなくても運用でき、共有指定や不明・不正な表示先は緩和しません。
 
 ## 1. DevConcordをcloneしてローカル参照を登録する
 
@@ -65,7 +65,7 @@ python3 scripts/manage_skills.py config set-source \
 python3 scripts/manage_skills.py config show
 ```
 
-登録は `~/.devconcord/config.json` だけを作成・変更します。既存の設定は上書きしません。別の有効な設定がある場合は先に確認し、意図して変更するときだけ `set-source` に `--replace` を加えます。Windows、WSL2、コンテナ、リモート環境はそれぞれ別のホームとファイルアクセス権を持つ場合があります。実際にエージェントが使う環境で登録してください。
+登録は `~/.devconcord/config.json` だけを作成・変更します。既存のsource登録は無断で上書きせず、同ファイルのGUI設定は保持します。別の有効な設定がある場合は先に確認し、意図して変更するときだけ `set-source` に `--replace` を加えます。Windows、WSL2、コンテナ、リモート環境はそれぞれ別のホームとファイルアクセス権を持つ場合があります。実際にエージェントが使う環境で登録してください。
 
 ## 2. Agent Skillsをユーザー単位でインストールする
 

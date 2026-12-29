@@ -44,7 +44,7 @@ This distributable reference contains the detailed execution contract for the in
 - Doc CommentsやAnnotation Commentsの変更は、対象言語の標準方式、公開APIの範囲、既存課題ID・課題表との関係を確認します。コメント量を品質目標にせず、既存文書とプロジェクト固有の運用へ選択的に統合します。
 - Privacy & Environment HygieneやPerformance by Designの変更は、既存のセキュリティ・非機能要求・運用制約と整合させます。実環境の個人情報・秘密・設定値を同期対象へ複製せず、性能目標にはワークロード・環境・測定根拠があるか確認します。
 - UI/UX関連の変更は、理論・利用者調査から機能要求・タスク/状態・受け入れ条件・検証へつながるか確認し、CLIやライブラリ等へGUI要件を誤適用しません。キャンセル・再試行・一括処理は処理モデルやデータ整合性への影響も照合します。
-- Non-Intrusive Testingの変更は既存のAGENTS.md/REVIEW.mdの共有・専用環境ルールと照合します。ホスト固有の `shared` / `dedicated` 指定・権限制約を上書きせず、未設定・不明は共有扱い、Linux/WSLのXvfb第一選択と分離内の自由な操作、Windows仮想デスクトップ優先と入力隔離の限界、必要な実GUI検証の証拠を維持します。
+- Non-Intrusive Testingの変更は既存のAGENTS.md/REVIEW.mdの共有・専用環境ルールと照合します。ホスト固有の `config.json` の `gui_testing`（`cross_host_priority` / `force_cross_priority` を含む）と権限制約を上書き・配布せず、未設定・不明は共有扱い、Linux/WSLのXvfb第一選択と分離内の自由な操作、Windows仮想デスクトップ優先と入力隔離の限界、必要な実GUI検証の証拠を維持します。
 - Robustness by Design関連の変更は、既存のDbC・信頼性・セキュリティ・課題管理と役割を分け、異常条件、不変条件、部分成功、原子性、冪等性、復旧・診断を必要に応じて適用します。無条件のリトライ・握りつぶし・多重化を導入せず、検証方式は影響と実施コストに応じて選びます。
 - Replaceability by Design関連の変更は、交換する価値のある依存・境界に限定し、変更可能性、波及範囲、抽象化・変換のコストと根拠を照合します。型/APIを隠すだけのラッパー、全依存のinterface化、未使用の複数実装を追加せず、契約テスト等の実際に必要な検証と未確認範囲を明記します。
 - 利用者が行った編集を共通資料の旧版だと決めつけて戻しません。意図が読み取れない競合は保留し、選択肢を提示します。

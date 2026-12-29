@@ -40,7 +40,10 @@ Orchestration. Neither route authorizes new implementation or record changes.
    evaluated. Treat observation, measurement and user-study evidence separately.
    Apply Non-Intrusive Testing from the shared contracts before launch:
    actual display/input endpoint, `shared` default for unknown/shared,
-   `dedicated` only when designated by the owner. For X11-capable Linux/WSL
+   `dedicated` only when designated by the owner. Read the host-local
+   `config.json` and use `config gui-effective --display-host` for the actual
+   endpoint; do not infer permission from an unknown or shared peer.
+   For X11-capable Linux/WSL
    strongly prefer Xvfb; freely interact within a verified isolated Xvfb even
    on `shared` hosts. For native Windows prefer a test-owned virtual desktop,
    without relying on it for input isolation. Use verified non-intrusive
