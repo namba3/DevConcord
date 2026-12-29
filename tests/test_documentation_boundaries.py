@@ -98,3 +98,36 @@ class DocumentationBoundaryTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 self.assertIn("DEVCONCORD_GUI_TEST_MODE", read(path))
+
+    def test_platform_specific_gui_isolation_policy_reaches_agents(self) -> None:
+        """Guard the first-choice methods, scope of permission, and fallback."""
+        guide = read("docs/common/non-intrusive-testing.md")
+        for phrase in (
+            "Xvfbを第一選択として強く推奨",
+            "個別許可なしで自由に行える",
+            "ホスト自体の `shared` は変更せず",
+            "共有デスクトップへの自動フォールバックは禁止",
+            "Windows標準の仮想デスクトップはXvfbに相当する独立した入力サーバーではない",
+            "WSLから起動するWindowsバイナリにもこの規則を適用",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, guide)
+        for path in (
+            "AGENTS.md",
+            "REVIEW.md",
+            "docs/common/ai-development-quick-reference.md",
+            "docs/application-design/ui-ux-guide.md",
+            ".agents/skills/devconcord/references/shared-contracts.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/agents-md.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/reviews-md.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-test-design/module.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-product-review/module.md",
+        ):
+            with self.subTest(path=path):
+                body = read(path)
+                self.assertIn("Xvfb", body)
+                self.assertTrue("仮想デスクトップ" in body or "virtual desktop" in body)

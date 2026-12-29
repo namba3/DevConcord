@@ -34,6 +34,10 @@ for that work.
    Include Non-Intrusive Testing in the GUI test plan: actual display/input
    destination, `shared` default or owner-designated `dedicated`, safe
    isolation, and any limited permission needed for shared foreground input.
+   Strongly prefer Xvfb for X11-capable Linux/WSL GUI tests, allowing free
+   interaction within the verified isolated Xvfb on shared hosts. Prefer a
+   test-owned Windows virtual desktop for native Windows without treating it
+   as input isolation; use a separate session or VM when necessary.
    Keep OS-specific focus, IME and GPU evidence separate from headless tests.
 6. Specify test data, fixtures, dependencies, isolation, cleanup, determinism,
    environment, tolerances, and CI placement where relevant. Avoid hidden

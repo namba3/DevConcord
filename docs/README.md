@@ -14,7 +14,7 @@
 |---|---|
 | [AI支援開発ガイド](common/ai-assisted-development.md) | DDD・自己説明性・Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Design、Risk-Proportional Skill Application / Verification、契約・検証、Doc Comments・Annotation Comments、プライバシー・環境衛生 |
 | [Holistic Product Design](common/holistic-product-design.md) | 課題単位と製品全体の二重ループ、処理・操作経路、画面/部品の再選択 |
-| [Non-Intrusive Testing](common/non-intrusive-testing.md) | 共有・専用開発環境のGUI操作方針、分離検証、実画面の証拠 |
+| [Non-Intrusive Testing](common/non-intrusive-testing.md) | 共有・専用開発環境のGUI操作方針、Xvfb・Windows仮想デスクトップ、実画面の証拠 |
 | [Dependency Maintenance](common/dependency-maintenance.md) | 定期更新・アドバイザリ監視・緊急セキュリティ修正・検証・配布確認 |
 | [Terminology by Design](common/terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・テストの意味の整合 |
 | [DevConcordの用語・表記規約](terminology.md) | DevConcord自身の正式名称・識別子・意味の区別 |

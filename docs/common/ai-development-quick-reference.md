@@ -40,7 +40,7 @@ AI: 対象の指示・正本・現状から必要なworkflowと検証を選択
 
 検証結果にコンパイラ・linter・静的解析の警告があれば、件数だけでなく影響と変更前の基準を確認します。新規警告は原則同じ変更内で解消し、関連する既存警告は安全性と費用対効果に応じて改善します。安易な抑制やCIの弱体化を避け、詳細は[Warning Hygiene & Progressive Remediation](ai-assisted-development.md#105-warning-hygiene-progressive-remediation)に従います。
 
-GUI検証は[Non-Intrusive Testing](non-intrusive-testing.md)を適用する。表示/入力先が共有・不明（`shared`）なら非干渉・分離実行を選び、利用者が明示した専用環境（`dedicated`）なら範囲内で前面操作できる。任意のホスト設定 `DEVCONCORD_GUI_TEST_MODE` を確認し、共有環境で必要な前面操作のみ事前に確認する。実画面・操作検証の必要性は変更しない。
+GUI検証は[Non-Intrusive Testing](non-intrusive-testing.md)を適用する。表示/入力先が共有・不明（`shared`）なら非干渉・分離実行を選び、利用者が明示した専用環境（`dedicated`）なら範囲内で前面操作できる。Linux/WSLのX11 GUIはXvfbを第一選択として強く推奨し、`shared` でも分離されたXvfb内のGUI操作は個別許可なしで行えます。WindowsネイティブGUIはテスト専用の仮想デスクトップを優先しますが、入力隔離を保証しないため共有側の前面化・切替・実入力は避けます。任意のホスト設定 `DEVCONCORD_GUI_TEST_MODE` を確認し、共有環境で必要な前面操作のみ事前に確認する。実画面・操作検証の必要性は変更しない。
 
 ## 作業開始前
 
