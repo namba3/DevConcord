@@ -43,6 +43,11 @@ Orchestration. Neither route authorizes new implementation or record changes.
    `dedicated` only when designated by the owner. Read the host-local
    `config.json` and use `config gui-effective --display-host` for the actual
    endpoint; do not infer permission from an unknown or shared peer.
+   For Web UI, prefer Headless Chrome / Edge (or Playwright's Chromium)
+   with Playwright or equivalent, freely interacting in verified test-owned
+   browser profiles/contexts in both modes, with no global OS input or user's
+   browser profile. Do not treat a headless capture as WebView2 host or native
+   OS-specific verification; never fall back automatically to the shared desktop.
    For X11-capable Linux/WSL
    strongly prefer Xvfb; freely interact within a verified isolated Xvfb even
    on `shared` hosts. For native Windows prefer a test-owned virtual desktop,

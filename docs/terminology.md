@@ -26,7 +26,7 @@
 | Dependency Maintenance / Dependency Governance | [依存の継続保守](common/dependency-maintenance.md) / `lifecycle dependencies` の設計・更新判断workflow。保守責務は専門workflowの選択可否と別 |
 | Dependency Maintenance Loop / Security Update Fast Path | 通常更新を含む継続監視・判断・検証の契機 / 重大な脆弱性の優先的な調査と対応。更新PR作成と実際の修正・配布/展開を区別する |
 | Issue Loop / Product Review Loop | [二重の開発ループ](common/holistic-product-design.md)：課題単位の実装・検証 / 主要経路を横断する全体レビュー。Product Reviewは後者の確認活動 |
-| Non-Intrusive Testing / `shared` / `dedicated` | [非干渉型テスト](common/non-intrusive-testing.md)。共有・不明環境（既定）では非干渉、明示された専用環境では範囲内の自由な操作。Linux/WSLのXvfbは分離内で自由に操作可能、Windows仮想デスクトップは入力隔離を保証しない。ホストの `config.json` の `gui_testing` は宣言であり、製品設定・OSによる強制隔離ではない。`cross_host_priority` / `force_cross_priority` は確認済みホスト間の設定優先と未指定時適用 |
+| Non-Intrusive Testing / `shared` / `dedicated` | [非干渉型テスト](common/non-intrusive-testing.md)。共有・不明環境（既定）では非干渉、明示された専用環境では範囲内の自由な操作。Web UIのHeadlessブラウザー（Chrome / Edge等）とLinux/WSLのXvfbは両モードで検証専用の分離内を自由に操作可能、Windows仮想デスクトップは入力隔離を保証しない。ホストの `config.json` の `gui_testing` は宣言であり、製品設定・OSによる強制隔離ではない。`cross_host_priority` / `force_cross_priority` は確認済みホスト間の設定優先と未指定時適用 |
 | 課題（Issue）・`ISS-####` | 具体的な作業・影響・完了条件。[課題表（issue register）](work-management/issue-tracking.md)が正本。Markdown上の行・列を指す issue table とは範囲が異なる |
 | 未決事項（Decision）・`DEC-####` | 判断すべき問い。DECの解決はISSの完了を意味しない |
 | Blocker（開発阻害要因） | 現在進行を阻害する条件。Blocker解消と課題・判断の状態は別 |

@@ -36,6 +36,11 @@ for that work.
    isolation, host-local `config.json` and effective cross-host policy, and
    any limited permission needed for shared foreground input. Use the
    read-only `config gui-effective --display-host` for the actual endpoint.
+   For Web UI, strongly prefer Headless Chrome / Edge (or Playwright's
+   Chromium) with Playwright or equivalent. In both modes allow browser-scoped
+   interaction within verified isolated test profiles/contexts, not the user's
+   browser or global OS input. Never automatically fall back to the shared
+   desktop; distinguish WebView2 integration and actual OS-specific behavior.
    Strongly prefer Xvfb for X11-capable Linux/WSL GUI tests, allowing free
    interaction within the verified isolated Xvfb on shared hosts. Prefer a
    test-owned Windows virtual desktop for native Windows without treating it
