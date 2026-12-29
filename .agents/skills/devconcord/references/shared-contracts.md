@@ -31,6 +31,18 @@ global mouse/keyboard input, switch the desktop, or modify the shared
 clipboard. Use a narrowly scoped, explicit user authorization if
 foreground interaction is unavoidable; continue independent safe checks.
 
+For Web UI on Windows, Linux, WSL and other supported hosts, strongly
+prefer Headless Chrome / Edge (or Playwright's Chromium) with Playwright
+or equivalent browser automation as the first choice. Free interaction
+within a verified isolated headless browser is allowed in both `shared`
+and `dedicated` modes without individual foreground permission. Use
+test-owned processes, profiles, contexts, data and browser-scoped input;
+never attach to the user's ordinary browser profile or use global OS input.
+Normally no Windows virtual desktop or Xvfb is needed for Web UI. Do not
+automatically fall back to the shared desktop. A headless browser is not a
+host security sandbox, and its results do not prove WebView2 host integration,
+native UI or OS-specific IME, focus, DPI, accessibility and GPU behavior.
+
 For X11-capable Linux/WSL GUI applications, strongly prefer a test-owned
 Xvfb as the first choice. Even on a `shared` host, free GUI interaction
 (focus, mouse, keyboard, windows, dialogs) inside the verified isolated
@@ -47,7 +59,7 @@ A Windows executable launched through WSL follows the Windows path.
 
 An owner-designated `dedicated` development environment may freely use
 foreground focus, mouse/keyboard and visual interaction within its
-authorized session. Verify the effective host/session designation; an
+authorized session. Verify the effective host/session designation; a
 trusted user-local `~/.devconcord/config.json` owns the `gui_testing` policy.
 Use read-only `config gui-effective --display-host agent|windows|unknown` from
 the configured source checkout (select the actual display/input host; WSLg

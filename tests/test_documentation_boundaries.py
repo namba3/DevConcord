@@ -133,6 +133,52 @@ class DocumentationBoundaryTests(unittest.TestCase):
                 self.assertIn("Xvfb", body)
                 self.assertTrue("仮想デスクトップ" in body or "virtual desktop" in body)
 
+    def test_headless_web_ui_policy_reaches_agent_guidance(self) -> None:
+        """Headless verification is independent of desktop mode, not a security bypass."""
+        guide = read("docs/common/non-intrusive-testing.md")
+        for term in (
+            "Headless Chrome / Edge",
+            "隔離されたHeadlessブラウザー内のGUI操作を個別許可なしで自由に行える",
+            "WindowsのWeb UIでも仮想デスクトップは不要",
+            "利用者の通常プロファイル",
+            "共有デスクトップへの自動フォールバックは禁止",
+            "WebView2ホスト統合",
+            "セキュリティサンドボックスとみなさない",
+        ):
+            with self.subTest(term=term):
+                self.assertIn(term, guide)
+        paths = (
+            "AGENTS.md",
+            "REVIEW.md",
+            "docs/common/ai-assisted-development.md",
+            "docs/common/ai-development-quick-reference.md",
+            "docs/common/holistic-product-design.md",
+            "docs/application-design/ui-ux-guide.md",
+            "docs/application-design/ui-ux-quick-reference.md",
+            "docs/getting-started.md",
+            "docs/agent-skills.md",
+            ".agents/skills/devconcord/references/shared-contracts.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-adopt-guidance/references/workflow.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-sync-guidance/references/workflow.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/module.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/agents-md.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/reviews-md.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-test-design/module.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-product-review/module.md",
+        )
+        for path in paths:
+            with self.subTest(path=path):
+                body = read(path)
+                self.assertIn("Headless Chrome / Edge", body)
+                self.assertIn("Playwright", body)
+
     def test_gui_settings_host_priority_contract_is_distributed(self) -> None:
         guide = read("docs/common/non-intrusive-testing.md")
         for term in (

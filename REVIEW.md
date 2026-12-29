@@ -59,7 +59,7 @@
 - コンパイラ・linter・静的解析の警告を件数やSeverityだけで評価せず、実際の欠陥・影響、新規/既存の証拠、ツール/設定/OS/target差を確認しているか。警告を隠す広域抑制やCI検証の弱体化を避け、正当な局所抑制は理由と範囲が明確か。新規警告の未対応、重大な既存警告、不適切な抑制、警告解消による回帰は具体的な影響が裏付けられる場合に指摘し、無関係な全件解消を求めていないか。
 - 文書、サンプル、ログに不要な個人情報・秘密情報・個人環境パスが含まれていないか。
 - 導入・同期の統合シナリオを実際に確認したか。AIエージェントを実行していない場合は、静的検査やユニットテストだけで統合動作を保証したと扱っていないか。
-- [Non-Intrusive Testing](docs/common/non-intrusive-testing.md)：GUIの実際の表示/入力先を確認し、共有・不明の `shared` では非干渉、利用者が明示した専用 `dedicated` では範囲内の自由な操作としたか。WSL/Windows境界、Xvfb第一選択（非対応時は安全な代替と理由）、`shared` でも独立Xvfb内の自由な操作、Windows仮想デスクトップの入力隔離の限界、前面操作の許可、実GUIの証拠と未確認範囲を区別したか。ホストの `config.json` の `gui_testing` と優先側・`force_cross_priority`・実効値、未設定/不正/共有の保護、環境設定が自己付与の権限やOSレベルの保証と誤認されていないか。
+- [Non-Intrusive Testing](docs/common/non-intrusive-testing.md)：GUIの実際の表示/入力先を確認し、共有・不明の `shared` では非干渉、利用者が明示した専用 `dedicated` では範囲内の自由な操作としたか。WSL/Windows境界、Web UIのHeadless Chrome / Edge＋Playwright等の第一選択とモードに依存しない隔離内の自由な操作、通常プロファイル・OS入力の非共有、WebView2等の証拠境界、Xvfb第一選択（非対応時は安全な代替と理由）、`shared` でも独立Xvfb内の自由な操作、Windows仮想デスクトップの入力隔離の限界、前面操作の許可、実GUIの証拠と未確認範囲を区別したか。ホストの `config.json` の `gui_testing` と優先側・`force_cross_priority`・実効値、未設定/不正/共有の保護、環境設定が自己付与の権限やOSレベルの保証と誤認されていないか。
 
 ## 指摘の基準
 

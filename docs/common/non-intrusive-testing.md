@@ -1,6 +1,6 @@
 # Non-Intrusive Testing（非干渉型テスト）
 
-AIエージェントは、開発・検証の証拠を維持しながら、並行して作業する利用者の操作環境を奪わない。テストの対象は製品であり、作業中の利用者のデスクトップではない。専用の開発環境まで一律に操作制限を課すものではない。
+AIエージェントは、開発・検証の証拠を維持しながら、並行して作業する利用者の操作環境を奪わない。テストの対象は製品であり、作業中の利用者のデスクトップではない。専用の開発環境まで一律に操作制限を課すものではない。ホストの `shared` / `dedicated` は、利用者と共有する表示・入力環境への操作方針である。検証専用の独立したHeadlessブラウザーや仮想ディスプレイ内の操作は、どちらのモードでも既存の検証権限の範囲で自由に行える。
 
 ## 環境の選択
 
@@ -8,7 +8,7 @@ AIエージェントは、開発・検証の証拠を維持しながら、並行
 
 | モード | 適用条件 | GUI操作の方針 |
 |---|---|---|
-| `shared`（共有作業環境・既定） | 利用者が同じ表示・入力環境を使用する、または利用形態が不明 | 前面化、フォーカス移動、実マウス・キーボード、デスクトップ切替、共有クリップボードへの書き込み等で他の作業を妨げない。分離環境または非干渉の検証手段を優先する。検証専用のXvfb等の独立した表示・入力環境内では自由にGUI操作できる |
+| `shared`（共有作業環境・既定） | 利用者が同じ表示・入力環境を使用する、または利用形態が不明 | 前面化、フォーカス移動、実マウス・キーボード、デスクトップ切替、共有クリップボードへの書き込み等で他の作業を妨げない。分離環境または非干渉の検証手段を優先する。検証専用のHeadlessブラウザー（Chrome / Edge等）やXvfb等の独立した表示・入力環境内では自由にGUI操作できる |
 | `dedicated`（専用開発環境） | 利用者または管理者が、対象の表示・入力環境をAI開発用に専用利用できると明示した | 既存の作業権限の範囲で、フォーカス移動、前面化、マウス・キーボード、スクリーンショット等を自由に利用してよい。他端末・セッションへは許可を拡張しない |
 
 所有者の明示指示、信頼できるホスト/セッションの設定、現在のデスクトップの実態を照合する。構成が不明・矛盾する場合や、専用環境が共有状態に戻った場合は `shared` とする。確認済みのホスト間で非優先側にGUI設定がない場合のみ、所有者の明示的な `force_cross_priority` の適用を認める。エージェント自身が都合よく `dedicated` に変更してはならない。ユーザーが一時的に共有環境で前面操作を許可した場合は指定した対象・時間・操作に限り、終了後は既定方針に戻る。無人・リモート・CI・WSLであることや、単にアイドル状態であることを専用環境の証明にしない。
@@ -80,7 +80,7 @@ python3 scripts/manage_skills.py config show
 python3 scripts/manage_skills.py config gui-effective --display-host windows
 ```
 
-`gui-effective` は対象の実際の表示/入力先を明示して呼ぶ。エージェント側の表示先は `agent`（例：独立Xvfb）、Windowsネイティブ・WSLgは `windows`、特定できなければ `unknown`。Windows上の `windows` は同一ホスト。WSLからはWindowsのユーザープロファイルを非GUIのOSコマンドで取得して設定を読み取り、プロファイルを特定できない場合は共有扱いとする。設定がなくても `gui-effective` は共有の判定と理由を出す。CLIが利用できない場合も不明な専用許可を推測しない。WSL以外の未知のホスト間接続は共有扱いとし、確認済みの分離検証を進める。
+`gui-effective` は対象の実際の表示/入力先を明示して呼ぶ。Headlessブラウザーのように利用者の表示・入力環境から分離されていることを確認した場合、その操作を行うために `dedicated` への変更や追加設定は不要である。エージェント側の表示先は `agent`（例：独立Xvfb）、Windowsネイティブ・WSLgは `windows`、特定できなければ `unknown`。Windows上の `windows` は同一ホスト。WSLからはWindowsのユーザープロファイルを非GUIのOSコマンドで取得して設定を読み取り、プロファイルを特定できない場合は共有扱いとする。設定がなくても `gui-effective` は共有の判定と理由を出す。CLIが利用できない場合も不明な専用許可を推測しない。WSL以外の未知のホスト間接続は共有扱いとし、確認済みの分離検証を進める。
 
 上記はOSの入力制御やDevConcordによる強制隔離を実装するコマンドではない。設定の正本を編集するのは所有者・管理者のみであり、エージェントは読み取りと実効値の確認を行う。環境・設定・利用者の明示的な制限を照合し、対象環境が変わった場合は再判定する。設定ファイルの破損・不明なスキーマは自動修復せず、共有扱いで安全な検証を継続する。
 
@@ -90,12 +90,40 @@ python3 scripts/manage_skills.py config gui-effective --display-host windows
 
 | 対象 | 主な候補 | 確認上の限界 |
 |---|---|---|
-| Web UI | 実アプリのヘッドレスブラウザー、独立ブラウザープロファイル、実画像キャプチャ | 実OSのネイティブウィンドウや実IMEを証明しない |
+| Web UI（Windows / Linux / WSL等） | Headlessブラウザー（Chrome / EdgeまたはPlaywrightのChromium等）＋Playwright等を第一選択として強く推奨。実アプリ、独立したテスト用プロファイル、実画像キャプチャ | 実OSのネイティブウィンドウや実IME、対象ブラウザー・WebView2固有の挙動を自動的には証明しない |
 | Linux GUI / WSL | X11対応のアプリはXvfbを第一選択として強く推奨する。Wayland専用なら分離した仮想コンポジター、必要に応じてオフスクリーン描画 | WSLg経由の通常表示は共有Windowsに届く。ソフトウェア描画や仮想入力は実GPU・標準IMEの証明と区別する |
 | WindowsネイティブGUI | テスト専用のWindows仮想デスクトップを優先し、非アクティブ起動、対象コントロールへのUI Automationと組み合わせる。独立した入力が必要なら専用Windows VM・テストPC・分離セッション | 仮想デスクトップは表示上のワークスペースであり、入力隔離を保証しない。非アクティブ起動も後続ダイアログ等を保証しない。UI Automationの対応は実装依存 |
 | 実入力・OSフォーカス・IME・DPI・実GPU・マルチウィンドウ | 対象プラットフォームに合う専用環境、または利用者が明示的に許可した共有環境での限定検証 | ヘッドレスで同等とできない証拠を、代理テストの成功で埋めない |
 
 実アプリを起動した画面を確認する標準は、[Runtime Visual Verification](../application-design/ui-ux-guide.md#sec15-runtime-visual-verification)のとおり維持する。安全な代替手段で必要な観察ができなければ、その部分だけの未検証・理由・必要な環境/操作を示し、共有環境での前面操作が不可避な場合は事前に許可を得る。許可待ちでも独立して安全に行えるテストは進める。
+
+### Web UI：Headlessブラウザーを第一選択とする
+
+Windows・Linux・WSL等では、Web UIの動作・視覚検証にHeadless Chrome / Edge（またはPlaywrightのChromium等）を第一選択として強く推奨する。ブラウザーの画面を利用者のデスクトップに表示せず、操作をブラウザーのAPIに限定し、テスト用プロファイルとコンテキストを分離できるなら、`shared` / `dedicated` にかかわらず**隔離されたHeadlessブラウザー内のGUI操作を個別許可なしで自由に行える**。WindowsのWeb UIでも仮想デスクトップは不要であり、Linux/WSLのWeb UIでも通常はXvfbを必要としない。ホストのモードは変更しない。
+
+- 実際のアプリを起動し、Playwright等で画面遷移、クリック、キーボード入力、フォーム操作、レスポンシブレイアウトや表示状態を確認する。ページ内の入力・フォーカスとOS全体の入力・フォーカスを区別する。実画像キャプチャは実際に視認・評価し、DOMの確認やキャプチャ生成だけで視覚検証済みとしない。
+- テスト専用のブラウザープロセス/一時プロファイル（必要なら明示したテスト用user-data-dir）・ブラウザーコンテキスト・データを使用し、利用者の通常プロファイル、既存ブラウザーや遠隔デバッグセッションに接続しない。外部アプリ起動、OS固有ダイアログ、ダウンロード先、共有クリップボード、実サービスへの副作用を確認し、隔離されない操作は別途扱う。プロファイルやHeadlessモード自体をホスト全体のセキュリティサンドボックスとみなさない。
+- Playwrightの付属Chromiumは汎用的な検証候補、Chrome / Edgeの配布版固有の挙動が必要なら利用可能な対象ブラウザーのチャンネルを選ぶ。Headlessの実装や対象ブラウザーの版・OS・ビューポート・倍率・言語・テーマ等を確認する。対象がFirefox / WebKit等であれば対応する実ブラウザーを用いる。依存の導入・更新は既存の承認と環境変更の方針に従う。
+- Headlessが利用できない、起動が失敗した、または分離を確認できない場合、共有デスクトップへの自動フォールバックは禁止する。検証対象に適した仮想ディスプレイ、分離セッション、専用環境等を選び、共有環境で不可避な前面操作には事前許可を得る。テストで起動したプロセス・コンテキスト・一時データのみを後片付けする。
+- Headlessブラウザーの成功をネイティブGUI、WebView2ホスト統合、実IME、OS固有フォーカス・アクセシビリティ・DPI・GPU、ブラウザーの拡張/シェル等の実証に流用しない。実際の対象環境に対する追加検証が必要な場合は、確認済みの隔離環境や許可された操作で行い、未確認項目を明示する。
+
+PlaywrightでWindows上のMicrosoft Edgeを使用する最小例（Chromeを対象にする場合は `channel: 'chrome'`）。インストール済みの対象ブラウザーで、実アプリのURL・操作・期待結果に置き換える。
+
+```javascript
+import { chromium } from 'playwright';
+
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+try {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:3000');
+  await page.screenshot({ path: 'test-screen.png' });
+} finally {
+  await browser.close();
+}
+```
+
+画像ファイルはテスト用の出力先に保存し、秘密情報を含まないことを確認して実際に視認する。この例自体は製品の操作・合格判定を代替しない。
 
 ### Linux / WSL：Xvfbを第一選択とする
 
@@ -135,6 +163,11 @@ WindowsネイティブGUIでは、既存のテスト専用仮想デスクトッ�
 
 ## 参考資料
 
+- [Chrome for Developers: Chrome Headless mode](https://developer.chrome.com/docs/automation-and-testing/headless)
+- [Playwright: Browsers（Chrome / EdgeとHeadless）](https://playwright.dev/docs/browsers)
+- [Playwright: Browser context isolation](https://playwright.dev/docs/browser-contexts)
+- [Microsoft: PlaywrightとEdge](https://learn.microsoft.com/en-us/microsoft-edge/playwright/)
+- [Microsoft: PlaywrightとWebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/how-to/playwright)
 - [Microsoft: STARTUPINFOとウィンドウ初期表示](https://learn.microsoft.com/en-us/windows/win32/procthread/setting-window-properties-using-startupinfo)
 - [Microsoft: ShowWindow](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-showwindow)
 - [Microsoft: レンダリング/入力デスクトップ](https://learn.microsoft.com/en-us/windows/desktop/winstation/desktops)

@@ -68,7 +68,7 @@ python3 scripts/manage_skills.py config show
 
 既存のsource設定は無断で上書きされません。検証して意図的に変更するときだけ `set-source --replace` を使います。同じ設定ファイルのGUIテスト方針（schema 2 `gui_testing`）は保持し、sourceのみのschema 1も読み取れます。破損・未知のスキーマは自動修復せず内容を確認してください。Windows、WSL2、コンテナ、リモート実行環境は別々のユーザーホーム・ファイル権限を持つ場合があり、各エージェントから同じローカルcloneを読めるとは限りません。
 
-GUIテスト方針の設定は所有者が `config set-gui-testing` で行い、`config gui-effective --display-host <agent|windows|unknown>` で読み取り専用の実効判定を行います。GUI設定だけであればsource登録を先に行う必要はありません。[Non-Intrusive Testing](common/non-intrusive-testing.md#環境ごとの指定)を参照してください。
+GUIテスト方針の設定は所有者が `config set-gui-testing` で行い、`config gui-effective --display-host <agent|windows|unknown>` で読み取り専用の実効判定を行います。GUI設定だけであればsource登録を先に行う必要はありません。Web UIではHeadless Chrome / Edge＋Playwright等を第一選択とし、検証専用の隔離ブラウザー内の操作に `dedicated` 指定は不要です。[Non-Intrusive Testing](common/non-intrusive-testing.md#環境ごとの指定)を参照してください。
 
 User ScopeのSkillsと管理情報は次のように分離されています。非DevConcord SkillやDevConcord管理外の名前は管理対象にせず、変更・削除しません。
 
