@@ -32,6 +32,7 @@ This distributable reference contains the detailed execution contract for the in
 - Holistic Product Designでは既存の主要利用経路と課題駆動の運用を調査し、複数作業単位のProduct Review Loopを既存手順へ選択適用します。新規台帳や品質軸を強制せず、適用だけを実操作の証拠とみなしません。
 - Terminology by Designでは対象の既存用語・モデル・公開契約とDevConcordの推奨語を照合し、意味が等しい別名や文脈の違いを尊重します。既存識別子・状態値・公開URL・契約を強制的に置換せず、必要な変更のみ承認範囲と互換性を確認します。
 - ドキュメント設計ガイドはREADMEや資料体系の改善に有用な場合だけ選択します。導入先の既存構成・公開基盤・命名・リンク・言語を尊重し、DevConcordのディレクトリ配置やREADMEテンプレートを一律導入しません。初回導入では全面再編せず、現状、改善候補、公開URL/アンカー等の影響、合意範囲、検証、未対応事項の順に扱います。
+- 共通ガイドと資料提供元固有の保守・設定・運用情報を区別します。提供元の保守文書・作業報告・CI/lockfileの値を共通資料として導入しません。一般化した例と必要な根拠は保持し、導入先固有の既存文書・設定は保護します。
 - 長いリファレンスを無条件に丸ごとコピーせず、短い導入ガイドと必要な詳細節を優先します。
 - 課題表が既にある場合はそれを維持し、ID、履歴、列、運用を無断で作り直しません。単一表を不必要に分割せず、既存の連合構成ではメイン索引と個別課題の正本を維持します。必要な新規課題はプロジェクト全体の `ISS-####` 共通連番に従い、任意タグは既存の定義・運用を尊重します。
 - 既存の要求、ADR、課題、技術的負債、リスクのID・状態・履歴・リンクを調査し、破棄・置換しません。必要な関係だけIDやリンクで結び、二重の課題表・リスク対応台帳を作らないでください。
@@ -44,6 +45,7 @@ This distributable reference contains the detailed execution contract for the in
 - DDD、Self-documenting Code、Terminology by Design、Holistic Product Design、Performance by Design、Robustness by Design、Replaceability by Design、Security by Design、Observability & Diagnosability by Designを同格の横断的な基本設計原則として扱い、DbC・テスト・計測と接続します。UI/UXは利用者の目的・タスクから機能・操作・状態を方向付ける人間中心の入力とし、性能要求には必要に応じてワークロードや測定条件を、堅牢性要求には重要な異常条件・整合性・回復保証を定めます。根拠のない数値目標、無条件の再試行・多重化、過剰最適化は導入しません。Security by Designは資産・信頼境界・脅威・影響に応じた要求・制御・検証を扱い、資格情報が関係する場合は長期秘密の必要性とID・権限・ライフサイクルを必要な範囲で確認します。全変更に一律の脅威分析を課しません。詳しい共通原則は必要に応じて共通AI支援開発ガイドを参照し、詳細が必要なら `docs/application-design/secrets-by-design.md` を要求します。
 - Replaceability by Designは、主要な技術選択のうち交換価値があり波及影響が大きいものに限り、変更可能性・影響・抽象化コストから必要な境界を選びます。ドメイン概念に沿う契約と技術Adapterを優先し、全依存の抽象化、ライブラリAPIの一対一ラップ、未使用の複数実装を導入しません。UIビューの無変更移行を約束せず、バックエンドはエラー、整合性、永続形式、性能、セキュリティ等の意味的契約も考慮します。
 - UI/UXの理論やチェック項目を機械的に適用せず、対象者・タスク・製品形態に応じて機能要求、受け入れ条件、検証へつなげます。Web/デスクトップ以外のCLI・ライブラリ等にはGUI固有規約を課しません。キャンセルや再試行は処理状態・部分成功・データ整合性・重複副作用まで必要な範囲で設計します。
+- GUIの起動・操作がある場合はNon-Intrusive Testing（`docs/common/non-intrusive-testing.md`）を適用候補に含め、既存のAGENTS.md/ホストの制約を維持します。共有・不明の `shared` が既定、専用 `dedicated` は利用者による明示指定のみとし、ホストの `config.json` の `gui_testing` と `gui-effective` の読取判定に接続し、値を共有リポジトリに固定せず、所有者の `force_cross_priority` は既知の非優先側未設定のみに適用し、Linux/WSLのXvfb第一選択、共有ホストでも分離内の自由な操作、Windows仮想デスクトップ優先と入力隔離の限界を反映し、必要な実GUI検証を省きません。
 - 既存GUIと画面・操作の設計資産があり、その変更影響や陳腐化の確認に価値がある場合は、利用可能性を確認して `quality ux` workflowを候補にできます。workflowの選択やモックアップ更新は一律に求めず、既存資産・ユーザータスク・変更差分に必要な範囲へ絞ります。
 - Boundary Value / Property-Based / 状態機械 / Fault Injection / Recovery / Concurrency / Resource等の検証を影響と費用に応じて選び、すべてを必須化せず、実施していない検証を保証と扱いません。UX・性能・堅牢性等のトレードオフは重大な場合にADRへ記録します。
 - プライバシー・環境衛生の規約を選ぶ場合、実環境の個人情報・秘密・設定値を資料やサンプルへ複製せず、パスは相対表記、環境変数、標準API、プレースホルダーを優先します。OS契約やテストで必要な絶対パスは理由を確認します。

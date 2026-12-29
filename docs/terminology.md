@@ -13,6 +13,7 @@
 | Performance by Design / Robustness by Design / Replaceability by Design / Security by Design | [基本設計原則](common/ai-assisted-development.md)。品質の対象はそれぞれ異なる |
 | Observability & Diagnosability by Design | [可観測性・診断可能性](../.agents/skills/devconcord/references/modules/quality/devconcord-observability-design/module.md)。堅牢性の回復保証と関連するが、診断できることと障害から回復できることは別 |
 | Docs as Product / Docs by Design / Docs as Code | [ドキュメント設計](common/documentation-design.md)：品質思想、設計時の組込み、継続的な検証・版管理を分ける |
+| Durable Information & Minimal Records | [情報の永続化と分離](common/documentation-design.md#24-情報の永続化と分離)：知識と作業報告、正式レポート、共通ガイドとプロジェクト固有情報の区別 |
 | Configuration by Design / Secrets by Design | [設定設計](application-design/configuration-by-design.md) / [秘密管理設計](application-design/secrets-by-design.md)。利用者が調整できる設定値と資格情報・セキュリティ不変条件を区別 |
 | Risk-Proportional Skill Application / Verification | [リスク比例型Skill適用と検証](common/ai-assisted-development.md#175-リスク比例型skill適用と検証)。固定的な手順数や品質点数とは別 |
 
@@ -25,6 +26,7 @@
 | Dependency Maintenance / Dependency Governance | [依存の継続保守](common/dependency-maintenance.md) / `lifecycle dependencies` の設計・更新判断workflow。保守責務は専門workflowの選択可否と別 |
 | Dependency Maintenance Loop / Security Update Fast Path | 通常更新を含む継続監視・判断・検証の契機 / 重大な脆弱性の優先的な調査と対応。更新PR作成と実際の修正・配布/展開を区別する |
 | Issue Loop / Product Review Loop | [二重の開発ループ](common/holistic-product-design.md)：課題単位の実装・検証 / 主要経路を横断する全体レビュー。Product Reviewは後者の確認活動 |
+| Non-Intrusive Testing / `shared` / `dedicated` | [非干渉型テスト](common/non-intrusive-testing.md)。共有・不明環境（既定）では非干渉、明示された専用環境では範囲内の自由な操作。Linux/WSLのXvfbは分離内で自由に操作可能、Windows仮想デスクトップは入力隔離を保証しない。ホストの `config.json` の `gui_testing` は宣言であり、製品設定・OSによる強制隔離ではない。`cross_host_priority` / `force_cross_priority` は確認済みホスト間の設定優先と未指定時適用 |
 | 課題（Issue）・`ISS-####` | 具体的な作業・影響・完了条件。[課題表（issue register）](work-management/issue-tracking.md)が正本。Markdown上の行・列を指す issue table とは範囲が異なる |
 | 未決事項（Decision）・`DEC-####` | 判断すべき問い。DECの解決はISSの完了を意味しない |
 | Blocker（開発阻害要因） | 現在進行を阻害する条件。Blocker解消と課題・判断の状態は別 |
