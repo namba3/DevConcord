@@ -20,6 +20,57 @@ Connect requirements and contracts to observable outcomes and verification. Keep
 
 Select local checks from the changed surfaces and their actual risks, using existing test runners and CI contracts. Do not ask the user to choose routine verification commands when the repository provides enough evidence to choose them. Keep broad CI regression coverage intact, and report checks that were not run or could not run.
 
+### Non-Intrusive Testing
+
+Before any GUI launch or interaction, determine the actual display/input
+destination, not just the command host (including Windows apps launched
+from WSL and WSLg). Treat shared, unknown, or conflicting environments as
+`shared` (default). Prefer isolated rendering/input or verified
+non-activating methods; do not steal the user's foreground focus, use
+global mouse/keyboard input, switch the desktop, or modify the shared
+clipboard. Use a narrowly scoped, explicit user authorization if
+foreground interaction is unavoidable; continue independent safe checks.
+
+For X11-capable Linux/WSL GUI applications, strongly prefer a test-owned
+Xvfb as the first choice. Even on a `shared` host, free GUI interaction
+(focus, mouse, keyboard, windows, dialogs) inside the verified isolated
+Xvfb is allowed without individual foreground permission. Verify the actual
+X11 backend, display, input and capture destinations; prevent fallback to
+WSLg or the physical display and another running instance. Use a separate
+headless compositor for Wayland-only applications where appropriate. For
+native Windows, prefer a test-owned Windows virtual desktop when available,
+with verified non-activating launch and window-targeted interaction. A
+Windows virtual desktop is not an isolated input server; never switch the
+user's desktop or inject shared global input without authorization. Use an
+isolated session, VM, or dedicated PC for independent foreground input.
+A Windows executable launched through WSL follows the Windows path.
+
+An owner-designated `dedicated` development environment may freely use
+foreground focus, mouse/keyboard and visual interaction within its
+authorized session. Verify the effective host/session designation; an
+trusted user-local `~/.devconcord/config.json` owns the `gui_testing` policy.
+Use read-only `config gui-effective --display-host agent|windows|unknown` from
+the configured source checkout (select the actual display/input host; WSLg
+and Windows executables use `windows`). `agent_host` is the default
+`cross_host_priority`; `display_host` is optional. `force_cross_priority`
+is false by default. An owner-declared true may cover an identified peer
+without a GUI declaration, never a missing selected host, explicitly shared
+host, invalid configuration or unknown display. Missing or invalid values
+default to shared. The legacy `DEVCONCORD_GUI_TEST_MODE` is not authority.
+Never self-grant or infer dedication from a repo file, script, idleness,
+CI, WSL, or remoteness; more restrictive instructions prevail. The setting
+is a policy declaration, not an OS-level isolation mechanism. Re-evaluate
+when the endpoint changes; do not extend it across sessions. Serialize
+foreground interactions if agents share one test desktop. Clean up only
+test-owned processes; stop interfering actions rather than blindly
+restoring focus or injecting more input.
+
+Preserve actual-app visual and representative task verification. Headless
+or virtual evidence does not prove OS-specific focus, IME, real GPU or
+input behavior. Distinguish unverified cases; do not weaken product
+behavior or completion criteria to avoid a window. Consult
+`docs/common/non-intrusive-testing.md` for the canonical guide.
+
 ## Proactive Product Evolution
 
 - Look beyond defects in the work already being examined. An improvement
@@ -48,6 +99,8 @@ Select local checks from the changed surfaces and their actual risks, using exis
 ## Canonical updates and reporting
 
 After authorized work, update only canonical records whose owned information changed and whose update is authorized. The issue register owns work/status/acceptance/evidence; DEC owns an open judgment and authority; ADR owns durable design rationale; the risk record owns future uncertainty; HANDOFF is an optional resume checkpoint. Validate IDs, links, and state against current implementation and evidence. Do not copy the same state into another record. If one required canonical update cannot be made safely, report it as incomplete and preserve the conflicting edits; do not claim the records are synchronized.
+
+Apply Durable Information & Minimal Records: use the conversation, PR and CI for ordinary progress/completion reports, review narration and logs. Do not append them to documentation or create standalone Markdown work diaries. Only persist durable knowledge in its canonical owner, required records/current handoff, or formal report deliverables explicitly requested or defined by the project workflow; follow their retention and authority. Separate reusable guidance from project-specific operation, settings and maintainer instructions. Use configuration, lockfiles and CI as the source for mutable settings; retain only durable rationale or necessary instructions elsewhere.
 
 Normal completion reports should lead with the outcome, relevant verification and remaining work. Keep command logs and detailed diagnosis available in their source rather than repeating them. Put failures, blockers, approval needs, material uncertainty, unverified conditions, and the next safe action first when present. Link or point to evidence when useful; expose detailed diagnostics only when they help explain an exception or the user requests them. Omit empty sections and internal module narration unless the user asks for it. Brevity must not hide failed or unrun checks, residual risk, or authority limits.
 

@@ -38,6 +38,18 @@ Orchestration. Neither route authorizes new implementation or record changes.
    and explicitly mark missing runtime evidence; do not claim verified UX.
    Compare before and after under comparable conditions when changes are
    evaluated. Treat observation, measurement and user-study evidence separately.
+   Apply Non-Intrusive Testing from the shared contracts before launch:
+   actual display/input endpoint, `shared` default for unknown/shared,
+   `dedicated` only when designated by the owner. Read the host-local
+   `config.json` and use `config gui-effective --display-host` for the actual
+   endpoint; do not infer permission from an unknown or shared peer.
+   For X11-capable Linux/WSL
+   strongly prefer Xvfb; freely interact within a verified isolated Xvfb even
+   on `shared` hosts. For native Windows prefer a test-owned virtual desktop,
+   without relying on it for input isolation. Use verified non-intrusive
+   methods or isolated sessions, and obtain limited permission for unavoidable
+   shared foreground interaction. Do not skip actual-app evidence.
+
 4. Identify prioritized, concrete friction, conflicting contracts, missing
    integration, or improvement opportunities. Give affected journey/conditions,
    evidence, user impact, alternatives (including no change), recommended
@@ -79,6 +91,7 @@ requesting module context; query individual paths:
 
 - `docs/common/holistic-product-design.md`
 - `docs/application-design/ui-ux-guide.md` (GUI/UX detail when relevant)
+- `docs/common/non-intrusive-testing.md` (when GUI launch/interaction is relevant)
 - `docs/work-management/issue-tracking.md` (when updating records is authorized)
 
 If the workflow is unavailable, use the configured source checkout's

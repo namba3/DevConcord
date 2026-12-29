@@ -32,6 +32,8 @@ DevConcordの唯一の公開Skill名は `devconcord` です。従来の `devconc
 
 Bootstrap / Adoption / 資料Synchronizationは、導入先リポジトリを作業コンテキストとして実行します。DevConcordは読み取り専用の参照元です。Agent Skills管理CLIは別操作で、User Scopeではユーザー環境、Project Scopeでは `--target` に指定したリポジトリを変更します。
 
+GUI検証を行う環境では [Non-Intrusive Testing](common/non-intrusive-testing.md) に従います。共有PCや利用形態不明なら非干渉（`shared`）が既定です。AI専用開発PC・専用セッションの場合だけ、利用者が `~/.devconcord/config.json` の `gui_testing.mode` に `dedicated` を明示して前面操作を許可できます。`config gui-effective --display-host <agent|windows|unknown>` で表示先に対応する実効値を確認します。Linux/WSLのX11 GUIはXvfbを第一選択として強く推奨します。共有PCでも独立したXvfb内では自由にGUI操作できます。WindowsネイティブGUIはテスト専用の仮想デスクトップを優先しますが、独立入力の保証はありません。WSLからWindows上に描画する場合は両側の実態を確認します。優先側はエージェント動作環境が既定。所有者の `force_cross_priority: true` だけで、確認済みの非優先側にGUI設定がなくても運用でき、共有指定や不明・不正な表示先は緩和しません。
+
 ## 1. DevConcordをcloneしてローカル参照を登録する
 
 以下の例では、DevConcord、設計書、新規対象、既存対象を `~/projects/` に配置します。既にclone済みなら再cloneしません。User Scopeの参照設定は実際のcloneを検証し、ユーザーの `~/.devconcord/config.json` に絶対パスを保存します。
@@ -63,7 +65,7 @@ python3 scripts/manage_skills.py config set-source \
 python3 scripts/manage_skills.py config show
 ```
 
-登録は `~/.devconcord/config.json` だけを作成・変更します。既存の設定は上書きしません。別の有効な設定がある場合は先に確認し、意図して変更するときだけ `set-source` に `--replace` を加えます。Windows、WSL2、コンテナ、リモート環境はそれぞれ別のホームとファイルアクセス権を持つ場合があります。実際にエージェントが使う環境で登録してください。
+登録は `~/.devconcord/config.json` だけを作成・変更します。既存のsource登録は無断で上書きせず、同ファイルのGUI設定は保持します。別の有効な設定がある場合は先に確認し、意図して変更するときだけ `set-source` に `--replace` を加えます。Windows、WSL2、コンテナ、リモート環境はそれぞれ別のホームとファイルアクセス権を持つ場合があります。実際にエージェントが使う環境で登録してください。
 
 ## 2. Agent Skillsをユーザー単位でインストールする
 
@@ -258,15 +260,4 @@ python3 ~/projects/devconcord/scripts/manage_skills.py reference \
 
 ## DevConcord自身の検証
 
-次の検証はDevConcordリポジトリ内で実行します。`validate_docs.py` は導入先用の汎用検証器ではありません。
-
-```sh
-cd ~/projects/devconcord
-python3 scripts/manage_skills.py validate
-python3 scripts/validate_docs.py
-python3 -B -m unittest discover -s tests -v
-npm ci --ignore-scripts --no-audit --no-fund
-npm run lint:markdown
-```
-
-これらの静的検証・ユニットテストは、Codex、Claude Code、Copilot等がSkillsを発見・選択・実行する品質の証拠ではありません。実際のエージェントと版で確認した結果は分けて記録してください。対象環境・探索パス・権限・公式仕様の詳細は[Agent Skills運用ガイド](agent-skills.md)を参照してください。
+DevConcordリポジトリを開発・保守する場合は[保守ガイド](../maintenance/README.md)を参照してください。導入先の検証にDevConcord内部の検証器をそのまま適用する必要はありません。
