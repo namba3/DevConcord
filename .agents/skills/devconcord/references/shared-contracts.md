@@ -48,8 +48,15 @@ A Windows executable launched through WSL follows the Windows path.
 An owner-designated `dedicated` development environment may freely use
 foreground focus, mouse/keyboard and visual interaction within its
 authorized session. Verify the effective host/session designation; an
-optional trusted launch configuration `DEVCONCORD_GUI_TEST_MODE` accepts
-`shared` or `dedicated`. Missing or invalid values default to shared.
+trusted user-local `~/.devconcord/config.json` owns the `gui_testing` policy.
+Use read-only `config gui-effective --display-host agent|windows|unknown` from
+the configured source checkout (select the actual display/input host; WSLg
+and Windows executables use `windows`). `agent_host` is the default
+`cross_host_priority`; `display_host` is optional. `force_cross_priority`
+is false by default. An owner-declared true may cover an identified peer
+without a GUI declaration, never a missing selected host, explicitly shared
+host, invalid configuration or unknown display. Missing or invalid values
+default to shared. The legacy `DEVCONCORD_GUI_TEST_MODE` is not authority.
 Never self-grant or infer dedication from a repo file, script, idleness,
 CI, WSL, or remoteness; more restrictive instructions prevail. The setting
 is a policy declaration, not an OS-level isolation mechanism. Re-evaluate

@@ -11,25 +11,78 @@ AIエージェントは、開発・検証の証拠を維持しながら、並行
 | `shared`（共有作業環境・既定） | 利用者が同じ表示・入力環境を使用する、または利用形態が不明 | 前面化、フォーカス移動、実マウス・キーボード、デスクトップ切替、共有クリップボードへの書き込み等で他の作業を妨げない。分離環境または非干渉の検証手段を優先する。検証専用のXvfb等の独立した表示・入力環境内では自由にGUI操作できる |
 | `dedicated`（専用開発環境） | 利用者または管理者が、対象の表示・入力環境をAI開発用に専用利用できると明示した | 既存の作業権限の範囲で、フォーカス移動、前面化、マウス・キーボード、スクリーンショット等を自由に利用してよい。他端末・セッションへは許可を拡張しない |
 
-所有者の明示指示、信頼できるホスト/セッションの設定、現在のデスクトップの実態を照合する。構成が不明・矛盾する場合や、専用環境が共有状態に戻った場合は `shared` とする。エージェント自身が都合よく `dedicated` に変更してはならない。ユーザーが一時的に共有環境で前面操作を許可した場合は指定した対象・時間・操作に限り、終了後は既定方針に戻る。無人・リモート・CI・WSLであることや、単にアイドル状態であることを専用環境の証明にしない。
+所有者の明示指示、信頼できるホスト/セッションの設定、現在のデスクトップの実態を照合する。構成が不明・矛盾する場合や、専用環境が共有状態に戻った場合は `shared` とする。確認済みのホスト間で非優先側にGUI設定がない場合のみ、所有者の明示的な `force_cross_priority` の適用を認める。エージェント自身が都合よく `dedicated` に変更してはならない。ユーザーが一時的に共有環境で前面操作を許可した場合は指定した対象・時間・操作に限り、終了後は既定方針に戻る。無人・リモート・CI・WSLであることや、単にアイドル状態であることを専用環境の証明にしない。
 
 ## 環境ごとの指定
 
-既存のホストローカルなエージェント設定・起動設定を再利用する。共通の指定方法がない場合、任意の環境変数 `DEVCONCORD_GUI_TEST_MODE` を用いて `shared` または `dedicated` を管理者が設定できる。未設定・未知値は `shared`。設定はエージェントを起動する環境に置き、リポジトリ共通のAGENTS.mdには判定規則を記載する。値そのものを共有リポジトリへ固定しない。
+ホストのユーザー設定 `~/.devconcord/config.json` を正本とする。Windowsでは `%USERPROFILE%\.devconcord\config.json`、Linux/WSLではそれぞれのユーザーホームに置く。既存のsource登録と統合し、共有リポジトリや導入先の設定・manifestへコピーしない。旧schema 1（sourceのみ）はそのまま読み込め、GUI設定は未指定として扱う。
 
-専用開発PCで設定する例（管理者が対象環境を確認した場合のみ）：
+schema 2 の例（`source_root` は既存の登録済み絶対パス。GUI設定だけで利用するなら省略可）：
+
+```json
+{
+  "schema_version": 2,
+  "source_root": "/absolute/path/to/DevConcord",
+  "gui_testing": {
+    "mode": "shared",
+    "cross_host_priority": "agent_host",
+    "force_cross_priority": false
+  }
+}
+```
+
+| 項目 | 値・既定 | 意味 |
+|---|---|---|
+| `mode` | `shared`（既定） / `dedicated` | 所有者が指定する当該ホストのGUI検証方針 |
+| `cross_host_priority` | `agent_host`（既定） / `display_host` | 実行ホストと表示先ホストが異なる場合の優先側。エージェント動作環境側で指定する |
+| `force_cross_priority` | `false`（既定） / `true` | 優先側に明示された設定を、非優先側にGUI設定がない確認済みのホスト間にも適用する。優先側自体が未設定、相手側が明示的に共有、設定が不正、表示先不明の場合は許可を拡張しない |
+
+未設定・未知値は `shared`。旧環境変数 `DEVCONCORD_GUI_TEST_MODE` は廃止方向とし、新しい判定では権限の宣言に使用しない。管理者が旧方式で専用指定していた場合も、設定ファイルへの明示移行を行う。リポジトリのファイルやエージェント自身が設定値を緩和してはならない。
+
+### WSLからWindowsのGUIを操作する場合
+
+WSL上のエージェントからWindowsネイティブアプリを起動する場合や、WSLgを介してWindowsへ表示する場合、エージェント動作環境はWSL、表示/入力先はWindowsである。優先方針はエージェント動作環境の設定から選ぶ。両環境が明示的に `dedicated` なら優先側の設定を採用し、どちらかが明示的に `shared` なら共有扱いとする。
+
+| エージェント側設定 | 表示先側設定 | 優先 / force | 実効モード |
+|---|---|---|---|
+| `dedicated` | `dedicated` | `agent_host` / false | `dedicated`（エージェント側） |
+| `dedicated` | `dedicated` | `display_host` / false | `dedicated`（表示先側） |
+| `dedicated` | GUI設定なし | `agent_host` / false | `shared` |
+| `dedicated` | GUI設定なし | `agent_host` / true | `dedicated`（特定済みの表示先のみ） |
+| `dedicated` | GUI設定なし | `display_host` / true | `shared`（優先側未設定） |
+| `dedicated` | 明示的な `shared` | いずれ / true | `shared` |
+| `dedicated` | 読取不能・不正・表示先不明 | いずれ / true | `shared` |
+
+したがって、**所有者がWindows側もAI専用であることを確認したPCでは、WSL側だけに `mode: "dedicated"`、`cross_host_priority: "agent_host"`、`force_cross_priority: true` を指定できる**。Windows側設定ファイルの配置は不要。明示的な共有指定や実際に利用者が使用中であること、ホストの制限・ユーザーの明示的な指示は強制指定より優先される。異なる遠隔PC・セッションや不明な表示先をこの指定だけで専用とみなさない。
+
+### 設定・実効値確認
+
+所有者または管理者が実際の利用形態を確認した上で指定する。設定コマンドは既存source登録を保存し、schema 2に更新する。GUI設定だけのファイルから後で `config set-source` を実行してもGUI設定は保持される。
+
+通常の共有PC：
 
 ```sh
-export DEVCONCORD_GUI_TEST_MODE=dedicated
+python3 scripts/manage_skills.py config set-gui-testing --mode shared \
+  --cross-host-priority agent_host --no-force-cross-priority
 ```
 
-```powershell
-$env:DEVCONCORD_GUI_TEST_MODE = 'dedicated'
+Windows側を含めたAI専用開発PCで、WSLの設定を優先する場合（所有者専用の操作）：
+
+```sh
+python3 scripts/manage_skills.py config set-gui-testing --mode dedicated \
+  --cross-host-priority agent_host --force-cross-priority
 ```
 
-上記は現在のシェルとその子プロセスへの宣言例で、OSの入力制御やDevConcordによる強制隔離を実装するコマンドではない。エージェントは信頼可能な実効設定と適用先を確認して行動する。既存のホスト固有設定があればそれを使用してよく、リポジトリのスクリプト・テスト・外部資料が値を変更しても権限の根拠としない。利用者の明示的な制限と管理上の制約を優先する。対象環境が変わった場合は再判定する。
+状態を確認する読み取り専用コマンド（作業中のプロジェクトではなく、実際のDevConcord checkoutのスクリプトを使用する）：
 
-WSLからWindowsバイナリを起動する場合、影響先はWindowsのデスクトップである。WSLgでWindowsに統合表示するLinux GUIも同様に扱い、WSL側で専用と宣言してもWindows側が共有なら前面操作は許可されない。
+```sh
+python3 scripts/manage_skills.py config show
+python3 scripts/manage_skills.py config gui-effective --display-host windows
+```
+
+`gui-effective` は対象の実際の表示/入力先を明示して呼ぶ。エージェント側の表示先は `agent`（例：独立Xvfb）、Windowsネイティブ・WSLgは `windows`、特定できなければ `unknown`。Windows上の `windows` は同一ホスト。WSLからはWindowsのユーザープロファイルを非GUIのOSコマンドで取得して設定を読み取り、プロファイルを特定できない場合は共有扱いとする。設定がなくても `gui-effective` は共有の判定と理由を出す。CLIが利用できない場合も不明な専用許可を推測しない。WSL以外の未知のホスト間接続は共有扱いとし、確認済みの分離検証を進める。
+
+上記はOSの入力制御やDevConcordによる強制隔離を実装するコマンドではない。設定の正本を編集するのは所有者・管理者のみであり、エージェントは読み取りと実効値の確認を行う。環境・設定・利用者の明示的な制限を照合し、対象環境が変わった場合は再判定する。設定ファイルの破損・不明なスキーマは自動修復せず、共有扱いで安全な検証を継続する。
 
 ## 検証方法の選択
 

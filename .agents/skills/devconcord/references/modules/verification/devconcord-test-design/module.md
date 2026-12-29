@@ -33,7 +33,9 @@ for that work.
    proposed test is not evidence of execution.
    Include Non-Intrusive Testing in the GUI test plan: actual display/input
    destination, `shared` default or owner-designated `dedicated`, safe
-   isolation, and any limited permission needed for shared foreground input.
+   isolation, host-local `config.json` and effective cross-host policy, and
+   any limited permission needed for shared foreground input. Use the
+   read-only `config gui-effective --display-host` for the actual endpoint.
    Strongly prefer Xvfb for X11-capable Linux/WSL GUI tests, allowing free
    interaction within the verified isolated Xvfb on shared hosts. Prefer a
    test-owned Windows virtual desktop for native Windows without treating it

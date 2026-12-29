@@ -616,6 +616,100 @@ Version: {version}
         self.assertEqual(manifest_path.read_bytes(), manifest_before)
         self.assertEqual(self.run_config("show")[0], 0)
 
+    def test_gui_config_upgrades_v1_without_losing_source_or_manifest(self) -> None:
+        repository = self.source.parents[1]
+        self.assertEqual(self.run_config("set-source", source_root=repository, replace=False)[0], 0)
+        self.assertEqual(self.run_user_operation("install", agents=["codex"],
+                                                 skills=["sample-skill"], apply=True)[0], 0)
+        manifest = self.user_home / ".devconcord" / "skills-manifest.json"
+        manifest_before = manifest.read_bytes()
+        result, output, error = self.run_config(
+            "set-gui-testing", mode="dedicated", cross_host_priority="agent_host",
+            force_cross_priority=True,
+        )
+        self.assertEqual((result, error), (0, ""))
+        self.assertIn("Policy declaration only", output)
+        path = self.user_home / ".devconcord" / "config.json"
+        config = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(config["schema_version"], 2)
+        self.assertEqual(config["source_root"], str(repository.resolve()))
+        self.assertEqual(config["gui_testing"], {
+            "mode": "dedicated", "cross_host_priority": "agent_host",
+            "force_cross_priority": True,
+        })
+        self.assertEqual(self.run_config("set-source", source_root=repository, replace=True)[0], 0)
+        self.assertEqual(json.loads(path.read_text(encoding="utf-8")), config)
+        self.assertEqual(manifest.read_bytes(), manifest_before)
+        self.assertEqual(self.run_user_operation("sync", agents=["codex"])[0], 0)
+        result, output, error = self.run_config("show")
+        self.assertEqual((result, error), (0, ""))
+        self.assertIn('"force_cross_priority": true', output)
+        self.assertFalse((self.user_home / ".devconcord" / "skills.lock").exists())
+
+    def test_gui_only_config_and_source_registration_are_independent(self) -> None:
+        result, _, error = self.run_config(
+            "set-gui-testing", mode="shared", cross_host_priority=None,
+            force_cross_priority=None,
+        )
+        self.assertEqual((result, error), (0, ""))
+        path = self.user_home / ".devconcord" / "config.json"
+        before = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(before["gui_testing"], {
+            "mode": "shared", "cross_host_priority": "agent_host",
+            "force_cross_priority": False,
+        })
+        self.assertNotIn("source_root", before)
+        self.assertIn("Source root: not configured", self.run_config("show")[1])
+        repository = self.source.parents[1]
+        self.assertEqual(self.run_config("set-source", source_root=repository, replace=False)[0], 0)
+        after = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(after["gui_testing"], before["gui_testing"])
+        self.assertEqual(after["source_root"], str(repository.resolve()))
+        result, output, error = self.run_config("gui-effective", display_host="agent")
+        self.assertEqual((result, error), (0, ""))
+        self.assertEqual(json.loads(output)["mode"], "shared")
+
+    def test_gui_config_cli_no_silent_repair_or_lock_bypass(self) -> None:
+        state = self.user_home / ".devconcord"
+        state.mkdir()
+        config = state / "config.json"
+        config.write_text('{"schema_version": 99}', encoding="utf-8")
+        result, _, error = self.run_config(
+            "set-gui-testing", mode="dedicated", cross_host_priority=None,
+            force_cross_priority=True,
+        )
+        self.assertEqual(result, 2)
+        self.assertIn("invalid user DevConcord config", error)
+        self.assertEqual(config.read_text(encoding="utf-8"), '{"schema_version": 99}')
+        result, output, error = self.run_config("gui-effective", display_host="agent")
+        self.assertEqual((result, error), (0, ""))
+        self.assertEqual(json.loads(output)["reason"], "invalid_configuration")
+        config.unlink()
+        lock = state / "skills.lock"
+        lock.write_text("pid=1\n", encoding="ascii")
+        result, _, _ = self.run_config(
+            "set-gui-testing", mode="dedicated", cross_host_priority=None,
+            force_cross_priority=True,
+        )
+        self.assertEqual(result, 2)
+        self.assertFalse(config.exists())
+        self.assertTrue(lock.exists())
+
+    def test_gui_cli_flags_and_no_implicit_endpoint(self) -> None:
+        parser = manage_skills.build_parser()
+        args = parser.parse_args(["config", "set-gui-testing", "--mode", "dedicated",
+                                  "--cross-host-priority", "display_host",
+                                  "--force-cross-priority"])
+        self.assertTrue(args.force_cross_priority)
+        self.assertEqual(args.cross_host_priority, "display_host")
+        args = parser.parse_args(["config", "set-gui-testing", "--mode", "shared",
+                                  "--no-force-cross-priority"])
+        self.assertFalse(args.force_cross_priority)
+        args = parser.parse_args(["config", "gui-effective", "--display-host", "windows"])
+        self.assertEqual(args.display_host, "windows")
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            parser.parse_args(["config", "gui-effective"])
+
     def test_user_source_move_preserves_local_git_identity(self) -> None:
         repository = self.source.parents[1]
         self.assertEqual(

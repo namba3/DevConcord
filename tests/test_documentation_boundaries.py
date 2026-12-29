@@ -63,7 +63,7 @@ class DocumentationBoundaryTests(unittest.TestCase):
             "`dedicated`（専用開発環境）",
             "未設定・未知値は `shared`",
             "エージェント自身が都合よく `dedicated` に変更してはならない",
-            "Windows側が共有なら前面操作は許可されない",
+            "どちらかが明示的に `shared` なら共有扱い",
             "実アプリを起動した画面を確認する標準",
             "OSの入力制御やDevConcordによる強制隔離を実装するコマンドではない",
         ):
@@ -97,7 +97,8 @@ class DocumentationBoundaryTests(unittest.TestCase):
             "devconcord-generate-agent-guidance/references/agents-md.md",
         ):
             with self.subTest(path=path):
-                self.assertIn("DEVCONCORD_GUI_TEST_MODE", read(path))
+                self.assertIn("config.json", read(path))
+                self.assertIn("force_cross_priority", read(path))
 
     def test_platform_specific_gui_isolation_policy_reaches_agents(self) -> None:
         """Guard the first-choice methods, scope of permission, and fallback."""
@@ -131,3 +132,27 @@ class DocumentationBoundaryTests(unittest.TestCase):
                 body = read(path)
                 self.assertIn("Xvfb", body)
                 self.assertTrue("仮想デスクトップ" in body or "virtual desktop" in body)
+
+    def test_gui_settings_host_priority_contract_is_distributed(self) -> None:
+        guide = read("docs/common/non-intrusive-testing.md")
+        for term in (
+            "config set-gui-testing",
+            "config gui-effective --display-host windows",
+            "cross_host_priority",
+            "force_cross_priority",
+            "優先側未設定",
+            "表示先不明",
+            "明示的な `shared`",
+        ):
+            with self.subTest(term=term):
+                self.assertIn(term, guide)
+        for path in (
+            "AGENTS.md",
+            "REVIEW.md",
+            ".agents/skills/devconcord/references/shared-contracts.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/agents-md.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("gui_testing", read(path))
+                self.assertIn("force_cross_priority", read(path))
