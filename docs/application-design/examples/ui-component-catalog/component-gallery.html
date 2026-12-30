@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI Component Catalog — 操作例</title>
+<style>
+:root{color-scheme:light dark;--surface:#fff;--bg:#f1f5f9;--text:#152137;--muted:#48566c;--border:#9aa9bb;--action:#1756b0;--on-action:#fff;--danger:#b91c1c;--gap:12px;--radius:8px}
+@media(prefers-color-scheme:dark){:root{--surface:#1e293b;--bg:#0f172a;--text:#f1f5f9;--muted:#cbd5e1;--border:#91a1b7;--action:#8bb8ff;--on-action:#10233e;--danger:#fca5a5}}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;color:var(--text);background:var(--bg);margin:0;padding:clamp(16px,3vw,40px)}
+main{max-width:960px;margin:auto}h1{font-size:clamp(22px,4vw,32px);margin:0 0 8px}p{color:var(--muted);line-height:1.6}section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-block:18px}
+h2{font-size:18px;margin-top:0}.row{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:center}.stack{display:grid;gap:var(--gap)}
+button,input{font:inherit;min-height:36px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:6px 12px}
+.primary{background:var(--action);color:var(--on-action);border-color:var(--action)}button:disabled{opacity:.65;cursor:not-allowed}button:not(:disabled):hover{box-shadow:0 0 0 2px var(--border)}
+:focus-visible{outline:3px solid var(--action);outline-offset:3px}.error{color:var(--danger)}input[aria-invalid=true]{border:2px solid var(--danger)}
+.switch{appearance:none;position:relative;width:48px;min-width:48px;height:26px;min-height:26px;padding:0;border:1px solid var(--border);border-radius:999px;background:var(--surface);cursor:pointer}
+.switch::before{content:"";position:absolute;left:3px;top:3px;height:18px;width:18px;border-radius:50%;background:var(--muted)}
+.switch:checked{background:var(--action);border-color:var(--action)}.switch:checked::before{left:25px;background:var(--on-action)}
+.switch:disabled{opacity:.65;cursor:not-allowed}@media(forced-colors:active){.switch:checked{outline:2px solid Highlight}.switch::before{background:CanvasText}}
+.setting{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap);align-items:center}.help{font-size:.875rem;margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>UI Component Catalog</h1>
+<p>設計用の操作モック。OSの配色設定に追従します。保存・通信は行わず、操作、フォーカス、入力状態を確認するための例です。</p>
+<section>
+<h2>Button / action.button</h2>
+<p>主操作と補助操作。各ボタンはモックであり、実際の設定変更は行いません。</p>
+<div class="row"><button type="button" class="primary">適用</button><button type="button">取消</button><button type="button" disabled>無効</button><button type="button" class="primary" disabled aria-busy="true">処理中</button></div>
+</section>
+<section>
+<h2>Switch / setting.switch</h2>
+<div class="stack">
+<label class="setting"><span>プレビューを表示<span class="help">（模擬の即時切替）</span></span><input class="switch" type="checkbox" role="switch" checked></label>
+<label class="setting"><span>利用できない設定<span class="help">（無効状態の例）</span></span><input class="switch" type="checkbox" role="switch" disabled></label>
+</div>
+</section>
+<section>
+<h2>TextInput / field.text</h2>
+<div class="stack">
+<label for="name">表示名</label><input id="name" type="text" value="Sample device">
+<label for="invalid">必須の名称（エラー例）</label><input id="invalid" type="text" required aria-invalid="true" aria-describedby="field-error"><span id="field-error" class="error">名称を入力してください（静的なエラー表示例）。</span>
+</div>
+</section>
+</main>
+</body>
+</html>

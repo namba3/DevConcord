@@ -24,7 +24,7 @@
 - [人が読む数値](docs/application-design/ui-ux-guide.md#sec13-human-readable-numbers)はロケールに合う桁区切りと単位で示し、容量の正確なバイト数を確認・コピーできるようにします。表示用の丸めを計算・保存に持ち込みません。
 - [Visual Design as Code](docs/common/visual-design-as-code.md)に沿い、画面設計はSVG、操作モックはHTML/CSS＋必要最小限のJS、シーケンス・状態・構成図はMermaidまたはSVGを優先します。設計資産の正本・更新契機を明確にし、描画・模擬操作と実装検証を区別します。
 - [Presentation Flexibility by Design](docs/application-design/presentation-flexibility-by-design.md)に沿って対象言語・ロケール、テーマ、文字・密度・表示環境の変更可能性と情報の意味・機能の独立性を設計します。
-- GUI設計・実装では[UI/UX設計ガイド](docs/application-design/ui-ux-guide.md#sec09-component-reuse)に従い既存部品の調査・再利用・合成、共通トークンと契約を優先し、重複や過剰抽象化を避けます。文字・操作領域・間隔・余白・階層、機能識別性、入力値に適した部品、モーダル/非中断型UIの選択をタスクと環境から設計し、実際の描画・操作を必要な範囲で確認します。固定サイズや独立カタログを一律に強制しません。
+- GUI設計・実装では[UI/UX設計ガイド](docs/application-design/ui-ux-guide.md#sec09-component-reuse)に従い既存部品の調査・再利用・合成、共通トークンと契約を優先し、重複や過剰抽象化を避けます。文字・操作領域・間隔・余白・階層、機能識別性、入力値に適した部品、モーダル/非中断型UIの選択をタスクと環境から設計し、実際の描画・操作を必要な範囲で確認します。[UI Component Catalog](docs/application-design/ui-component-catalog.md)を複数画面・共有部品のあるGUIで積極活用し、設計・実装と同期して画面横断の統一感を確認します。小規模製品の独立カタログや固定サイズは強制しません。
 - GUIの[洗練](docs/application-design/ui-ux-guide.md#sec04-ui-refinement)では、機能を一律に減らさず、主操作・判断に必要な状態・重大な警告を優先し、詳細は発見可能な経路へ整理します。重要画面では描画と代表操作を比較し、初回の発見性と反復操作の効率を両方確認します。
 - GUIでは[視覚的完成度](docs/application-design/ui-ux-guide.md#sec06-visual-craft)も明示的な設計目標とし、構図、整列、余白のリズム、文字、配色・面、部品形状、状態表現を整え、製品の視覚方針に合わせます。重要な変更では描画結果を確認し、美観を理由に操作性・アクセシビリティ・性能・安全性を損なわず、未描画は未検証とします。
 - 利用者接点では初回の発見・学習から熟練、頻出操作の効率、体感応答、認知負荷、誤操作予防・回復・作業継続、文言・通知・個人調整をタスクに応じて設計します。[継続的な利用体験](docs/application-design/ui-ux-guide.md#sec04-workflow-ux)を参照し、GUIでは操作対象・フォーカス等の空間的安定と安全な状態復元も考慮します。短縮経路や永続化を一律に追加せず、機密性・整合性・実際の検証証拠を維持します。

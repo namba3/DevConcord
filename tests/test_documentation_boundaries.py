@@ -83,6 +83,31 @@ class DocumentationBoundaryTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn("Visual Design as Code", read(path))
 
+    def test_ui_component_catalog_reaches_gui_design_and_product_review(self) -> None:
+        guide = read("docs/application-design/ui-component-catalog.md")
+        for term in ("UI Component Catalog", "画面横断", "再利用", "同期", "実コンポーネント", "Product Review Loop"):
+            self.assertIn(term, guide)
+        for path in (
+            "AGENTS.md", "REVIEW.md", "docs/README.md", "docs/terminology.md",
+            "docs/application-design/ui-ux-guide.md",
+            "docs/application-design/ui-ux-quick-reference.md",
+            "docs/common/holistic-product-design.md", "docs/common/visual-design-as-code.md",
+            "docs/common/ai-development-quick-reference.md",
+            ".agents/skills/devconcord/references/shared-contracts.md",
+            ".agents/skills/devconcord/references/modules/design/"
+            "devconcord-ux-functional-design/module.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-product-review/module.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/agents-md.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/reviews-md.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("UI Component Catalog", read(path))
+        for name in ("README.md", "component-states.svg", "component-gallery.html"):
+            self.assertTrue((ROOT / "docs/application-design/examples/ui-component-catalog" / name).is_file())
+
     def test_non_intrusive_testing_policy_reaches_guidance_and_review(self) -> None:
         """Guard the shared/dedicated contract and its distribution paths."""
         guide = read("docs/common/non-intrusive-testing.md")

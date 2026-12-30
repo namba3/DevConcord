@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="438" viewBox="0 0 936 438" role="img" aria-labelledby="title desc">
+<title id="title">Component catalog: state comparison</title>
+<desc id="desc">Light and dark panels display identical button and switch semantics and an error input with text.</desc>
+<rect width="936" height="438" rx="18" fill="#e2e8f0"/>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="32" font-size="21" font-weight="700" fill="#0f172a">Component catalog / state comparison</text>
+<text x="24" y="54" font-size="13" fill="#334155">Illustrative design, not runtime evidence</text>
+<g transform="translate(24 74)">
+<rect width="438" height="336" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="24" y="34" fill="#0f172a" font-size="18" font-weight="600">Light</text>
+<rect x="24" y="48" width="390" height="268" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="42" y="78" fill="#475569" font-size="13">Button / Variant and state</text>
+<rect x="42" y="94" width="116" height="36" rx="8" fill="#1756b0"/>
+<text x="100" y="117" text-anchor="middle" fill="#ffffff" font-size="14">Primary</text>
+<rect x="170" y="94" width="116" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="228" y="117" text-anchor="middle" fill="#0f172a" font-size="14">Secondary</text>
+<rect x="42" y="145" width="116" height="36" rx="8" fill="#e2e8f0" stroke="#cbd5e1"/>
+<text x="100" y="168" text-anchor="middle" fill="#475569" font-size="13">Disabled</text>
+<rect x="170" y="145" width="116" height="36" rx="8" fill="#1756b0"/>
+<path d="M186 163a7 7 0 1 1 7 7" stroke="#ffffff" stroke-width="2" fill="none"/>
+<text x="239" y="168" text-anchor="middle" fill="#ffffff" font-size="13">Loading</text>
+<text x="42" y="207" fill="#475569" font-size="13">Switch / OFF and ON</text>
+<rect x="42" y="221" width="44" height="24" rx="12" fill="#e2e8f0" stroke="#cbd5e1"/>
+<circle cx="54" cy="233" r="9" fill="#475569"/>
+<text x="94" y="237" fill="#0f172a" font-size="13">OFF</text>
+<rect x="170" y="221" width="44" height="24" rx="12" fill="#1756b0"/>
+<circle cx="202" cy="233" r="9" fill="#ffffff"/>
+<text x="222" y="237" fill="#0f172a" font-size="13">ON</text>
+<rect x="42" y="260" width="250" height="34" rx="7" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="54" y="281" fill="#b91c1c" font-size="13">Error: Enter a value</text>
+</g>
+<g transform="translate(474 74)">
+<rect width="438" height="336" rx="16" fill="#0f172a" stroke="#475569"/>
+<text x="24" y="34" fill="#f1f5f9" font-size="18" font-weight="600">Dark</text>
+<rect x="24" y="48" width="390" height="268" rx="10" fill="#1e293b" stroke="#475569"/>
+<text x="42" y="78" fill="#cbd5e1" font-size="13">Button / Variant and state</text>
+<rect x="42" y="94" width="116" height="36" rx="8" fill="#8bb8ff"/>
+<text x="100" y="117" text-anchor="middle" fill="#10233e" font-size="14">Primary</text>
+<rect x="170" y="94" width="116" height="36" rx="8" fill="#1e293b" stroke="#475569"/>
+<text x="228" y="117" text-anchor="middle" fill="#f1f5f9" font-size="14">Secondary</text>
+<rect x="42" y="145" width="116" height="36" rx="8" fill="#334155" stroke="#475569"/>
+<text x="100" y="168" text-anchor="middle" fill="#cbd5e1" font-size="13">Disabled</text>
+<rect x="170" y="145" width="116" height="36" rx="8" fill="#8bb8ff"/>
+<path d="M186 163a7 7 0 1 1 7 7" stroke="#10233e" stroke-width="2" fill="none"/>
+<text x="239" y="168" text-anchor="middle" fill="#10233e" font-size="13">Loading</text>
+<text x="42" y="207" fill="#cbd5e1" font-size="13">Switch / OFF and ON</text>
+<rect x="42" y="221" width="44" height="24" rx="12" fill="#334155" stroke="#475569"/>
+<circle cx="54" cy="233" r="9" fill="#cbd5e1"/>
+<text x="94" y="237" fill="#f1f5f9" font-size="13">OFF</text>
+<rect x="170" y="221" width="44" height="24" rx="12" fill="#8bb8ff"/>
+<circle cx="202" cy="233" r="9" fill="#10233e"/>
+<text x="222" y="237" fill="#f1f5f9" font-size="13">ON</text>
+<rect x="42" y="260" width="250" height="34" rx="7" fill="#1e293b" stroke="#fca5a5" stroke-width="2"/>
+<text x="54" y="281" fill="#fca5a5" font-size="13">Error: Enter a value</text>
+</g>
+</g>
+</svg>

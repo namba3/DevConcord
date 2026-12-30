@@ -27,7 +27,7 @@ Orchestration. Neither route authorizes new implementation or record changes.
    comparison and multi-window lifecycle. Review actual component choice:
    dropdowns/searchable selectors, radio buttons, switches, labels and SVG
    icons according to semantics, option count, frequency, risk and platform.
-   Do not prescribe these for non-GUI products.
+   Use the UI Component Catalog or existing component examples to compare semantic, visual and interaction consistency across representative screens; check synchronization and intentional exceptions without treating catalog-only evidence as a verified product journey. Do not prescribe these for non-GUI products.
 3. Where safe and authorized, launch and operate the actual changed product
    with representative non-destructive data, recording the target revision,
    environment, journey, expected/observed outcomes, and unverified portions.
@@ -96,6 +96,7 @@ requesting module context; query individual paths:
 
 - `docs/common/holistic-product-design.md`
 - `docs/common/visual-design-as-code.md` (design artifacts when relevant)
+- `docs/application-design/ui-component-catalog.md` (shared GUI components and cross-screen consistency)
 - `docs/application-design/ui-ux-guide.md` (GUI/UX detail when relevant)
 - `docs/common/non-intrusive-testing.md` (when GUI launch/interaction is relevant)
 - `docs/work-management/issue-tracking.md` (when updating records is authorized)
