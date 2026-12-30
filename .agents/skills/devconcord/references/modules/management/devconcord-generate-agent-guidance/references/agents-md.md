@@ -45,6 +45,7 @@ This distributable reference contains the detailed procedure for its selected ou
 - Dependency Maintenanceを日常ルールに反映します。対象のmanifest/lockfile、CI・監査・警告の確認契機、通常更新の周期と重大警告のSecurity Update Fast Path、修正と再監査・回帰/配布確認、既存課題と例外期限を簡潔に示す。対象の実態を確認し、未導入のBot/CIを利用可能と断定せず、設定変更・自動マージを許可しない。
 - Holistic Product Designを短い日常ルールに反映します。主要利用経路を課題表とは別視点で確認し、複数作業単位では開始時・通常5〜10単位ごと・終了前にProduct Review Loopを行います。GUIでは画面/タブ/モーダル/別ウィンドウや部品の再選択を含め、実操作の証拠と未検証を区別し、発見は既存記録へ（委任時）。
 
+- UI Component Catalogを共有部品・複数画面のあるGUIで積極的に活用し、部品の発見、再利用、画面横断の一貫性、正本と実装の同期を規約へ反映します。小規模製品には既存の文書・例を認めます。
 - Visual Design as Codeを適用し、画面設計はSVG、操作モックはHTML/CSS＋必要最小限のJS、関係・遷移図はMermaidまたはSVGを優先する規約を必要な対象に反映します。目的別の正本と描画・操作の確認を区別します。
 - Presentation Flexibility by Designを利用者接点に適用し、対応言語・テーマ・文字・密度・表示環境を機能・データから分離、意味と操作契約を維持します。小規模対象へ全対応は強制しません。
 - Terminology by Designを短い日常ルールとして反映します。要求・設計・コード識別子・公開契約・UI/翻訳・文書・テストの重要な概念の意味を照合し、既存用語正本を再利用します。異名同義・同名異義、文脈・互換別名の対応を区別し、安定識別子・既存契約を機械的に改名しません。導入済みの用語ガイドがあれば参照し、専用台帳を一律生成しません。

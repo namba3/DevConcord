@@ -128,6 +128,10 @@ Treat the canonical issue register as the work source, not the product completio
 
 For material concepts, trace meaning from requirements and domain models to code identifiers, types, states, API/CLI/configuration, UI and localized labels, documentation, tests and operational evidence. Reuse the existing vocabulary source, distinguish homonyms, synonyms and context boundaries, and map intentional aliases rather than requiring identical spellings. Keep compatibility of public and persisted identifiers; verify affected contracts and accepted aliases. Prefer a shared definition for the same controlled vocabulary where useful; do not create a mandatory terminology ledger or separate score. Apply the canonical reference in `docs/common/terminology-design.md` when needed using the installed-revision reference flow.
 
+### UI Component Catalog
+
+For GUI products with multiple screens or shared components, actively maintain a proportionate product-specific UI Component Catalog or existing gallery from design onwards. Discover and reuse existing parts before adding new ones; compare semantics, variants, states, tokens, terminology, and interactions across screens. Link to canonical contracts and implementation/examples; synchronize material changes, distinguish static SVG, interactive mockups and live component evidence, and verify real journeys separately. Small products can use existing docs or examples; no mandatory separate catalog, new quality axis or toolkit wrapper. See `docs/application-design/ui-component-catalog.md`.
+
 ### Visual Design as Code
 
 Prefer SVG for static screen design, HTML/CSS with minimal JavaScript for interactive mockups, and Mermaid or SVG for sequence, state, flow and architecture diagrams. Choose by purpose and maintainability, not a mandatory artifact set; retain suitable existing design tools and avoid independent duplicate sources. Keep editable assets and relative references aligned with requirements, safe local fixtures and actual rendering; distinguish source review, rendering, mock interaction and real implementation evidence. See `docs/common/visual-design-as-code.md`.

@@ -29,6 +29,7 @@
 |---|---|
 | [Presentation Flexibility by Design](application-design/presentation-flexibility-by-design.md) | 言語・ロケール、交換可能なテーマ、フォント・密度、レイアウト・アクセシビリティと意味の独立 |
 | [UI/UX設計ガイド](application-design/ui-ux-guide.md) | Web・デスクトップを中心としたUI/UX設計、AI可読なモックアップ、検証 |
+| [UI Component Catalog](application-design/ui-component-catalog.md) | 製品固有のUI部品・状態・契約・使用例、画面横断の一貫性と再利用 |
 | [UI/UX設計クイックチェック](application-design/ui-ux-quick-reference.md) | 設計レビューや実装前後に使う短い確認項目 |
 | [Configuration by Design](application-design/configuration-by-design.md) | 変更可能な値、既定値と上書き、保存・移行、検索付き設定UI |
 | [Secrets by Design](application-design/secrets-by-design.md) | 長期秘密の削減、ID連携、資格情報のライフサイクルと検証 |

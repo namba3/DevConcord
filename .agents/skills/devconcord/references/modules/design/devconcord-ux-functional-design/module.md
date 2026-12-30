@@ -29,7 +29,7 @@ create new components when contracts do not fit. Share equivalent semantics and
 behavior, not just appearance. Avoid premature abstraction, one-to-one wrappers
 and flag-heavy components. Define important component contracts and state
 ownership; keep domain guarantees outside widgets. Make components discoverable
-through code, examples or a proportionate gallery.
+through code, examples or a proportionate gallery. Actively maintain a UI Component Catalog for multi-screen or shared-component GUI products, starting with design. Compare use across screens, semantics, variants, states, tokens and behavior; synchronize canonical contracts and implementation references. Distinguish SVG, interactive mockups and real component previews. See `docs/application-design/ui-component-catalog.md`.
 
 Apply Presentation Flexibility by Design: separate localized resources, semantic theme tokens and adaptive presentation from operation meaning, data and authority. Define supported choices, fallback, effective settings and representative verification, retaining task state when presentation changes.
 
@@ -215,6 +215,7 @@ The output must explain why a user need implies a function or behavior, how succ
 When one of these canonical references is needed, use `devconcord manage reference` if available. Identify this workflow as the requester and pass only the needed repository-relative path.
 
 - `docs/common/visual-design-as-code.md`
+- `docs/application-design/ui-component-catalog.md`
 - `docs/application-design/ui-ux-guide.md`
 - `docs/application-design/configuration-by-design.md`
 - `docs/application-design/ui-ux-quick-reference.md`
