@@ -29,7 +29,7 @@ AIコーディングにおける中心課題は、単にコードを高速に生
 | 検証 | 要求・設計・安全性を満たしているか | CI、契約・性質・状態遷移・回帰テスト、レビュー |
 | 維持・進化 | 変更を重ねても設計が壊れないか | Evolutionary Architecture、Fitness Functions、課題表 |
 
-開発では、次の9つを横断的な基本設計原則として扱う。これらは設計品質のすべてを説明するものではなく、正確性、アクセシビリティ、プライバシー等の要求を置き換えない。
+開発では、次の10の原則を横断的な基本設計原則として扱う。これらは設計品質のすべてを説明するものではなく、正確性、アクセシビリティ、プライバシー等の要求を置き換えない。
 
 | 基本設計原則 | 重視する設計品質 |
 |---|---|
@@ -37,6 +37,7 @@ AIコーディングにおける中心課題は、単にコードを高速に生
 | [Holistic Product Design](holistic-product-design.md) | 利用者の目的を起点に機能間の処理・操作・設計のつながりを全体最適化 |
 | Self-documenting Code | 設計の理解可能性 |
 | [Terminology by Design](terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・検証を横断した意味の一貫性 |
+| [Presentation Flexibility by Design](../application-design/presentation-flexibility-by-design.md) | 情報の意味・操作契約を維持し、言語、テーマ、文字・密度、表示環境を変更可能にする |
 | Performance by Design | 処理構造の効率性 |
 | Robustness by Design | 異常条件への耐性、状態・データ整合性、回復可能性 |
 | Replaceability by Design | 主要な技術依存の適切な局所化と、必要な境界での変更容易性 |
@@ -95,7 +96,7 @@ Self-documenting Code（自己説明的なコード）は、命名やコメン�
 
 **S = 特に重視 / A = 積極採用 / B = 選択的採用**。優先度は「常に全部入れる」という意味ではない。
 
-手法は役割を区別して組み合わせる。UI/UXガイドは人間中心の要求・機能設計、SDDは要求から検証への追跡、DbCは契約、DDDはドメイン表現、Self-documenting Codeは理解可能性、Terminology by Designは概念と契約の一貫性、Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Designは横断的な設計品質、TDD・テストは振る舞いの検証を担う。ツールや成果物の導入自体を目的にせず、リスクと規模に応じて必要な部分を使う。優先度は「常に全部入れる」という意味ではない。
+手法は役割を区別して組み合わせる。UI/UXガイドは人間中心の要求・機能設計、SDDは要求から検証への追跡、DbCは契約、DDDはドメイン表現、Self-documenting Codeは理解可能性、Terminology by Designは概念と契約の一貫性、Presentation Flexibility by Designは提示方法の柔軟性、Performance / Robustness / Replaceability / Security by Design、Observability & Diagnosability by Designは横断的な設計品質、TDD・テストは振る舞いの検証を担う。ツールや成果物の導入自体を目的にせず、リスクと規模に応じて必要な部分を使う。優先度は「常に全部入れる」という意味ではない。
 
 ### 2.1 Self-documenting Codeへの貢献
 

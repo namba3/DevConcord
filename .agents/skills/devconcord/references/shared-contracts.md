@@ -118,7 +118,7 @@ Normal completion reports should lead with the outcome, relevant verification an
 
 ## Shared design and development principles
 
-Apply DDD, SDD, TDD, DbC, Self-documenting Code, Terminology by Design, Holistic Product Design, UX-Driven Functional Design, Performance / Robustness / Replaceability / Security by Design, Observability & Diagnosability by Design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. Apply Dependency Maintenance proportionately: inspect relevant existing security alerts and monitoring freshness, distinguish routine updates from Security Update Fast Path, and verify actual resolved versions and regressions without inventing approval or a new ledger. The canonical issue register remains the work-tracking source of truth; do not create duplicate risk or quality ledgers.
+Apply DDD, SDD, TDD, DbC, Self-documenting Code, Terminology by Design, Holistic Product Design, UX-Driven Functional Design, Presentation Flexibility by Design, Performance / Robustness / Replaceability / Security by Design, Observability & Diagnosability by Design, and Docs by Design where relevant. Docs as Product: prioritize reader task success, accurate versioned guidance, and discoverability; update affected documents with the change and verify material reader journeys proportionate to risk. Use doc comments for API intent and annotation comments for non-obvious constraints. Apply Dependency Maintenance proportionately: inspect relevant existing security alerts and monitoring freshness, distinguish routine updates from Security Update Fast Path, and verify actual resolved versions and regressions without inventing approval or a new ledger. The canonical issue register remains the work-tracking source of truth; do not create duplicate risk or quality ledgers.
 
 ### Holistic Product Design
 
@@ -127,6 +127,10 @@ Treat the canonical issue register as the work source, not the product completio
 ### Terminology by Design
 
 For material concepts, trace meaning from requirements and domain models to code identifiers, types, states, API/CLI/configuration, UI and localized labels, documentation, tests and operational evidence. Reuse the existing vocabulary source, distinguish homonyms, synonyms and context boundaries, and map intentional aliases rather than requiring identical spellings. Keep compatibility of public and persisted identifiers; verify affected contracts and accepted aliases. Prefer a shared definition for the same controlled vocabulary where useful; do not create a mandatory terminology ledger or separate score. Apply the canonical reference in `docs/common/terminology-design.md` when needed using the installed-revision reference flow.
+
+### Presentation Flexibility by Design
+
+Separate human presentation from domain meaning, operation authority, persisted values, stable identifiers and machine output. Define appropriate support for locale/language resources, replaceable semantic theme tokens, typography, density, layout, scaling and accessibility. Respect user/system preferences, effective values, change timing and fallback; preserve safety signals and task state. Verify representative combinations and affected real UI rather than assuming all themes or languages are necessary. See `docs/application-design/presentation-flexibility-by-design.md` and the UI/UX guide.
 
 ### Configuration by Design
 
