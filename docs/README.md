@@ -18,6 +18,7 @@
 | [Dependency Maintenance](common/dependency-maintenance.md) | 定期更新・アドバイザリ監視・緊急セキュリティ修正・検証・配布確認 |
 | [Terminology by Design](common/terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・テストの意味の整合 |
 | [DevConcordの用語・表記規約](terminology.md) | DevConcord自身の正式名称・識別子・意味の区別 |
+| [Visual Design as Code](common/visual-design-as-code.md) | SVG画面設計、HTML/CSS操作モック、Mermaid/SVG図解の選択・品質・同期 |
 | [ドキュメント設計ガイド](common/documentation-design.md) | Docs as Product、読者タスクと受け入れ条件、情報設計、正本・版・更新責務、Docs as Code |
 | [Agent Skills運用ガイド](agent-skills.md) | 統合DevConcord Skillの導入、同期、参照、移行、復旧 |
 | [`devconcord` Unified Skill](../.agents/skills/devconcord/SKILL.md) | コマンド/意図ルーティングから専門モジュールを選ぶ単一の公開入口 |

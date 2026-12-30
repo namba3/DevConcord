@@ -95,6 +95,7 @@ Retrieve the required canonical guide using the registered source and
 requesting module context; query individual paths:
 
 - `docs/common/holistic-product-design.md`
+- `docs/common/visual-design-as-code.md` (design artifacts when relevant)
 - `docs/application-design/ui-ux-guide.md` (GUI/UX detail when relevant)
 - `docs/common/non-intrusive-testing.md` (when GUI launch/interaction is relevant)
 - `docs/work-management/issue-tracking.md` (when updating records is authorized)
