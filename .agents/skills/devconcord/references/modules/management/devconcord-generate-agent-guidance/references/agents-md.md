@@ -21,7 +21,7 @@ This distributable reference contains the detailed procedure for its selected ou
 
 - `AGENTS.md` は日常の変更作業に常時適用する、短く実行可能なルールを記載します。
 - **必須記載事項:** `agents` / `both`モードで生成・更新するすべての`AGENTS.md`には、DevConcordの基本原則の簡潔な説明と、利用可能性を確認した単一公開Skill `devconcord` の必要に応じた利用推奨を含めます。対象リスクが低い場合やSkillの利用可否が未確認の場合も、この2点への言及自体は省略しません。言及を必須とすることは、全原則の詳細分析やSkillの実行を必須にする意味ではありません。
-- 原則の説明には、DDD、SDD、TDD、DbC、Self-documenting Code、Terminology by Design、Holistic Product Design、UX-Driven Functional Design、Presentation Flexibility by Design、Performance / Robustness / Replaceability、Security by Design、Observability & Diagnosability by Design、Docs by Designを短く含めます。詳細な説明は導入済みの共通ガイド等へ委ね、対象に関係しない分析を強制しません。
+- 原則の説明には、DDD、SDD、TDD、DbC、Self-documenting Code、Terminology by Design、Holistic Product Design、UX-Driven Functional Design、Visual Design as Code、Presentation Flexibility by Design、Performance / Robustness / Replaceability、Security by Design、Observability & Diagnosability by Design、Docs by Designを短く含めます。詳細な説明は導入済みの共通ガイド等へ委ね、対象に関係しない分析を強制しません。
 - AGENTS.mdの案内は単一公開Skill `devconcord` を示し、作業目的に対応する論理コマンド（例: `devconcord quality security`、`devconcord verify test-design`、`devconcord review repository`）を必要な場合だけ例示します。コマンドはエージェントが解釈する論理的指示であり、シェルコマンドや全ホスト共通のslash commandとして説明しません。内部module IDを独立Skillや導入対象として案内しません。
 - `devconcord` の可用性は対象のProject Scopeと確認可能なUser Scopeの配置先・登録状態に基づいて説明し、Skillファイルの存在からホストによる発見や選択を断定しません。原則適用、ワークフローの推奨、実際の選択・実行を区別し、他の提供元の有用なSkillsも排除しません。
 - サブエージェントの利用方針は対象プロジェクトまたはチームの判断として扱います。新規生成・更新の前に既存`AGENTS.md`と今回の明示指示、および作業に適用されるプロジェクト規約にある関連記述を意味から確認し、利用禁止、条件付き利用、対象範囲、並列数、実行環境、承認条件、判断理由を維持してください。キーワードが見つからないことだけで方針なしと判断しません。既存方針がある場合は今回のデフォルトを追加せず、無条件化・範囲拡大・理由の削除・重複追加をしません。意味が曖昧なら既存文を保護し、解釈できない点を報告してください。
@@ -45,6 +45,7 @@ This distributable reference contains the detailed procedure for its selected ou
 - Dependency Maintenanceを日常ルールに反映します。対象のmanifest/lockfile、CI・監査・警告の確認契機、通常更新の周期と重大警告のSecurity Update Fast Path、修正と再監査・回帰/配布確認、既存課題と例外期限を簡潔に示す。対象の実態を確認し、未導入のBot/CIを利用可能と断定せず、設定変更・自動マージを許可しない。
 - Holistic Product Designを短い日常ルールに反映します。主要利用経路を課題表とは別視点で確認し、複数作業単位では開始時・通常5〜10単位ごと・終了前にProduct Review Loopを行います。GUIでは画面/タブ/モーダル/別ウィンドウや部品の再選択を含め、実操作の証拠と未検証を区別し、発見は既存記録へ（委任時）。
 
+- Visual Design as Codeを適用し、画面設計はSVG、操作モックはHTML/CSS＋必要最小限のJS、関係・遷移図はMermaidまたはSVGを優先する規約を必要な対象に反映します。目的別の正本と描画・操作の確認を区別します。
 - Presentation Flexibility by Designを利用者接点に適用し、対応言語・テーマ・文字・密度・表示環境を機能・データから分離、意味と操作契約を維持します。小規模対象へ全対応は強制しません。
 - Terminology by Designを短い日常ルールとして反映します。要求・設計・コード識別子・公開契約・UI/翻訳・文書・テストの重要な概念の意味を照合し、既存用語正本を再利用します。異名同義・同名異義、文脈・互換別名の対応を区別し、安定識別子・既存契約を機械的に改名しません。導入済みの用語ガイドがあれば参照し、専用台帳を一律生成しません。
 - 意味・責務・契約・振る舞いを名前、型、API、構造、テストで表現し、必要な理由・制約は資料で補う自己説明性の原則を反映します。ドメイン複雑性に応じて適用し、特定のDDD構成や言語機能を強制しません。

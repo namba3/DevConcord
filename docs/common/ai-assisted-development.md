@@ -37,6 +37,7 @@ AIコーディングにおける中心課題は、単にコードを高速に生
 | [Holistic Product Design](holistic-product-design.md) | 利用者の目的を起点に機能間の処理・操作・設計のつながりを全体最適化 |
 | Self-documenting Code | 設計の理解可能性 |
 | [Terminology by Design](terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・検証を横断した意味の一貫性 |
+| [Visual Design as Code](visual-design-as-code.md) | 画面設計はSVG、操作モックはHTML/CSS、図解はMermaidまたはSVGを推奨し、設計資産の同期と検証を行う |
 | [Presentation Flexibility by Design](../application-design/presentation-flexibility-by-design.md) | 情報の意味・操作契約を維持し、言語、テーマ、文字・密度、表示環境を変更可能にする |
 | Performance by Design | 処理構造の効率性 |
 | Robustness by Design | 異常条件への耐性、状態・データ整合性、回復可能性 |

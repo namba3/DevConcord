@@ -148,7 +148,7 @@ an existing issue or recommend the appropriate planning/execution Skill.
 
 For UI-affecting design, use the existing UX Skill and UI design guidance to
 trace user tasks, requirements, accepted decisions, states, accessibility,
-mockups, and implementation meaning. Preserve the existing Current/Stale/
+mockups, and implementation meaning. Apply Visual Design as Code: prefer SVG for static screen design, HTML/CSS with minimal JavaScript for interactive mockups, and Mermaid or SVG for sequence/state/architecture diagrams; avoid duplicate sources and distinguish rendered diagrams and mock interactions from real implementation evidence. Preserve the existing Current/Stale/
 Draft/Deprecated distinctions and do not treat code or a recent timestamp as
 the specification. Do not require mockups for non-GUI work or where they add
 no value.
