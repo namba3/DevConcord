@@ -31,6 +31,8 @@ and flag-heavy components. Define important component contracts and state
 ownership; keep domain guarantees outside widgets. Make components discoverable
 through code, examples or a proportionate gallery.
 
+Apply Presentation Flexibility by Design: separate localized resources, semantic theme tokens and adaptive presentation from operation meaning, data and authority. Define supported choices, fallback, effective settings and representative verification, retaining task state when presentation changes.
+
 Design typography, target size, padding, spacing, alignment, density, hierarchy
 and semantic distinctions for the actual tasks, input modes, locale, scaling
 and themes. Use consistent SVG semantics and styles, text for ambiguous or

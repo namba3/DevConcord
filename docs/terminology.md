@@ -14,6 +14,7 @@
 | Observability & Diagnosability by Design | [可観測性・診断可能性](../.agents/skills/devconcord/references/modules/quality/devconcord-observability-design/module.md)。堅牢性の回復保証と関連するが、診断できることと障害から回復できることは別 |
 | Docs as Product / Docs by Design / Docs as Code | [ドキュメント設計](common/documentation-design.md)：品質思想、設計時の組込み、継続的な検証・版管理を分ける |
 | Durable Information & Minimal Records | [情報の永続化と分離](common/documentation-design.md#24-情報の永続化と分離)：知識と作業報告、正式レポート、共通ガイドとプロジェクト固有情報の区別 |
+| Presentation Flexibility by Design | [情報提示の柔軟性](application-design/presentation-flexibility-by-design.md)：情報の意味・機能を維持し、言語や視覚・表示環境の提示を変更可能にする設計 |
 | Configuration by Design / Secrets by Design | [設定設計](application-design/configuration-by-design.md) / [秘密管理設計](application-design/secrets-by-design.md)。利用者が調整できる設定値と資格情報・セキュリティ不変条件を区別 |
 | Risk-Proportional Skill Application / Verification | [リスク比例型Skill適用と検証](common/ai-assisted-development.md#175-リスク比例型skill適用と検証)。固定的な手順数や品質点数とは別 |
 

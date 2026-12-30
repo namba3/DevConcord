@@ -1044,6 +1044,8 @@ Web指標のLCP/INPをネイティブアプリの規格値として流用しな�
 
 ## 13. 国際化・多言語・テーマ設計
 
+[Presentation Flexibility by Design](presentation-flexibility-by-design.md) をこの章の包括原則とする。言語・視覚・表示環境に応じた提示を初期設計で分離し、機能・認可・データ・識別子の意味を維持する。
+
 ### 13.1 Internationalization（i18n）とLocalization（l10n）
 
 - **i18n**：翻訳や地域差に対応できる構造を最初から作る。
@@ -1076,7 +1078,7 @@ RustならFluentのようなメッセージ形式は有力な選択肢となる�
 
 ### 13.4 テーマの基本
 
-- Light、Dark、OS追従、必要に応じてHigh Contrast。
+- Light、Dark、OS追従、必要に応じてHigh Contrastや製品固有の追加テーマ。テーマ定義と共通の意味トークンを分離し、追加テーマを画面ごとの条件分岐で実現しない。
 - 色はSemantic Tokenで管理する。[GUIアイコンのSVG標準](#sec06-svg-icons)に従い、形とテーマ色を分け、コンポーネントの既存前景色を既定にする。
 - フォーカス、選択、エラー、ホバー等すべての状態をテーマごとに検証する。
 - 選択テーマが保存・復元され、システム設定変更にも適切に対応する。

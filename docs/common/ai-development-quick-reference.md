@@ -69,6 +69,7 @@ GUI検証は[Non-Intrusive Testing](non-intrusive-testing.md)を適用する。�
 
 - 意味・責務・契約・振る舞いをコードの名前、型、API、構造、テストで表現できるか考える。自己説明性はコメントを減らすことではなく、コードで伝わらない理由・制約をコメントや設計資料で補うこと。
 - DDDで概念と責務を、Self-documenting Codeで理解可能性を、Performance by Designで処理構造の効率性を、Robustness by Designで異常条件・整合性・回復可能性を、Replaceability by Designで必要な技術依存境界を、Security by Designで資産・脅威・信頼境界に応じた制御と検証を、Observability & Diagnosability by Designで必要十分かつ安全な診断証拠を考える。資格情報を扱う場合は、長期秘密が必要か、主体ID・権限・ライフサイクルをどう制御するかを検討する（[Secrets by Design](../application-design/secrets-by-design.md)）。UI/UXは利用者の要求と機能設計を方向付ける入力とする。DbC・テスト・計測で契約と品質を確かめる。
+- [Presentation Flexibility by Design](../application-design/presentation-flexibility-by-design.md)に沿って、適用範囲の言語・テーマ・フォント・表示密度・レイアウトを機能、データ、安定識別子から分離し、切替前後の利用目的と安全な状態を確認する。
 - [Terminology by Design](terminology-design.md)に沿って、重要な概念・状態・操作の意味を要求、型・API、設定、UI、文書・テストまで照合する。互換別名・文脈固有の用語・安定識別子を保ち、機械的な改名を避ける。
 - 交換可能性は将来変更の可能性・影響と抽象化の費用対効果で境界を選ぶ。単一実装で十分なら具体型を使い、ライブラリAPIの一対一ラッパーや未使用の抽象を増やさない。
 - UI/バックエンド固有型、状態、エラーが必要な境界を越えてコアへ漏れないか、交換後のデータ移行・意味的契約・性能・セキュリティ・UX影響を確認する。完全無変更の交換を前提にしない。
