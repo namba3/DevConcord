@@ -25,6 +25,7 @@ When one of these canonical references is needed, use `devconcord manage referen
 - `docs/README.md`
 - `docs/common/ai-assisted-development.md`
 - `docs/common/documentation-design.md`
+- `docs/common/environment-reproducibility.md` (when environment prerequisites or setup are in scope)
 - `docs/application-design/templates/requirements.md`
 - `docs/application-design/templates/adr.md`
 - `docs/application-design/secrets-by-design.md` (when credential or identity choices are in scope)

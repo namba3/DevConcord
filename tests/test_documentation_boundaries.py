@@ -55,6 +55,38 @@ class DocumentationBoundaryTests(unittest.TestCase):
                 self.assertIn("正式レポート", body)
                 self.assertIn("共通ガイド", body)
 
+    def test_environment_reproducibility_reaches_canonical_guidance(self) -> None:
+        """Guard the shared prerequisite rule and its discoverable references."""
+        guide = read("docs/common/environment-reproducibility.md")
+        for term in (
+            "Cargo.toml", "Cargo.lock", "pyproject.toml", "uv.lock",
+            "requirements.txt", "uv sync --locked", "OSパッケージ", "FFmpeg",
+            "開発／ビルド／テスト／実行／配布", "クリーン環境", "未検証",
+            "同じ変更単位", "手書き転載しない", "無断変更の許可ではない",
+        ):
+            with self.subTest(term=term):
+                self.assertIn(term, guide)
+        for path in (
+            "README.md", "AGENTS.md", "REVIEW.md", "docs/README.md",
+            "docs/terminology.md", "docs/common/documentation-design.md",
+            "docs/common/dependency-maintenance.md",
+            "docs/common/ai-assisted-development.md",
+            "docs/common/ai-development-quick-reference.md",
+            ".agents/skills/devconcord/references/shared-contracts.md",
+            ".agents/skills/devconcord/references/modules/lifecycle/"
+            "devconcord-dependency-governance/module.md",
+            ".agents/skills/devconcord/references/modules/quality/"
+            "devconcord-documentation-architecture/module.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/agents-md.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/reviews-md.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-bootstrap-from-design/references/workflow.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("Environment Reproducibility", read(path))
+
     def test_visual_design_as_code_reaches_design_and_review(self) -> None:
         guide = read("docs/common/visual-design-as-code.md")
         for phrase in ("画面設計・ワイヤーフレーム・静的レイアウト | SVG",

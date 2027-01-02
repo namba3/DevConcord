@@ -22,6 +22,7 @@ When one of these canonical references is needed, use `devconcord manage referen
 - `docs/agent-skills.md`
 - `docs/common/ai-assisted-development.md`
 - `docs/common/documentation-design.md`
+- `docs/common/environment-reproducibility.md` (when environment prerequisites or setup are in scope)
 - `docs/work-management/issue-tracking.md`
 - `docs/application-design/templates/requirements.md`
 - `docs/application-design/secrets-by-design.md` (when selectively adopting credential or identity guidance)

@@ -13,6 +13,11 @@ material vulnerabilities. Request the canonical
    constraints and actual resolved version/source, actual use, owner, and the
    decision being requested. Include runtime, development, build/CI, native,
    toolchain, vendored and distribution dependencies when relevant.
+   Apply Environment Reproducibility: keep recurring auxiliary tools in
+   canonical dependency declarations, record platform/external prerequisites
+   in canonical setup requirements, and synchronize affected declarations and
+   instructions with the same change. Validate a clean environment when
+   relevant without assuming an existing machine or installing without authority.
 2. Gather current evidence proportionate to impact: maintenance and release
    health, supported platforms/runtimes, API stability, known vulnerabilities,
    license and obligations, provenance/supply-chain controls, performance,
@@ -102,6 +107,7 @@ Distinguish PR, merge, artifact, and deployment status.
 
 Use `devconcord manage reference` when available for
 `docs/common/dependency-maintenance.md`, security, replaceability,
+`docs/common/environment-reproducibility.md` when environment requirements change,
 requirements, ADR, and issue/risk guidance. If the Reference workflow cannot
 be selected, use the configured source checkout directly, one needed path at a
 time:
