@@ -18,6 +18,9 @@ material vulnerabilities. Request the canonical
    in canonical setup requirements, and synchronize affected declarations and
    instructions with the same change. Validate a clean environment when
    relevant without assuming an existing machine or installing without authority.
+   Apply Isolated Experimentation when testing new dependencies or privileged
+   operations; do not modify the host to obtain an experimental result. Use
+   authorized isolated environments and keep verification scope explicit.
 2. Gather current evidence proportionate to impact: maintenance and release
    health, supported platforms/runtimes, API stability, known vulnerabilities,
    license and obligations, provenance/supply-chain controls, performance,
@@ -108,6 +111,7 @@ Distinguish PR, merge, artifact, and deployment status.
 Use `devconcord manage reference` when available for
 `docs/common/dependency-maintenance.md`, security, replaceability,
 `docs/common/environment-reproducibility.md` when environment requirements change,
+`docs/common/isolated-experimentation.md` for isolated experiments,
 requirements, ADR, and issue/risk guidance. If the Reference workflow cannot
 be selected, use the configured source checkout directly, one needed path at a
 time:

@@ -55,6 +55,39 @@ class DocumentationBoundaryTests(unittest.TestCase):
                 self.assertIn("正式レポート", body)
                 self.assertIn("共通ガイド", body)
 
+    def test_isolated_experimentation_reaches_agent_and_review_guidance(self) -> None:
+        """Guard the repository's named rule and permission/evidence boundaries."""
+        guide = read("docs/common/isolated-experimentation.md")
+        for term in (
+            "uv", "Docker / Podman", "sudo", "rootless", "専用VM",
+            "ホストのsudo", "明示承認", "`--privileged`",
+            "ホストソケット", "秘密情報", "読取専用", "一括削除しない",
+            "コンテナのLinuxの成功はWindowsネイティブ",
+            "専用", "未検証",
+        ):
+            with self.subTest(term=term):
+                self.assertIn(term, guide)
+        for path in (
+            "README.md", "AGENTS.md", "REVIEW.md", "docs/README.md",
+            "docs/terminology.md", "docs/common/ai-assisted-development.md",
+            "docs/common/ai-development-quick-reference.md",
+            "docs/common/environment-reproducibility.md",
+            "docs/common/non-intrusive-testing.md",
+            ".agents/skills/devconcord/references/shared-contracts.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/agents-md.md",
+            ".agents/skills/devconcord/references/modules/management/"
+            "devconcord-generate-agent-guidance/references/reviews-md.md",
+            ".agents/skills/devconcord/references/modules/lifecycle/"
+            "devconcord-dependency-governance/module.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-test-design/module.md",
+            ".agents/skills/devconcord/references/modules/verification/"
+            "devconcord-root-cause-analysis/module.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("Isolated Experimentation", read(path))
+
     def test_environment_reproducibility_reaches_canonical_guidance(self) -> None:
         """Guard the shared prerequisite rule and its discoverable references."""
         guide = read("docs/common/environment-reproducibility.md")

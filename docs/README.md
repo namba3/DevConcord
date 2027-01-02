@@ -17,6 +17,7 @@
 | [Non-Intrusive Testing](common/non-intrusive-testing.md) | 共有・専用開発環境のGUI操作方針、Headlessブラウザー・Xvfb・Windows仮想デスクトップ、実画面の証拠 |
 | [Dependency Maintenance](common/dependency-maintenance.md) | 定期更新・アドバイザリ監視・緊急セキュリティ修正・検証・配布確認 |
 | [Environment Reproducibility](common/environment-reproducibility.md) | 環境要件、依存宣言・OS/外部バイナリ、導入・再構築と検証 |
+| [Isolated Experimentation](common/isolated-experimentation.md) | 実験・テストの隔離、特権と依存追加、ホスト保護・実機証拠 |
 | [Terminology by Design](common/terminology-design.md) | 要求・設計・コード・公開契約・UI・文書・テストの意味の整合 |
 | [DevConcordの用語・表記規約](terminology.md) | DevConcord自身の正式名称・識別子・意味の区別 |
 | [Visual Design as Code](common/visual-design-as-code.md) | SVG画面設計、HTML/CSS操作モック、Mermaid/SVG図解の選択・品質・同期 |
