@@ -56,6 +56,7 @@ When one of these canonical references is needed, use `devconcord manage referen
 - `docs/common/ai-assisted-development.md`
 - `docs/common/documentation-design.md`
 - `docs/common/environment-reproducibility.md` (when environment prerequisites or setup are in scope)
+- `docs/common/isolated-experimentation.md` (when experimental dependencies, privileges or environment isolation are relevant)
 
 If the Reference workflow cannot be selected, run the configured source checkout's `scripts/manage_skills.py reference --skill devconcord --path <path> --revision installed` directly. For a Project Scope installation, also pass `--scope project --target <target-repository>`. Do not silently switch revisions or claim unread material was applied. If a required reference cannot be read, stop; if it is optional, report the failure and continue the self-contained workflow.
 

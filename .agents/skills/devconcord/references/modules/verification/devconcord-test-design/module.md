@@ -50,6 +50,11 @@ for that work.
    environment, tolerances, and CI placement where relevant. Avoid hidden
    shared state, brittle timing assumptions, and tests whose expected value is
    copied from the code under test.
+   Apply Isolated Experimentation: choose an authorized isolated environment
+   for additional dependencies or elevated experimental operations; specify
+   writable scope, mounts, network, resource limits, cleanup, and the target
+   environment evidence that cannot be substituted by a container. Host
+   system changes and privilege escalation require explicit authority.
 7. Map important acceptance conditions and invariants to the planned
    observation and test. Record uncovered conditions, unavailable oracles,
    and checks that need a real service, platform, device, or manual evaluator.
@@ -119,6 +124,7 @@ and read only relevant paths, such as:
 
 - `docs/common/ai-assisted-development.md` (BDD / ATDD / TDD and verification)
 - `docs/common/non-intrusive-testing.md` (when GUI verification is relevant)
+- `docs/common/isolated-experimentation.md` (when experiments need isolation, new dependencies or privilege)
 - `docs/application-design/templates/requirements.md`
 - `docs/work-management/issue-tracking.md`
 

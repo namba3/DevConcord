@@ -54,6 +54,7 @@ GUI検証は[Non-Intrusive Testing](non-intrusive-testing.md)を適用する。�
 - 作業中に見つけた改善は作業用課題表へ、進化は進化候補表へ必ず記録する（更新権限がある場合）。重複は既存項目へ集約し、採否を作業状態から分ける。読み取り専用なら候補を報告する。起票・採用で実装を始めない（[課題管理規約 §4.14–4.15](../work-management/issue-tracking.md#414-要望提案アイデア)）。
 - [Dependency Maintenance](dependency-maintenance.md)：開発開始時に既存警告・監視鮮度を確認。週次通常更新と日次等のセキュリティ監視を分け、重大警告は通常更新を待たずSecurity Update Fast Pathで対応する。lockfile、依存経路、再監査と回帰検証、実環境への反映を区別する。
 - [Environment Reproducibility](environment-reproducibility.md)：継続利用する補助ツールも依存宣言へ。OS・外部バイナリ等は環境要件とセットアップから辿れるようにし、前提変更と同じ変更単位で更新する。必要なクリーン環境検証を行い未検証を明示する。
+- [Isolated Experimentation](isolated-experimentation.md)：追加依存・sudoが必要な検証は、許可された仮想環境・コンテナ・VMへ局所化する。ホストの特権変更は別承認、強いホスト接続を避け、実際に検証した環境と未検証を明示する。
 - 原因不明の重要障害、実在する互換性リスク、明示的なリリース作業、依存の変更/重大リスク、エージェントSkillの実効性評価では対応する専門Skillを必要な場合だけ検討する。通常開発の必須工程ではなく、未利用を欠陥としない。詳細は[AI支援開発ガイド §17.3–17.5](ai-assisted-development.md#175-リスク比例型skill適用と検証)を参照する。
 
 ## 設定を追加・変更するとき

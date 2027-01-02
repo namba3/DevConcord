@@ -38,6 +38,10 @@ to Decision Resolution only when a material judgment remains.
 4. Run the least invasive, highest-information experiments first. Do not
    change expected behavior, suppress errors, add synchronization, or alter
    unrelated variables just to obtain a passing result.
+   For experiments requiring new dependencies or elevated permissions, apply
+   Isolated Experimentation; prefer an authorized isolated environment, do not
+   change host packages or settings without explicit authority, and state
+   which real-platform evidence remains unverified.
 5. Identify the cause only to the confidence the evidence supports. If no
    hypothesis is sufficiently distinguished, report the bounded uncertainty,
    missing evidence, and next safe experiment.
@@ -72,6 +76,7 @@ implementation authority.
 ## DevConcord References
 
 Use `devconcord manage reference` when available for relevant requirements,
+`docs/common/isolated-experimentation.md` when experimental environment changes are needed,
 observability, robustness, or issue-tracking guidance. If the Reference workflow
 cannot be selected, run the configured source checkout's CLI for each needed
 path:
